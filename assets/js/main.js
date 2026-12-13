@@ -587,6 +587,36 @@ Object.assign(WA, {
     return cert;
   },
 
+  // Deletes the logged-in account: on the server (progress and certificates too) when it lives
+  // there, then on this device. Returns a Promise of { ok, msg }.
+  async deleteAccount(password) {
+    const t = (ru, uz) => (this.isUz() ? uz : ru);
+    const user = this.getCurrentUser();
+    if (!user) return { ok: false, msg: t('Сначала войди в аккаунт', 'Avval akkauntingga kir') };
+    if (!password) return { ok: false, msg: t('Введи пароль', 'Parolni kirit') };
+    const needServer = t('Нужна связь с сервером. Проверь интернет и попробуй снова', "Server bilan aloqa kerak. Internetni tekshirib, qaytadan urinib ko'r");
+    if (user.serverId) {
+      const api = this.api();
+      if (!api) return { ok: false, msg: needServer };
+      if (!this.signedInOnServer()) {
+        const r = await this.login(user.email, password); // gets a fresh token
+        if (!r.ok) return r;
+        if (!this.signedInOnServer()) return { ok: false, msg: needServer };
+      }
+      try {
+        await api.deleteAccount(password);
+      } catch (err) {
+        return { ok: false, msg: err.offline ? needServer : api.errorText(err) };
+      }
+    } else if (user.password !== this.encodePassword(password) && user.password !== password) {
+      return { ok: false, msg: t('Неверный пароль', "Parol noto'g'ri") };
+    }
+    this.saveUsers(this.getUsers().filter(u => u.id !== user.id));
+    localStorage.removeItem(this.CURRENT_KEY);
+    if (typeof WAApi !== 'undefined') WAApi.logout();
+    return { ok: true };
+  },
+
   // The server's number once issued (verifiable); before that the local deterministic one.
   getCertificateNumber(type, user, issuedAt) {
     const cert = user && user.certificates && user.certificates[type];

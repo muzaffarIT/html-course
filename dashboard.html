@@ -86,6 +86,24 @@
       <!-- filled by JS -->
     </div>
   </section>
+
+  <section class="dash-section dash-account">
+    <h2 class="dash-section-title">⚙️ Аккаунт</h2>
+    <p class="dash-section-sub">Можно удалить аккаунт вместе с прогрессом, итоговым проектом и сертификатами.</p>
+    <button type="button" class="btn btn-danger-outline" id="del-open">🗑 Удалить аккаунт</button>
+    <form class="del-panel" id="del-form" hidden>
+      <p class="del-warn">⚠️ Это нельзя отменить: пропадут все пройденные уроки, итоговый проект и сертификаты.</p>
+      <div class="form-error" id="del-error" role="alert"></div>
+      <div class="form-group">
+        <label class="form-label" for="del-pass">Введи пароль, чтобы подтвердить</label>
+        <input class="form-input" type="password" id="del-pass" autocomplete="current-password" placeholder="Пароль" required>
+      </div>
+      <div class="del-actions">
+        <button type="submit" class="btn btn-danger" id="del-confirm">Удалить навсегда</button>
+        <button type="button" class="btn btn-secondary" id="del-cancel">Отмена</button>
+      </div>
+    </form>
+  </section>
 </div>
 
 <script src="assets/js/i18n.js"></script>
@@ -193,6 +211,28 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <script>document.addEventListener('wa:synced', e => { if (e.detail && e.detail.changed) location.reload(); });</script>
+<script>
+(() => {
+  const open = document.getElementById('del-open');
+  const form = document.getElementById('del-form');
+  const pass = document.getElementById('del-pass');
+  const confirmBtn = document.getElementById('del-confirm');
+  if (!open || !form) return;
+  open.addEventListener('click', () => { form.hidden = false; open.hidden = true; pass.focus(); });
+  document.getElementById('del-cancel').addEventListener('click', () => {
+    form.hidden = true; open.hidden = false; pass.value = ''; hideError('del-error');
+  });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    hideError('del-error');
+    confirmBtn.disabled = true;
+    const result = await WA.deleteAccount(pass.value);
+    confirmBtn.disabled = false;
+    if (!result.ok) return showError('del-error', result.msg);
+    location.href = 'index.html';
+  });
+})();
+</script>
 <script src="assets/js/ai-mentor.js"></script>
 </body>
 </html>

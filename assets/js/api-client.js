@@ -38,6 +38,7 @@
 
   var MESSAGES = {
     INVALID_CREDENTIALS: ['Неверный логин или пароль', "Login yoki parol noto'g'ri"],
+    WRONG_PASSWORD: ['Неверный пароль', "Parol noto'g'ri"],
     LOGIN_TAKEN: ['Этот логин или email уже занят', 'Bu login yoki email band'],
     RATE_LIMITED: ['Слишком много попыток. Подожди немного и попробуй снова', "Juda ko'p urinish. Biroz kutib, qaytadan urinib ko'r"],
     AUTH_REQUIRED: ['Войди в аккаунт снова', 'Akkauntingga qaytadan kir'],
@@ -326,6 +327,15 @@
     logout: function () {
       clearToken();
       clearPending();
+    },
+
+    /** Deletes the signed-in account (progress and certificates too) after checking the password. */
+    deleteAccount: function (password) {
+      return request('POST', '/api/auth/delete-account', { auth: true, body: { password: password } }).then(function () {
+        clearToken();
+        clearPending();
+        return true;
+      });
     },
 
     /** -> { user, progress, certificates } */
