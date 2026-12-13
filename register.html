@@ -51,9 +51,10 @@
 </div>
 
 <script src="assets/js/i18n.js"></script>
+<script src="assets/js/api-client.js"></script>
 <script src="assets/js/main.js"></script>
 <script>
-document.getElementById('reg-form').addEventListener('submit', function(e) {
+document.getElementById('reg-form').addEventListener('submit', async function(e) {
   e.preventDefault();
   hideError('reg-error');
   const first = document.getElementById('reg-first').value.trim();
@@ -64,7 +65,10 @@ document.getElementById('reg-form').addEventListener('submit', function(e) {
   if (!first) return showError('reg-error', 'Введи своё имя');
   if (pass.length < 6) return showError('reg-error', 'Пароль должен быть минимум 6 символов');
 
-  const result = WA.register(first, email, pass, grade);
+  const btn = this.querySelector('button[type="submit"]');
+  if (btn) btn.disabled = true;
+  const result = await WA.register(first, email, pass, grade);
+  if (btn) btn.disabled = false;
   if (!result.ok) return showError('reg-error', result.msg);
   window.location.href = 'dashboard.html';
 });

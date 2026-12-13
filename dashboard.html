@@ -89,6 +89,7 @@
 </div>
 
 <script src="assets/js/i18n.js"></script>
+<script src="assets/js/api-client.js"></script>
 <script src="assets/js/main.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -191,6 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }).join('');
 });
 </script>
+<script>document.addEventListener('wa:synced', e => { if (e.detail && e.detail.changed) location.reload(); });</script>
 <script src="assets/js/ai-mentor.js"></script>
 </body>
 </html>

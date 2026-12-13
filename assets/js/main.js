@@ -382,3 +382,219 @@ function hideError(id) {
   const el = document.getElementById(id);
   if (el) el.classList.remove('show');
 }
+
+/* ─── Server accounts (webacademy-api) ───────────────────────────────── */
+window.WA_API_BASE = window.WA_API_BASE || ''; // e.g. 'https://webacademy-api-production.up.railway.app'; '' = local-only
+
+Object.assign(WA, {
+  // Originals, still used as the offline fallback.
+  registerLocal: WA.register,
+  logoutLocal: WA.logout,
+  saveProgressEntryLocal: WA.saveProgressEntry,
+  getCertificateNumberLocal: WA.getCertificateNumber,
+
+  // The API client, or null when api-client.js is missing or no URL is set (then all stays local).
+  api() {
+    return typeof WAApi !== 'undefined' && WAApi.isConfigured() ? WAApi : null;
+  },
+
+  // Same encoding WA.register uses for wa_users[].password.
+  encodePassword(password) {
+    return btoa(unescape(encodeURIComponent(password)));
+  },
+
+  sameLogin(a, b) {
+    return String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+  },
+
+  // Local account whose login (case-insensitive, like the server) AND password match.
+  findLocalAccount(login, password) {
+    const enc = this.encodePassword(password);
+    return this.getUsers().find(u => this.sameLogin(u.email, login) && (u.password === enc || u.password === password)) || null;
+  },
+
+  // Writes the server account into wa_users + wa_current_user, so every existing reader
+  // (getCurrentUser, getLessonProgress, certificates…) keeps working from localStorage.
+  // Reuses the local entry with id `localId`, or the one already linked to this server account.
+  cacheServerAccount(serverUser, serverProgress, { password, localId, certificates } = {}) {
+    const users = this.getUsers();
+    let idx = localId !== undefined ? users.findIndex(u => u.id === localId) : -1;
+    if (idx === -1) idx = users.findIndex(u => u.serverId === serverUser.id);
+    const local = idx === -1 ? { id: Date.now(), createdAt: serverUser.createdAt, progress: {} } : users[idx];
+    const before = JSON.stringify([local.progress, local.certificates]);
+    const account = {
+      ...local,
+      serverId: serverUser.id,
+      name: serverUser.name,
+      email: serverUser.login,
+      grade: serverUser.grade || local.grade || '',
+      progress: serverProgress ? WAApi.mergeProgress(local.progress, serverProgress) : (local.progress || {}),
+    };
+    if (password !== undefined) account.password = this.encodePassword(password); // for offline login
+    if (certificates) account.certificates = Object.fromEntries(certificates.map(c => [c.type, c]));
+    if (idx === -1) users.push(account); else users[idx] = account;
+    this.saveUsers(users);
+    this.setCurrentUser(account);
+    return { account, changed: JSON.stringify([account.progress, account.certificates]) !== before };
+  },
+
+  // Offline login: like the old WA.login, but the login is case-insensitive.
+  loginLocal(login, password) {
+    const user = this.findLocalAccount(login, password);
+    if (!user) return { ok: false, msg: 'Неверный email или пароль' };
+    this.setCurrentUser(user);
+    return { ok: true, user };
+  },
+
+  // Returns a Promise of { ok, msg, user }: register.html must await it.
+  async register(name, login, password, grade) {
+    const api = this.api();
+    if (typeof WAApi !== 'undefined') WAApi.logout(); // never keep a previous student's token
+    if (api) {
+      try {
+        const res = await api.register({ name, login, password, grade });
+        // The same login + password was used on this device without the server: bring its progress.
+        const local = this.findLocalAccount(login, password);
+        let progress = {};
+        if (local && local.progress && Object.keys(local.progress).length) {
+          const imp = await api.importLocal(local.progress).catch(() => null);
+          progress = imp ? imp.progress : null; // null: keep the local copy, it syncs later
+        }
+        this.cacheServerAccount(res.user, progress, { password, localId: local ? local.id : undefined, certificates: [] });
+        return { ok: true, user: this.getCurrentUser() };
+      } catch (err) {
+        if (!err.offline) return { ok: false, msg: api.errorText(err) };
+        // Server unreachable: create the account on this device only.
+        // The first login while the server is reachable moves it to the server.
+      }
+    }
+    return this.registerLocal(name, login, password, grade);
+  },
+
+  // Returns a Promise of { ok, msg, user }: login.html must await it.
+  async login(login, password) {
+    const api = this.api();
+    const local = this.findLocalAccount(login, password);
+    if (typeof WAApi !== 'undefined') WAApi.logout(); // never keep a previous student's token
+    if (api) {
+      try {
+        // Server login; if the server does not know this login yet but `local` matched,
+        // the local account is registered on the server and its progress imported.
+        const res = await api.loginOrMigrate(login, password, local);
+        this.cacheServerAccount(res.user, res.progress, { password, localId: local ? local.id : undefined });
+        return { ok: true, user: this.getCurrentUser() };
+      } catch (err) {
+        // Wrong password, rate limit…: show it. Offline (or the migration failed): use the local account.
+        if (!err.offline && !err.migrationFailed) return { ok: false, msg: api.errorText(err) };
+      }
+    }
+    return this.loginLocal(login, password);
+  },
+
+  logout() {
+    if (typeof WAApi !== 'undefined') WAApi.logout();
+    return this.logoutLocal();
+  },
+
+  // Every progress write (completeLesson, saveFinalProjectDraft, submitFinalProject) goes through here.
+  saveProgressEntry(key, entry) {
+    const ok = this.saveProgressEntryLocal(key, entry);
+    if (ok) this.pushProgress(key, entry);
+    return ok;
+  },
+
+  // True when the stored token belongs to the student who is logged in on this page.
+  signedInOnServer() {
+    const api = this.api();
+    const user = this.getCurrentUser();
+    return !!(api && user && user.serverId && api.tokenUserId() === user.serverId);
+  },
+
+  pushProgress(key, entry) {
+    const api = this.api();
+    if (!this.signedInOnServer()) return; // not signed in on the server: the next login imports everything
+    if (key === 'final-project-draft') {
+      // The project page saves the draft 0.5 s after every pause in typing: upload at most every 5 s.
+      api.markPending(key); // if the page closes first, the next page load uploads it
+      clearTimeout(this._draftTimer);
+      this._draftTimer = setTimeout(() => {
+        const draft = this.getLessonProgress(key);
+        if (draft) api.saveProgress(key, { data: draft }).catch(() => {});
+      }, 5000);
+      return;
+    }
+    if (!entry || !entry.completed) return;
+    api.saveProgress(key, { score: typeof entry.score === 'number' ? entry.score : null, completedAt: entry.completedAt })
+      .catch(() => {}); // offline: stays pending and is re-sent by syncFromServer()
+  },
+
+  // Once per page load: re-send what the server has not confirmed, then pull the account
+  // (progress from other computers, certificates). Never throws.
+  // Fires `wa:synced` with detail.changed = true when the local copy changed.
+  async syncFromServer() {
+    const api = this.api();
+    const user = this.getCurrentUser();
+    if (!this.signedInOnServer()) return false;
+    try {
+      await api.syncPending(user.progress || {}).catch(err => { if (err.offline || err.status === 401) throw err; });
+      const me = await api.me();
+      if (user.serverId !== me.user.id) { api.logout(); return false; } // token of another account
+      const { changed } = this.cacheServerAccount(me.user, me.progress, { localId: user.id, certificates: me.certificates });
+      document.dispatchEvent(new CustomEvent('wa:synced', { detail: { changed } }));
+      return true;
+    } catch (err) {
+      return false; // offline or the session expired: keep using local data
+    }
+  },
+
+  // Students who were logged in before the server existed have a local session but no token.
+  // Sign them in on the server (this also moves their account there). At most once a day.
+  async connectLocalSession() {
+    const api = this.api();
+    const user = this.getCurrentUser();
+    if (!api || !user || this.signedInOnServer() || !user.password) return false;
+    const last = Number(localStorage.getItem('wa_server_login_try') || 0);
+    if (Date.now() - last < 24 * 3600 * 1000) return false;
+    localStorage.setItem('wa_server_login_try', String(Date.now()));
+    let password;
+    try { password = decodeURIComponent(escape(atob(user.password))); } catch (e) { return false; }
+    const res = await this.login(user.email, password);
+    return res.ok && this.signedInOnServer();
+  },
+
+  // Server-issued certificate { number, type, issuedAt, name }, stored on the local user.
+  // null when offline, not signed in on the server, or not eligible.
+  async fetchCertificate(type) {
+    const api = this.api();
+    const user = this.getCurrentUser();
+    if (!this.signedInOnServer()) return null;
+    const issue = () => api.issueCertificate(type).then(r => r.certificate);
+    let cert;
+    try {
+      cert = await issue();
+    } catch (err) {
+      if (err.code !== 'REQUIREMENTS_NOT_MET') return null;
+      // This device has lessons the server does not know yet: send them and try once more.
+      try { await api.importLocal(user.progress || {}); cert = await issue(); } catch (e) { return null; }
+    }
+    const users = this.getUsers();
+    const idx = users.findIndex(u => u.id === user.id);
+    if (idx !== -1) {
+      users[idx].certificates = { ...(users[idx].certificates || {}), [cert.type]: cert };
+      this.saveUsers(users);
+      this.setCurrentUser(users[idx]);
+    }
+    return cert;
+  },
+
+  // The server's number once issued (verifiable); before that the local deterministic one.
+  getCertificateNumber(type, user, issuedAt) {
+    const cert = user && user.certificates && user.certificates[type];
+    return cert ? cert.number : this.getCertificateNumberLocal(type, user, issuedAt);
+  },
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  WA.connectLocalSession().catch(() => {}).then(() => WA.syncFromServer());
+});
+/* ─── end of server accounts ─────────────────────────────────────────── */

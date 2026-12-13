@@ -37,14 +37,18 @@
 </div>
 
 <script src="assets/js/i18n.js"></script>
+<script src="assets/js/api-client.js"></script>
 <script src="assets/js/main.js"></script>
 <script>
-document.getElementById('login-form').addEventListener('submit', function(e) {
+document.getElementById('login-form').addEventListener('submit', async function(e) {
   e.preventDefault();
   hideError('login-error');
+  const btn = this.querySelector('button[type="submit"]');
   const email = document.getElementById('login-email').value.trim();
   const pass = document.getElementById('login-pass').value;
-  const result = WA.login(email, pass);
+  if (btn) btn.disabled = true;
+  const result = await WA.login(email, pass);
+  if (btn) btn.disabled = false;
   if (!result.ok) return showError('login-error', result.msg);
   window.location.href = 'dashboard.html';
 });
