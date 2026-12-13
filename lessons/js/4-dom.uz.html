@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS 4-dars: DOM — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:88%"></div></div>
+  <span class="lesson-progress-label">22 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge js">⚡ JS</div>
+    <h1>4-dars: DOM — sahifani boshqarish</h1>
+    <div class="lesson-meta"><span>⏱ 50 daqiqa</span><span>📝 10 ta savol</span><span>🔢 5 darsdan 4-dars</span></div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🌳 DOM nima?</h2>
+    <p><strong>DOM</strong> (Document Object Model) — bu HTML sahifaning obyektlar daraxti ko'rinishidagi tasviri. JavaScript DOMni o'qiy oladi va o'zgartira oladi, shu tariqa sahifani <em>qayta yuklamasdan</em> o'zgartiradi.</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🌳 Elementlarni topish</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>// Bitta elementni topish
+const title = document.getElementById("title");
+const btn = document.querySelector(".btn");           // birinchi mos kelgani
+const input = document.querySelector("input[type='text']");
+
+// Bir nechta elementni topish
+const items = document.querySelectorAll(".item");     // NodeList
+const links = document.querySelectorAll("nav a");
+
+// Barcha elementlarni birma-bir aylanib chiqish
+items.forEach(item => {
+  console.log(item.textContent);
+});</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>✏️ DOMni o'zgartirish</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">✏️ Elementlarni o'zgartirish</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>const el = document.getElementById("myDiv");
+
+// Matnni oʻzgartirish
+el.textContent = "Yangi matn";
+el.innerHTML = "&lt;strong&gt;Qalin&lt;/strong&gt; matn";
+
+// Stillarni oʻzgartirish
+el.style.color = "purple";
+el.style.fontSize = "24px";
+el.style.display = "none";       // yashirish
+el.style.display = "block";      // koʻrsatish
+
+// Klasslar bilan ishlash
+el.classList.add("active");      // klass qoʻshish
+el.classList.remove("active");   // klassni oʻchirish
+el.classList.toggle("dark");     // almashtirish (bor boʻlsa oʻchiradi, yoʻq boʻlsa qoʻshadi)
+el.classList.contains("btn");    // tekshirish
+
+// Atributlar
+el.getAttribute("href");
+el.setAttribute("href", "https://example.com");
+el.removeAttribute("disabled");
+
+// Element yaratish va qoʻshish
+const newDiv = document.createElement("div");
+newDiv.textContent = "Men yangi elementman!";
+newDiv.className = "card";
+document.body.appendChild(newDiv);      // body oxiriga
+el.insertBefore(newDiv, el.firstChild); // firstChild oldiga
+
+// Oʻchirish
+el.remove();
+el.parentNode.removeChild(el);</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🎯 Hodisalar (Events)</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🎯 addEventListener</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>const btn = document.getElementById("myBtn");
+
+// Hodisa ishlovchisi
+btn.addEventListener("click", function() {
+  console.log("Tugma bosildi!");
+});
+
+// Strelkali funksiya bilan
+btn.addEventListener("click", () => {
+  alert("Salom!");
+});
+
+// Hodisa obyekti (event)
+btn.addEventListener("click", (event) => {
+  console.log(event.target);     // bosilgan element
+  console.log(event.type);       // "click"
+  event.preventDefault();         // standart amalni bekor qilish
+});
+
+// Foydali hodisalar
+el.addEventListener("click", handler);
+input.addEventListener("input", handler);    // matn yozilayotganda
+input.addEventListener("change", handler);   // qiymat oʻzgarganda
+form.addEventListener("submit", handler);    // forma yuborilganda
+window.addEventListener("scroll", handler); // sahifa aylantirilganda
+window.addEventListener("load", handler);   // sahifa yuklanganda
+
+// Ishlovchini olib tashlash
+el.removeEventListener("click", handler);</code></pre>
+    </div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header"><h3>🚀 Muharrir — DOM va hodisalar</h3><button class="run-btn">▶ Ishga tushirish</button></div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial; background: #0D0D1A; color: white; padding: 20px; min-height: 100vh; }
+
+  h1 { color: #A78BFA; text-align: center; margin-bottom: 25px; }
+
+  .btn { padding: 10px 20px; border: none; border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; transition: all 0.2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-purple { background: linear-gradient(135deg, #7C3AED, #5B21B6); color: white; }
+  .btn-pink { background: linear-gradient(135deg, #EC4899, #BE185D); color: white; }
+  .btn-blue { background: linear-gradient(135deg, #3B82F6, #1D4ED8); color: white; }
+  .btn-red { background: linear-gradient(135deg, #EF4444, #B91C1C); color: white; }
+
+  .panel { background: #1A1A38; border-radius: 14px; padding: 20px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.06); }
+  .panel h3 { color: #F59E0B; margin-bottom: 12px; font-size: 15px; }
+
+  #colorBox {
+    width: 100%; height: 80px; border-radius: 12px;
+    background: linear-gradient(135deg, #7C3AED, #EC4899);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 18px; margin-bottom: 10px;
+    transition: all 0.4s ease; cursor: pointer;
+  }
+
+  input[type="text"], input[type="number"] {
+    padding: 8px 12px; border-radius: 8px; border: 2px solid rgba(124,58,237,0.3);
+    background: rgba(255,255,255,0.05); color: white; font-size: 14px; width: 200px;
+  }
+
+  #todoList { list-style: none; margin-top: 10px; }
+  #todoList li {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 12px; background: rgba(124,58,237,0.1); border-radius: 8px;
+    margin-bottom: 6px; cursor: pointer; transition: all 0.2s;
+  }
+  #todoList li:hover { background: rgba(124,58,237,0.2); }
+  #todoList li.done { text-decoration: line-through; opacity: 0.5; }
+
+  .counter-display {
+    font-size: 48px; font-weight: bold; color: #A78BFA;
+    text-align: center; margin: 10px 0;
+  }
+
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+  <h1>🌳 DOM boshqaruvi</h1>
+
+  <!-- Rangli quti -->
+  <div class="panel">
+    <h3>1. Rang va matnni almashtirish</h3>
+    <div id="colorBox">Tugmalarni bos!</div>
+    <div class="btns">
+      <button class="btn btn-purple" onclick="changeBox('linear-gradient(135deg,#7C3AED,#5B21B6)', '🔮 Binafsha!')">Binafsha</button>
+      <button class="btn btn-pink" onclick="changeBox('linear-gradient(135deg,#EC4899,#BE185D)', '🌸 Pushti!')">Pushti</button>
+      <button class="btn btn-blue" onclick="changeBox('linear-gradient(135deg,#3B82F6,#1D4ED8)', '💙 Koʻk!')">Koʻk</button>
+    </div>
+  </div>
+
+  <!-- Hisoblagich -->
+  <div class="panel">
+    <h3>2. Bosishlar hisoblagichi</h3>
+    <div class="counter-display" id="counter">0</div>
+    <div class="btns">
+      <button class="btn btn-purple" onclick="changeCount(1)">+1</button>
+      <button class="btn btn-blue" onclick="changeCount(10)">+10</button>
+      <button class="btn btn-red" onclick="changeCount(-1)">-1</button>
+      <button class="btn" style="background:#333;color:white" onclick="resetCount()">Nolga qaytarish</button>
+    </div>
+  </div>
+
+  <!-- Vazifalar roʻyxati -->
+  <div class="panel">
+    <h3>3. Vazifalar roʻyxati (DOM createElement)</h3>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <input type="text" id="todoInput" placeholder="Vazifani yoz...">
+      <button class="btn btn-purple" onclick="addTodo()">+ Qoʻshish</button>
+    </div>
+    <ul id="todoList"></ul>
+  </div>
+
+  <script>
+    // 1. Rangni almashtirish
+    function changeBox(gradient, text) {
+      const box = document.getElementById('colorBox');
+      box.style.background = gradient;
+      box.textContent = text;
+    }
+
+    // 2. Hisoblagich
+    let count = 0;
+    function changeCount(val) {
+      count += val;
+      const el = document.getElementById('counter');
+      el.textContent = count;
+      el.style.color = count > 0 ? '#86EFAC' : count < 0 ? '#F87171' : '#A78BFA';
+    }
+    function resetCount() { count = 0; changeCount(0); count = 0; document.getElementById('counter').textContent = '0'; document.getElementById('counter').style.color = '#A78BFA'; }
+
+    // 3. Vazifalar roʻyxati
+    function addTodo() {
+      const input = document.getElementById('todoInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const li = document.createElement('li');
+      li.innerHTML = `<span>${text}</span><button onclick="this.parentElement.remove()" style="background:#EF4444;border:none;color:white;padding:3px 8px;border-radius:5px;cursor:pointer">×</button>`;
+      li.addEventListener('click', (e) => {
+        if (e.target.tagName !== 'BUTTON') li.classList.toggle('done');
+      });
+
+      document.getElementById('todoList').appendChild(li);
+      input.value = '';
+      input.focus();
+    }
+
+    document.getElementById('todoInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') addTodo();
+    });
+  </script>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Vazifalar qo'sh va tugmalarni bos — bu to'liq ishlaydigan JS ilova!</div>
+  </div>
+
+  <div class="exercise-section">
+    <h2>📝 Topshiriq</h2>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span>Sahifa fonini (background) almashtiradigan «Mavzuni almashtirish» tugmasini yarat</li>
+      <li><span class="task-num">2</span>Kiritish maydoni va paragraf yasa: maydonga yozganingda paragraf ham yangilanib borsin (event: input)</li>
+      <li><span class="task-num">3</span>Siklda createElement yordamida 5 ta elementdan iborat ro'yxat yarat</li>
+      <li><span class="task-num">4</span>Ro'yxatning har bir elementiga uni o'chiradigan click ishlovchisini qo'sh</li>
+      <li><span class="task-num">5</span>Forma yasa: ism + email + salomlashish xabarini ko'rsatadigan tugma</li>
+    </ul>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 DOM bo'yicha test</h2><p class="quiz-subtitle">DOMni boshqarish haqida 10 ta savol</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. Elementni ID bo'yicha qanday topish mumkin?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a">document.findId("id")</label>
+      <label class="quiz-option" data-q="q1" data-v="b">document.getElementById("id")</label>
+      <label class="quiz-option" data-q="q1" data-v="c">document.getElement("id")</label>
+      <label class="quiz-option" data-q="q1" data-v="d">document.id("id")</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. element.textContent = "yangi" nima qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a">Elementga HTML qo'shadi</label>
+      <label class="quiz-option" data-q="q2" data-v="b">Elementning matnini o'zgartiradi</label>
+      <label class="quiz-option" data-q="q2" data-v="c">Atributni o'zgartiradi</label>
+      <label class="quiz-option" data-q="q2" data-v="d">Yangi element yaratadi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. classList.toggle("dark") nima qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a">Har doim "dark" klassini qo'shadi</label>
+      <label class="quiz-option" data-q="q3" data-v="b">Har doim "dark" klassini o'chiradi</label>
+      <label class="quiz-option" data-q="q3" data-v="c">Almashtiradi: klass yo'q bo'lsa qo'shadi, bor bo'lsa o'chiradi</label>
+      <label class="quiz-option" data-q="q3" data-v="d">Klass bor-yo'qligini tekshiradi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. document.createElement("div") nima qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a">div yaratadi va uni darhol DOMga qo'shadi</label>
+      <label class="quiz-option" data-q="q4" data-v="b">Xotirada yangi div yaratadi (DOMga qo'shmaydi)</label>
+      <label class="quiz-option" data-q="q4" data-v="c">Birinchi divni topadi</label>
+      <label class="quiz-option" data-q="q4" data-v="d">divni o'chiradi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. addEventListener("click", handler) — bu...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a">Animatsiyani ijro etish</label>
+      <label class="quiz-option" data-q="q5" data-v="b">Hodisa ishlovchisini biriktirish</label>
+      <label class="quiz-option" data-q="q5" data-v="c">Tugma yaratish</label>
+      <label class="quiz-option" data-q="q5" data-v="d">Element turini tekshirish</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. document.querySelector(".btn") nimani topadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a">btn klassli barcha elementlarni</label>
+      <label class="quiz-option" data-q="q6" data-v="b">btn klassli birinchi elementni</label>
+      <label class="quiz-option" data-q="q6" data-v="c">id="btn" bo'lgan elementni</label>
+      <label class="quiz-option" data-q="q6" data-v="d">&lt;btn&gt; tegini</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. event.preventDefault() nima uchun kerak?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a">Animatsiyani to'xtatish uchun</label>
+      <label class="quiz-option" data-q="q7" data-v="b">Brauzerning odatdagi amalini bekor qilish uchun (masalan, formani yuborishni)</label>
+      <label class="quiz-option" data-q="q7" data-v="c">Elementni o'chirish uchun</label>
+      <label class="quiz-option" data-q="q7" data-v="d">Ishlovchi yaratish uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. innerHTML va textContent — farqi nimada?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a">Farqi yo'q</label>
+      <label class="quiz-option" data-q="q8" data-v="b">innerHTML HTML teglarini tushunadi, textContent esa faqat matn bilan ishlaydi</label>
+      <label class="quiz-option" data-q="q8" data-v="c">textContent har doim tezroq</label>
+      <label class="quiz-option" data-q="q8" data-v="d">innerHTML faqat rasmlar uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. el.appendChild(child) child elementni qayerga qo'shadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a">el elementidan oldin</label>
+      <label class="quiz-option" data-q="q9" data-v="b">el elementidan keyin</label>
+      <label class="quiz-option" data-q="q9" data-v="c">el ichiga, eng oxiriga (oxirgi ichki element bo'lib)</label>
+      <label class="quiz-option" data-q="q9" data-v="d">el ichiga, eng boshiga</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. querySelectorAll nima qaytaradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a">Topilgan birinchi elementni</label>
+      <label class="quiz-option" data-q="q10" data-v="b">Barcha mos elementlardan iborat NodeList</label>
+      <label class="quiz-option" data-q="q10" data-v="c">Oddiy massiv</label>
+      <label class="quiz-option" data-q="q10" data-v="d">HTML yozilgan satr</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result"><div class="quiz-score"></div><div class="quiz-feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="5-project.uz.html" class="lesson-next-btn">Yakuniy loyiha →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script>
+  initLessonProgress(22, 25);
+  initQuiz({ q1:'b', q2:'b', q3:'c', q4:'b', q5:'b', q6:'b', q7:'b', q8:'b', q9:'c', q10:'b' });
+  initCompleteButton('js-4', '5-project.uz.html');
+</script>
+</body>
+</html>

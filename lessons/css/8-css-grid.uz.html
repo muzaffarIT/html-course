@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8-dars: CSS Grid — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:68%"></div></div>
+  <span class="lesson-progress-label">17 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge css" style="background:rgba(59,130,246,0.2);color:#93C5FD">🎨 CSS</div>
+    <h1>8-dars: CSS Grid — ikki o'lchamli to'r</h1>
+    <div class="lesson-meta">
+      <span>⏱ 40–45 daqiqa</span><span>📝 10 ta savol</span><span>🔢 9 darsdan 8-dars</span>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📐 CSS Grid nima?</h2>
+    <p><strong>CSS Grid</strong> — qatorlar va ustunlardan iborat ikki o'lchamli joylashtirish tizimi. Flexbox'dan (bir o'lcham) farqli ravishda, Grid ikki o'lchamda ishlaydi.</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📐 Oddiy Grid</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 ta teng ustun */
+  gap: 15px;                              /* katakchalar orasidagi masofa */
+}
+
+/* Bir nechta katakchani egallaydigan element */
+.big-card {
+  grid-column: span 2; /* 2 ta ustunni egallash */
+  grid-row: span 2;    /* 2 ta qatorni egallash */
+}
+
+/* Moslashuvchan galereya */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}</code></pre>
+    </div>
+    <div class="info-box">💡 <code>fr</code> = fractional unit (ulush birligi). <code>1fr 2fr 1fr</code> = o'rtadagi ustun ikki baravar keng!</div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🗺️ Grid Areas — nomlangan hududlar</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🗺️ Grid template areas</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>.page {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  grid-template-columns: 200px 1fr;
+  gap: 10px;
+}
+header  { grid-area: header;  }
+.sidebar{ grid-area: sidebar; }
+main    { grid-area: main;    }
+footer  { grid-area: footer;  }</code></pre>
+    </div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header">
+      <h3>🚀 Grid'ni sinab ko'r!</h3>
+      <button class="run-btn">▶ Ishga tushirish</button>
+    </div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  body { margin:0; background:#0f172a; font-family:Arial; padding:20px; }
+  h1 { color:#a78bfa; text-align:center; margin-bottom:20px; }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+  .card {
+    background: #1e293b; border-radius:12px;
+    padding:20px; text-align:center; color:white;
+  }
+  .card.big { grid-column: span 2; background:linear-gradient(135deg,#7c3aed,#4f46e5); }
+  .emoji { font-size:2rem; }
+  .card h3 { margin:8px 0 4px; }
+  .card p { color:#94a3b8; font-size:.85rem; margin:0; }
+</style></head>
+<body>
+  <h1>🖼️ CSS Grid galereyasi</h1>
+  <div class="gallery">
+    <div class="card big"><div class="emoji">🌟</div><h3>Asosiy</h3><p>grid-column: span 2</p></div>
+    <div class="card"><div class="emoji">🎨</div><h3>CSS</h3><p>Dizayn</p></div>
+    <div class="card"><div class="emoji">🌐</div><h3>HTML</h3><p>Tuzilma</p></div>
+    <div class="card"><div class="emoji">⚡</div><h3>JS</h3><p>Mantiq</p></div>
+    <div class="card"><div class="emoji">📱</div><h3>Responsive</h3><p>Hamma joyda</p></div>
+  </div>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ grid-template-columns va span'ni o'zgartir. ▶ Ishga tushirish tugmasini bos!</div>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 Dars bo'yicha test</h2>
+    <p class="quiz-subtitle">10 ta savolga javob ber. O'tish uchun kamida 60%.</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. display'ning qaysi qiymati Grid'ni yoqadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a"><input type="radio" name="q1">flex</label>
+      <label class="quiz-option" data-q="q1" data-v="b"><input type="radio" name="q1">grid</label>
+      <label class="quiz-option" data-q="q1" data-v="c"><input type="radio" name="q1">block</label>
+      <label class="quiz-option" data-q="q1" data-v="d"><input type="radio" name="q1">inline</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. fr nimani anglatadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a"><input type="radio" name="q2">frame</label>
+      <label class="quiz-option" data-q="q2" data-v="b"><input type="radio" name="q2">fractional unit</label>
+      <label class="quiz-option" data-q="q2" data-v="c"><input type="radio" name="q2">free row</label>
+      <label class="quiz-option" data-q="q2" data-v="d"><input type="radio" name="q2">fixed row</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. Qaysi xususiyat katakchalar orasidagi masofani belgilaydi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a"><input type="radio" name="q3">margin</label>
+      <label class="quiz-option" data-q="q3" data-v="b"><input type="radio" name="q3">padding</label>
+      <label class="quiz-option" data-q="q3" data-v="c"><input type="radio" name="q3">gap</label>
+      <label class="quiz-option" data-q="q3" data-v="d"><input type="radio" name="q3">spacing</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. grid-column: span 2 nima qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a"><input type="radio" name="q4">2 ta yangi ustun yaratadi</label>
+      <label class="quiz-option" data-q="q4" data-v="b"><input type="radio" name="q4">Element 2 ta ustunni egallaydi</label>
+      <label class="quiz-option" data-q="q4" data-v="c"><input type="radio" name="q4">2 ta ustunni o'chiradi</label>
+      <label class="quiz-option" data-q="q4" data-v="d"><input type="radio" name="q4">Elementni yashiradi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. minmax() funksiyasi nimani belgilaydi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a"><input type="radio" name="q5">Rangni</label>
+      <label class="quiz-option" data-q="q5" data-v="b"><input type="radio" name="q5">Eng kichik va eng katta o'lchamni</label>
+      <label class="quiz-option" data-q="q5" data-v="c"><input type="radio" name="q5">Ustunlar sonini</label>
+      <label class="quiz-option" data-q="q5" data-v="d"><input type="radio" name="q5">Chekinishni</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. grid-template-areas nimani belgilaydi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a"><input type="radio" name="q6">Ustunlar sonini</label>
+      <label class="quiz-option" data-q="q6" data-v="b"><input type="radio" name="q6">To'rning nomlangan hududlarini</label>
+      <label class="quiz-option" data-q="q6" data-v="c"><input type="radio" name="q6">Katakchalar rangini</label>
+      <label class="quiz-option" data-q="q6" data-v="d"><input type="radio" name="q6">Shrift o'lchamini</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. Grid'ning Flexbox'dan farqi nimada?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a"><input type="radio" name="q7">Ikkalasi bir xil</label>
+      <label class="quiz-option" data-q="q7" data-v="b"><input type="radio" name="q7">Flexbox — 2D, Grid — 1D</label>
+      <label class="quiz-option" data-q="q7" data-v="c"><input type="radio" name="q7">Grid — 2D (qatorlar + ustunlar), Flexbox — 1D</label>
+      <label class="quiz-option" data-q="q7" data-v="d"><input type="radio" name="q7">Grid faqat ranglar uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. repeat(3, 1fr) nima yaratadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a"><input type="radio" name="q8">3 ta qator</label>
+      <label class="quiz-option" data-q="q8" data-v="b"><input type="radio" name="q8">3 ta bir xil ustun</label>
+      <label class="quiz-option" data-q="q8" data-v="c"><input type="radio" name="q8">3 ta animatsiya</label>
+      <label class="quiz-option" data-q="q8" data-v="d"><input type="radio" name="q8">3 ta uslub</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. Grid'dagi auto-fill nima uchun foydali?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a"><input type="radio" name="q9">Ustunlar soni qat'iy bo'lishi uchun</label>
+      <label class="quiz-option" data-q="q9" data-v="b"><input type="radio" name="q9">Moslashuvchan galereyalar uchun</label>
+      <label class="quiz-option" data-q="q9" data-v="c"><input type="radio" name="q9">Animatsiyalar uchun</label>
+      <label class="quiz-option" data-q="q9" data-v="d"><input type="radio" name="q9">Ranglar uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. grid-area elementga nimani biriktiradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a"><input type="radio" name="q10">Fon rangini</label>
+      <label class="quiz-option" data-q="q10" data-v="b"><input type="radio" name="q10">Nomlangan hududni</label>
+      <label class="quiz-option" data-q="q10" data-v="c"><input type="radio" name="q10">Shrift o'lchamini</label>
+      <label class="quiz-option" data-q="q10" data-v="d"><input type="radio" name="q10">Chekinishlarni</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result"><div class="quiz-score" id="score"></div><div class="quiz-feedback" id="feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <a href="7-animations.uz.html" class="lesson-back-btn">← Oldingi</a>
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="9-css-project.uz.html" class="lesson-next-btn">Keyingi →</a>
+  </div>
+</div>
+
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script src="../../assets/js/i18n.js"></script>
+<script>
+  initLessonProgress(17, 25);
+  initQuiz({ q1:'b', q2:'b', q3:'c', q4:'b', q5:'b', q6:'b', q7:'c', q8:'b', q9:'b', q10:'b' });
+  initCompleteButton('css-8', '9-css-project.uz.html');
+</script>
+</body>
+</html>

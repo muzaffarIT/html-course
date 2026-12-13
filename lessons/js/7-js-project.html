@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Урок 7: JS Финальный проект — WebAcademy</title>
   <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
 </head>
 <body class="lesson-page">
 <div class="lesson-topbar">
@@ -19,9 +20,6 @@
     <h1>Урок 7: Финальный проект — Интерактивный список дел</h1>
     <div class="lesson-meta">
       <span>⏱ 50–60 минут</span><span>📝 10 вопросов</span><span>🔢 Урок 7 из 7</span>
-    </div>
-    <div class="lang-uz" style="display:none;background:rgba(245,158,11,0.1);border-left:3px solid #f59e0b;padding:1rem;border-radius:8px;margin-top:1rem">
-      <strong>🇺🇿:</strong> Bu oxirgi JavaScript darsi! Biz to'liq interaktiv "Vazifalar ro'yxati" (To-Do List) ilovasini quramiz.
     </div>
   </div>
 
@@ -277,13 +275,6 @@ input:focus { outline:none; border-color:#f59e0b; }
   initLessonProgress(25, 25);
   initQuiz({ q1:'b', q2:'b', q3:'b', q4:'b', q5:'b', q6:'b', q7:'b', q8:'b', q9:'b', q10:'c' });
   initCompleteButton('js-7', '../../dashboard.html');
-  document.addEventListener('DOMContentLoaded', () => {
-    function updateLangBlocks() {
-      const lang = localStorage.getItem('wa_lang') || 'ru';
-      document.querySelectorAll('.lang-uz').forEach(el => { el.style.display = lang === 'uz' ? 'block' : 'none'; });
-    }
-    updateLangBlocks();
-  });
 </script>
 </body>
 </html>

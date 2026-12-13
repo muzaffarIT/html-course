@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS 4-dars: Blok modeli — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:52%"></div></div>
+  <span class="lesson-progress-label">13 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge css">🎨 CSS</div>
+    <h1>4-dars: CSS blok modeli</h1>
+    <div class="lesson-meta"><span>⏱ 40 daqiqa</span><span>📝 10 ta savol</span><span>🔢 7 darsdan 4-dars</span></div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📦 Box Model nima?</h2>
+    <p>CSSda har bir HTML element <strong>to'rtburchak quti (box)</strong> sifatida ko'riladi. Bu model to'rt qatlamdan iborat (tashqaridan ichkariga):</p>
+    <ol>
+      <li><strong>Margin</strong> (tashqi chekinish) — element atrofidagi bo'sh joy</li>
+      <li><strong>Border</strong> (ramka) — elementning cheti</li>
+      <li><strong>Padding</strong> (ichki chekinish) — ramka ichidagi bo'sh joy</li>
+      <li><strong>Content</strong> (tarkib) — matn yoki rasmning o'zi</li>
+    </ol>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📦 Box Model misoli</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>.box {
+  /* Tarkib */
+  width: 200px;
+  height: 100px;
+
+  /* Ichki chekinish */
+  padding: 20px;           /* hamma tomondan */
+  padding: 10px 20px;      /* tepa-past | chap-o'ng */
+  padding: 10px 15px 20px 25px; /* tepa | o'ng | past | chap */
+  padding-top: 10px;       /* faqat tepadan */
+
+  /* Ramka */
+  border: 2px solid #7C3AED;
+  border-width: 2px;
+  border-style: solid;     /* solid | dashed | dotted | none */
+  border-color: purple;
+  border-radius: 12px;     /* yumaloq burchaklar */
+
+  /* Tashqi chekinish */
+  margin: 20px;
+  margin: 0 auto;          /* gorizontal bo'yicha markazlash */
+  margin-top: 30px;
+}</code></pre>
+    </div>
+    <div class="info-box">💡 <strong>Muhim!</strong> Odatda <code>width</code> va <code>height</code> — faqat tarkibning o'lchami. Padding va border ularning ustiga qo'shiladi. Buni tuzatish uchun <code>box-sizing: border-box</code> dan foydalan</div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🔧 box-sizing: border-box</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🔧 box-sizing</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>/* Eng yaxshi usul — har doim CSS boshiga qo'sh */
+* {
+  box-sizing: border-box;
+}
+
+/* Endi width ichiga padding va border ham kiradi!
+   border-box'siz: width=200px + padding=40px = jami 240px
+   border-box bilan: width=200px (padding allaqachon ichida) */
+
+.card {
+  width: 300px;     /* bu YAKUNIY kenglik */
+  padding: 20px;    /* 300px ichiga kiradi */
+  border: 2px solid #ccc;  /* bu ham ichiga kiradi */
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🌟 Soyalar va vizual effektlar</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🌟 Box Shadow</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>/* box-shadow: x y blur spread color */
+box-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+box-shadow: 0 0 30px rgba(124,58,237,0.4); /* nur taratish */
+
+/* Bir nechta soya */
+box-shadow: 0 2px 8px rgba(0,0,0,0.2),
+            0 0 20px rgba(124,58,237,0.15);
+
+/* Ichki soya */
+box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+
+/* outline — ramkadan tashqaridagi kontur (joylashuvga ta'sir qilmaydi) */
+outline: 2px solid #7C3AED;
+outline-offset: 3px;</code></pre>
+    </div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header"><h3>🚀 Muharrir — Box Model</h3><button class="run-btn">▶ Ishga tushirish</button></div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial;
+    background: #f0f0f5;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+
+  /* Asosiy kartochka */
+  .card {
+    width: 350px;
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  .card-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #7C3AED;
+    margin-bottom: 8px;
+  }
+
+  .card-text {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+
+  /* Turli padding'li tugmalar */
+  .btn-sm { padding: 6px 14px; font-size: 13px; }
+  .btn-md { padding: 10px 20px; font-size: 15px; }
+  .btn-lg { padding: 14px 28px; font-size: 17px; }
+
+  .btn {
+    background: #7C3AED;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-block;
+    margin: 5px;
+    box-shadow: 0 4px 12px rgba(124,58,237,0.3);
+    font-weight: bold;
+  }
+
+  /* margin namoyishi */
+  .margin-demo {
+    background: #fef3c7;
+    border: 3px dashed #f59e0b;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 30px;  /* o'zgartirib ko'r! */
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <h1>📦 CSS blok modeli</h1>
+
+  <div class="card">
+    <div class="card-title">WebAcademy</div>
+    <p class="card-text">Muzaffar Xayotovning bolalar uchun platformasi.
+    Bu kartochka: width=350px, padding=25px, border-radius=16px.</p>
+    <button class="btn btn-sm">Kichik</button>
+    <button class="btn btn-md">O'rtacha</button>
+    <button class="btn btn-lg">Katta</button>
+  </div>
+
+  <div class="margin-demo">
+    <strong>margin: 30px</strong><br>
+    Bu chekinishlar blokdan tashqarida<br>
+    <small>CSSdagi margin'ni o'zgartir!</small>
+  </div>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ padding, margin va border-radius'ni o'zgartir — nima bo'lishini kuzat!</div>
+  </div>
+
+  <div class="exercise-section">
+    <h2>📝 Topshiriq</h2>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span>CSS boshiga <code>* { box-sizing: border-box; }</code> qo'sh</li>
+      <li><span class="task-num">2</span>Profil kartochkasini yarat: avatar + ism + tavsif</li>
+      <li><span class="task-num">3</span>Aniq padding (kamida 20px) va margin ber</li>
+      <li><span class="task-num">4</span>Kartochkaga chiroyli box-shadow soyasini qo'sh</li>
+      <li><span class="task-num">5</span>Kartochkani sahifa markaziga <code>margin: 0 auto</code> orqali joylashtir</li>
+    </ul>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 Box Model bo'yicha test</h2><p class="quiz-subtitle">Blok modeli haqida 10 ta savol</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. Box Modelning eng markazida nima turadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a">Margin</label>
+      <label class="quiz-option" data-q="q1" data-v="b">Border</label>
+      <label class="quiz-option" data-q="q1" data-v="c">Content (tarkib)</label>
+      <label class="quiz-option" data-q="q1" data-v="d">Padding</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. margin: 0 auto nima qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a">Barcha chekinishlarni olib tashlaydi</label>
+      <label class="quiz-option" data-q="q2" data-v="b">Blok elementni gorizontal bo'yicha markazlaydi</label>
+      <label class="quiz-option" data-q="q2" data-v="c">Avtomatik balandlik qo'shadi</label>
+      <label class="quiz-option" data-q="q2" data-v="d">Vertikal bo'yicha markazlaydi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. box-sizing: border-box nima uchun kerak?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a">Ramkani olib tashlaydi</label>
+      <label class="quiz-option" data-q="q3" data-v="b">width/height ichiga padding va border ham kirishi uchun</label>
+      <label class="quiz-option" data-q="q3" data-v="c">Avtomatik chekinishlar qo'shadi</label>
+      <label class="quiz-option" data-q="q3" data-v="d">Elementni yumaloq qiladi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. padding: 10px 20px nimani anglatadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a">Chapda 10px, o'ngda 20px</label>
+      <label class="quiz-option" data-q="q4" data-v="b">Tepa va pastdan 10px, chap va o'ngdan 20px</label>
+      <label class="quiz-option" data-q="q4" data-v="c">Pastdan tashqari hamma joyda 10px, pastda 20px</label>
+      <label class="quiz-option" data-q="q4" data-v="d">Tepadan 20px, pastdan 10px</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. border: 2px solid red nimani anglatadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a">2px punktirli qizil ramka</label>
+      <label class="quiz-option" data-q="q5" data-v="b">2px yaxlit qizil ramka</label>
+      <label class="quiz-option" data-q="q5" data-v="c">2px qizil fon</label>
+      <label class="quiz-option" data-q="q5" data-v="d">2px tashqi chekinish</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. Margin nima?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a">Ichki chekinish</label>
+      <label class="quiz-option" data-q="q6" data-v="b">Element ramkasi</label>
+      <label class="quiz-option" data-q="q6" data-v="c">Boshqa elementlardan tashqi chekinish</label>
+      <label class="quiz-option" data-q="q6" data-v="d">Tarkib o'lchami</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. box-shadow: 0 0 20px red nima yaratadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a">Qizil fon</label>
+      <label class="quiz-option" data-q="q7" data-v="b">Element atrofida qizil nur</label>
+      <label class="quiz-option" data-q="q7" data-v="c">Qizil ramka</label>
+      <label class="quiz-option" data-q="q7" data-v="d">Xato</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. border-radius: 50% elementni qanday qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a">Yarim shaffof</label>
+      <label class="quiz-option" data-q="q8" data-v="b">Yumaloq</label>
+      <label class="quiz-option" data-q="q8" data-v="c">Ikki baravar kichik</label>
+      <label class="quiz-option" data-q="q8" data-v="d">Ko'rinmas</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. padding: A B C D dagi qiymatlar tartibi qanday?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a">Chap, o'ng, tepa, past</label>
+      <label class="quiz-option" data-q="q9" data-v="b">Tepa, o'ng, past, chap (soat mili bo'yicha)</label>
+      <label class="quiz-option" data-q="q9" data-v="c">Tepa, past, chap, o'ng</label>
+      <label class="quiz-option" data-q="q9" data-v="d">O'ng, chap, tepa, past</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. outline'ning border'dan farqi nimada?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a">Ikkalasi bir xil</label>
+      <label class="quiz-option" data-q="q10" data-v="b">Outline joylashuvga ta'sir qilmaydi (joy egallamaydi)</label>
+      <label class="quiz-option" data-q="q10" data-v="c">Outline har doim element ichida bo'ladi</label>
+      <label class="quiz-option" data-q="q10" data-v="d">Outline faqat matn uchun</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result"><div class="quiz-score"></div><div class="quiz-feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="5-display-flex.uz.html" class="lesson-next-btn">Keyingi dars →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script>
+  initLessonProgress(13, 25);
+  initQuiz({ q1:'c', q2:'b', q3:'b', q4:'b', q5:'b', q6:'c', q7:'b', q8:'b', q9:'b', q10:'b' });
+  initCompleteButton('css-4', '5-display-flex.uz.html');
+</script>
+</body>
+</html>

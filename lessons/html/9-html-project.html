@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Урок 9: Финальный проект HTML — WebAcademy</title>
   <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
 </head>
 <body class="lesson-page">
 
@@ -24,9 +25,6 @@
       <span>⏱ 50–60 минут</span>
       <span>📝 10 вопросов</span>
       <span>🔢 Урок 9 из 9</span>
-    </div>
-    <div class="lang-uz" style="display:none;background:rgba(99,102,241,0.1);border-left:3px solid #6366f1;padding:1rem;border-radius:8px;margin-top:1rem">
-      <strong>🇺🇿 O'zbek tilida:</strong> Bu oxirgi HTML darsi! Biz to'liq shaxsiy veb-sayt quramiz — sarlavha, rasm, jadval va formalar bilan.
     </div>
   </div>
 
@@ -383,18 +381,6 @@
   initLessonProgress(9, 25);
   initQuiz({ q1:'c', q2:'c', q3:'b', q4:'c', q5:'b', q6:'b', q7:'c', q8:'a', q9:'b', q10:'c' });
   initCompleteButton('html-9', '../../lessons/css/1-intro.html');
-
-  document.addEventListener('DOMContentLoaded', () => {
-    function updateLangBlocks() {
-      const lang = localStorage.getItem('wa_lang') || 'ru';
-      document.querySelectorAll('.lang-uz').forEach(el => {
-        el.style.display = lang === 'uz' ? 'block' : 'none';
-      });
-    }
-    updateLangBlocks();
-    const origSetLang = i18n.setLang.bind(i18n);
-    i18n.setLang = function(lang) { origSetLang(lang); updateLangBlocks(); };
-  });
 </script>
 </body>
 </html>

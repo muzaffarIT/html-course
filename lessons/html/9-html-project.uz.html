@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9-dars: HTML yakuniy loyihasi — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:36%"></div></div>
+  <span class="lesson-progress-label">9 / 25</span>
+</div>
+
+<div class="lesson-content">
+
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge html">🌐 HTML</div>
+    <h1>9-dars: Yakuniy loyiha — HTMLda shaxsiy sayt</h1>
+    <div class="lesson-meta">
+      <span>⏱ 50–60 daqiqa</span>
+      <span>📝 10 ta savol</span>
+      <span>🔢 9 darsdan 9-dars</span>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="theory-block">
+    <h2>🎯 Nima quramiz?</h2>
+    <p>Bu yakuniy darsda HTML kursida o'rgangan hamma narsadan foydalanib, <strong>to'liq shaxsiy sayt</strong> yaratamiz:</p>
+    <ul>
+      <li>✅ Sahifa tuzilmasi (DOCTYPE, html, head, body)</li>
+      <li>✅ Sarlavhalar va matn (h1-h6, p, strong, em)</li>
+      <li>✅ Havolalar va rasmlar (a, img)</li>
+      <li>✅ Ro'yxatlar va jadvallar (ul, ol, table)</li>
+      <li>✅ Formalar (form, input, button)</li>
+      <li>✅ Semantik belgilash (header, main, footer, nav)</li>
+      <li>✅ Media (audio/video, iframe)</li>
+    </ul>
+    <div class="success-box">🏆 <strong>Tabriklaymiz!</strong> Bu darsdan keyin HTML dasturchisi sertifikatini olasan!</div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="theory-block">
+    <h2>🗺️ Saytimiz tuzilmasi</h2>
+    <p>Shaxsiy saytimiz bir nechta bo'limdan iborat bo'ladi:</p>
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="code-block-title">📋 Sahifa tuzilmasi</span>
+        <button class="copy-btn">📋 Nusxa olish</button>
+      </div>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Mening shaxsiy saytim&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- 1. Navigatsiyali sarlavha qismi --&gt;
+  &lt;header&gt;
+    &lt;nav&gt;
+      &lt;a href="#about"&gt;Men haqimda&lt;/a&gt;
+      &lt;a href="#skills"&gt;Ko'nikmalar&lt;/a&gt;
+      &lt;a href="#contact"&gt;Aloqa&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;!-- 2. Asosiy kontent --&gt;
+  &lt;main&gt;
+    &lt;section id="about"&gt;...&lt;/section&gt;
+    &lt;section id="skills"&gt;...&lt;/section&gt;
+    &lt;section id="contact"&gt;...&lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;!-- 3. Pastki qism --&gt;
+  &lt;footer&gt;
+    &lt;p&gt;© 2025 Mening saytim&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="theory-block">
+    <h2>💡 "Men haqimda" bo'limi</h2>
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="code-block-title">👤 Men haqimda bo'limi</span>
+        <button class="copy-btn">📋 Nusxa olish</button>
+      </div>
+      <pre><code>&lt;section id="about"&gt;
+  &lt;h1&gt;Salom! Mening ismim Alisher 👋&lt;/h1&gt;
+  &lt;img src="photo.jpg" alt="Mening suratim" width="150"&gt;
+  &lt;p&gt;Men Toshkentdagi 15-maktabning &lt;strong&gt;5-sinfida&lt;/strong&gt; o'qiyman.&lt;/p&gt;
+  &lt;p&gt;Qiziqishlarim: &lt;em&gt;dasturlash&lt;/em&gt;, robotlar va matematika.&lt;/p&gt;
+
+  &lt;h2&gt;Sevimli fanlarim:&lt;/h2&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Matematika&lt;/li&gt;
+    &lt;li&gt;Informatika&lt;/li&gt;
+    &lt;li&gt;Fizika&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/section&gt;</code></pre>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="theory-block">
+    <h2>📊 Ko'nikmalar jadvali</h2>
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="code-block-title">📊 Ko'nikmalar jadvali</span>
+        <button class="copy-btn">📋 Nusxa olish</button>
+      </div>
+      <pre><code>&lt;section id="skills"&gt;
+  &lt;h2&gt;🚀 Mening ko'nikmalarim&lt;/h2&gt;
+  &lt;table border="1" style="border-collapse:collapse; width:100%"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Ko'nikma&lt;/th&gt;
+        &lt;th&gt;Daraja&lt;/th&gt;
+        &lt;th&gt;Holati&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;HTML&lt;/td&gt;
+        &lt;td&gt;⭐⭐⭐⭐⭐&lt;/td&gt;
+        &lt;td&gt;✅ Tugallandi&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;CSS&lt;/td&gt;
+        &lt;td&gt;⭐⭐⭐⭐&lt;/td&gt;
+        &lt;td&gt;📚 O'rganyapman&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;JavaScript&lt;/td&gt;
+        &lt;td&gt;⭐⭐⭐&lt;/td&gt;
+        &lt;td&gt;🔜 Tez orada&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/section&gt;</code></pre>
+    </div>
+  </div>
+
+  <!-- LIVE EDITOR -->
+  <div class="editor-section">
+    <div class="editor-header">
+      <h3>🚀 O'z shaxsiy saytingni yarat!</h3>
+      <button class="run-btn">▶ Ishga tushirish</button>
+    </div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Mening shaxsiy saytim</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; }
+    header { background: #1e293b; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+    header h2 { color: #a78bfa; font-size: 1.2rem; }
+    nav a { color: #94a3b8; text-decoration: none; margin-left: 15px; }
+    nav a:hover { color: #a78bfa; }
+    main { padding: 30px 20px; max-width: 600px; margin: 0 auto; }
+    h1 { font-size: 2rem; color: #a78bfa; margin-bottom: 15px; }
+    .avatar { width: 80px; height: 80px; background: linear-gradient(135deg,#a78bfa,#f59e0b); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 15px; }
+    p { color: #94a3b8; margin-bottom: 10px; line-height: 1.6; }
+    h2 { color: #60a5fa; margin: 20px 0 10px; }
+    ul, ol { padding-left: 20px; color: #94a3b8; }
+    li { margin: 5px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th { background: #1e293b; color: #a78bfa; padding: 8px; text-align: left; }
+    td { padding: 8px; border-bottom: 1px solid #1e293b; }
+    .contact-form { background: #1e293b; padding: 20px; border-radius: 10px; margin-top: 20px; }
+    input, textarea { width: 100%; background: #0f172a; border: 1px solid #334155; color: white; padding: 10px; border-radius: 6px; margin: 5px 0 10px; }
+    button { background: #a78bfa; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; width: 100%; }
+    footer { background: #1e293b; text-align: center; padding: 15px; color: #64748b; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>🚀 Mening saytim</h2>
+    <nav>
+      <a href="#about">Men haqimda</a>
+      <a href="#skills">Ko'nikmalar</a>
+      <a href="#contact">Aloqa</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="avatar">😊</div>
+      <h1>Salom! Mening ismim Alisher 👋</h1>
+      <p>Men <strong>5-sinfda</strong> o'qiyman va dasturchi bo'lishni orzu qilaman!</p>
+      <p>Qiziqishlarim: <em>dasturlash</em>, robotlar va matematika.</p>
+
+      <h2>📚 Sevimli fanlarim:</h2>
+      <ol>
+        <li>Matematika</li>
+        <li>Informatika</li>
+        <li>Fizika</li>
+      </ol>
+    </section>
+
+    <section id="skills">
+      <h2>🚀 Mening ko'nikmalarim</h2>
+      <table>
+        <tr><th>Ko'nikma</th><th>Daraja</th><th>Holati</th></tr>
+        <tr><td>HTML</td><td>⭐⭐⭐⭐⭐</td><td>✅</td></tr>
+        <tr><td>CSS</td><td>⭐⭐⭐</td><td>📚</td></tr>
+        <tr><td>JavaScript</td><td>⭐⭐</td><td>🔜</td></tr>
+      </table>
+    </section>
+
+    <section id="contact">
+      <h2>📬 Men bilan bog'lanish</h2>
+      <div class="contact-form">
+        <input type="text" placeholder="Isming">
+        <input type="email" placeholder="Email">
+        <textarea rows="3" placeholder="Xabaring..."></textarea>
+        <button>📨 Yuborish</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Alisher | WebAcademy'da yaratilgan 🚀</p>
+  </footer>
+</body>
+</html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Ism va ma'lumotlarni o'zingnikiga almashtir. To'liq shaxsiy sayt yarat!</div>
+  </div>
+
+  <!-- EXERCISE -->
+  <div class="exercise-section">
+    <h2>📝 Yakuniy topshiriq</h2>
+    <p>O'rganganlaringdan foydalanib, o'zingning to'liq shaxsiy saytingni yarat:</p>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span>Navigatsiyali header va footer qo'sh</li>
+      <li><span class="task-num">2</span>O'zing haqingda haqiqiy ma'lumotlar bilan "Men haqimda" bo'limini yoz</li>
+      <li><span class="task-num">3</span>Ko'nikmalar yoki yutuqlar jadvalini yarat</li>
+      <li><span class="task-num">4</span>Qayta aloqa formasini qo'sh</li>
+      <li><span class="task-num">5</span>Semantik teglardan foydalan: &lt;header&gt;, &lt;main&gt;, &lt;section&gt;, &lt;footer&gt;</li>
+    </ul>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-section">
+    <h2>🧠 HTML bo'yicha yakuniy test</h2>
+    <p class="quiz-subtitle">HTML bo'yicha barcha bilimlarni tekshirish. Kamida 60% to'plash kerak.</p>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">1. Qaysi teg sahifadagi butun kontentning asosiy konteyneri hisoblanadi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q1" data-v="a"><input type="radio" name="q1">&lt;html&gt;</label>
+        <label class="quiz-option" data-q="q1" data-v="b"><input type="radio" name="q1">&lt;main&gt;</label>
+        <label class="quiz-option" data-q="q1" data-v="c"><input type="radio" name="q1">&lt;body&gt;</label>
+        <label class="quiz-option" data-q="q1" data-v="d"><input type="radio" name="q1">&lt;content&gt;</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">2. Qaysi teg raqamli ro'yxat yaratadi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q2" data-v="a"><input type="radio" name="q2">&lt;ul&gt;</label>
+        <label class="quiz-option" data-q="q2" data-v="b"><input type="radio" name="q2">&lt;nl&gt;</label>
+        <label class="quiz-option" data-q="q2" data-v="c"><input type="radio" name="q2">&lt;ol&gt;</label>
+        <label class="quiz-option" data-q="q2" data-v="d"><input type="radio" name="q2">&lt;list&gt;</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">3. HTMLga rasm qanday qo'shiladi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q3" data-v="a"><input type="radio" name="q3">&lt;picture src="img.jpg"&gt;</label>
+        <label class="quiz-option" data-q="q3" data-v="b"><input type="radio" name="q3">&lt;img src="img.jpg" alt="..."&gt;</label>
+        <label class="quiz-option" data-q="q3" data-v="c"><input type="radio" name="q3">&lt;image href="img.jpg"&gt;</label>
+        <label class="quiz-option" data-q="q3" data-v="d"><input type="radio" name="q3">&lt;photo src="img.jpg"&gt;</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">4. Saytning yuqori qismi (shapka) uchun qaysi teg ishlatiladi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q4" data-v="a"><input type="radio" name="q4">&lt;top&gt;</label>
+        <label class="quiz-option" data-q="q4" data-v="b"><input type="radio" name="q4">&lt;head&gt;</label>
+        <label class="quiz-option" data-q="q4" data-v="c"><input type="radio" name="q4">&lt;header&gt;</label>
+        <label class="quiz-option" data-q="q4" data-v="d"><input type="radio" name="q4">&lt;banner&gt;</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">5. &lt;a href="..."&gt; tegi nima yaratadi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q5" data-v="a"><input type="radio" name="q5">Rasm</label>
+        <label class="quiz-option" data-q="q5" data-v="b"><input type="radio" name="q5">Havola</label>
+        <label class="quiz-option" data-q="q5" data-v="c"><input type="radio" name="q5">Tugma</label>
+        <label class="quiz-option" data-q="q5" data-v="d"><input type="radio" name="q5">Forma</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">6. &lt;img&gt; tegi uchun qaysi atribut majburiy?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q6" data-v="a"><input type="radio" name="q6">width</label>
+        <label class="quiz-option" data-q="q6" data-v="b"><input type="radio" name="q6">alt</label>
+        <label class="quiz-option" data-q="q6" data-v="c"><input type="radio" name="q6">title</label>
+        <label class="quiz-option" data-q="q6" data-v="d"><input type="radio" name="q6">border</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">7. Qaysi teg navigatsiya menyusini bildiradi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q7" data-v="a"><input type="radio" name="q7">&lt;menu&gt;</label>
+        <label class="quiz-option" data-q="q7" data-v="b"><input type="radio" name="q7">&lt;navbar&gt;</label>
+        <label class="quiz-option" data-q="q7" data-v="c"><input type="radio" name="q7">&lt;nav&gt;</label>
+        <label class="quiz-option" data-q="q7" data-v="d"><input type="radio" name="q7">&lt;navigation&gt;</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">8. &lt;table&gt; tegi nima uchun ishlatiladi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q8" data-v="a"><input type="radio" name="q8">Ma'lumotlar jadvalini yaratish uchun</label>
+        <label class="quiz-option" data-q="q8" data-v="b"><input type="radio" name="q8">Rasm qo'yish uchun</label>
+        <label class="quiz-option" data-q="q8" data-v="c"><input type="radio" name="q8">Forma yaratish uchun</label>
+        <label class="quiz-option" data-q="q8" data-v="d"><input type="radio" name="q8">Video qo'shish uchun</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">9. DOCTYPE nima?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q9" data-v="a"><input type="radio" name="q9">Hujjat nomi</label>
+        <label class="quiz-option" data-q="q9" data-v="b"><input type="radio" name="q9">Brauzer uchun hujjat turini e'lon qilish</label>
+        <label class="quiz-option" data-q="q9" data-v="c"><input type="radio" name="q9">Sahifa tili</label>
+        <label class="quiz-option" data-q="q9" data-v="d"><input type="radio" name="q9">Sahifa kodirovkasi</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">10. &lt;footer&gt; tegi nima uchun ishlatiladi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q10" data-v="a"><input type="radio" name="q10">Sahifaning yuqori qismi uchun</label>
+        <label class="quiz-option" data-q="q10" data-v="b"><input type="radio" name="q10">Asosiy kontent uchun</label>
+        <label class="quiz-option" data-q="q10" data-v="c"><input type="radio" name="q10">Sahifaning pastki qismi uchun</label>
+        <label class="quiz-option" data-q="q10" data-v="d"><input type="radio" name="q10">Navigatsiya uchun</label>
+      </div>
+    </div>
+
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result">
+      <div class="quiz-score" id="score"></div>
+      <div class="quiz-feedback" id="feedback"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER NAV -->
+  <div class="lesson-footer-nav">
+    <a href="8-html5-media.uz.html" class="lesson-back-btn">← Oldingi dars</a>
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ HTML kursini yakunlash 🏆</button>
+    <a href="../../lessons/css/1-intro.uz.html" class="lesson-next-btn">CSS ga o'tish →</a>
+  </div>
+
+</div>
+
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script src="../../assets/js/i18n.js"></script>
+<script>
+  initLessonProgress(9, 25);
+  initQuiz({ q1:'c', q2:'c', q3:'b', q4:'c', q5:'b', q6:'b', q7:'c', q8:'a', q9:'b', q10:'c' });
+  initCompleteButton('html-9', '../../lessons/css/1-intro.uz.html');
+</script>
+</body>
+</html>

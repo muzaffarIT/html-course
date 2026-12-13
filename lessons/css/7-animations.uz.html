@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS 7-dars: Animatsiyalar — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:64%"></div></div>
+  <span class="lesson-progress-label">16 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge css">🎨 CSS</div>
+    <h1>7-dars: CSS animatsiyalar</h1>
+    <div class="lesson-meta"><span>⏱ 45 daqiqa</span><span>📝 10 ta savol</span><span>🔢 7 darsdan 7-dars</span></div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🎬 @keyframes orqali animatsiyalar</h2>
+    <p>CSS animatsiyalari <code>@keyframes</code> qoidasi yordamida yaratiladi — u element vaqtning ma'lum lahzalarida qanday o'zgarishi kerakligini tasvirlaydi.</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🎬 @keyframes va animation</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>/* 1. Animatsiya yaratish */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes rainbow {
+  0%   { background: #f59e0b; }
+  25%  { background: #ec4899; }
+  50%  { background: #7C3AED; }
+  75%  { background: #3B82F6; }
+  100% { background: #f59e0b; }
+}
+
+/* 2. Animatsiyani qo'llash */
+.element {
+  animation-name: fadeIn;
+  animation-duration: 1s;        /* davomiyligi */
+  animation-timing-function: ease; /* silliqligi: ease, linear, ease-in, ease-out */
+  animation-delay: 0.5s;         /* boshlanishdan oldingi kechikish */
+  animation-iteration-count: 1;  /* takrorlar soni: infinite = cheksiz */
+  animation-direction: normal;   /* normal | reverse | alternate */
+  animation-fill-mode: forwards; /* oxirgi holatda qoldirish */
+
+  /* Qisqa yozuv */
+  animation: fadeIn 1s ease 0.5s forwards;
+  animation: spin 2s linear infinite;
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>⚡ Transform — shaklni o'zgartirish</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">⚡ Transform funksiyalari</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>/* Siljitish */
+transform: translateX(50px);      /* o'ngga */
+transform: translateY(-20px);     /* yuqoriga */
+transform: translate(20px, -10px); /* X va Y bo'yicha */
+
+/* Kattalashtirish va kichraytirish */
+transform: scale(1.2);    /* 1.2 marta kattalashtirish */
+transform: scale(0.8);    /* kichraytirish */
+transform: scaleX(2);     /* X bo'yicha cho'zish */
+
+/* Burish */
+transform: rotate(45deg);  /* 45° ga burish */
+transform: rotateY(180deg); /* ag'darish (3D) */
+
+/* Qiyshaytirish */
+transform: skewX(20deg);  /* X bo'yicha qiyshaytirish */
+
+/* Birlashtirish */
+transform: translateY(-5px) scale(1.05) rotate(3deg);</code></pre>
+    </div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header"><h3>🚀 Muharrir — Animatsiyalar</h3><button class="run-btn">▶ Ishga tushirish</button></div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: Arial;
+    background: #0D0D1A;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 30px;
+  }
+
+  /* Paydo bo'lish animatsiyasi */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Pulsatsiya */
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(124,58,237,0.3); }
+    50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(124,58,237,0.6); }
+  }
+
+  /* Aylanish */
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* To'lqin */
+  @keyframes wave {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  /* Kamalak */
+  @keyframes rainbow {
+    0%   { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+    33%  { background: linear-gradient(135deg, #7C3AED, #EC4899); }
+    66%  { background: linear-gradient(135deg, #3B82F6, #14B8A6); }
+    100% { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+  }
+
+  .title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #A78BFA;
+    animation: fadeInUp 1s ease forwards;
+    text-align: center;
+  }
+
+  .cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .card {
+    width: 140px;
+    height: 140px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    animation: fadeInUp 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.1s; animation: fadeInUp 0.8s 0.1s ease forwards, pulse 3s 1s ease-in-out infinite; background: linear-gradient(135deg, #7C3AED, #EC4899); }
+  .card:nth-child(2) { animation-delay: 0.2s; animation: fadeInUp 0.8s 0.2s ease forwards; background: linear-gradient(135deg, #3B82F6, #14B8A6); }
+  .card:nth-child(3) { animation-delay: 0.3s; animation: fadeInUp 0.8s 0.3s ease forwards; background: linear-gradient(135deg, #f59e0b, #ef4444); }
+
+  .card .emoji { font-size: 2.5rem; margin-bottom: 8px; }
+
+  .spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid rgba(124,58,237,0.2);
+    border-top-color: #7C3AED;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  .wave-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #A78BFA;
+    animation: wave 1s ease-in-out infinite;
+  }
+
+  .dot:nth-child(2) { animation-delay: 0.15s; background: #EC4899; }
+  .dot:nth-child(3) { animation-delay: 0.3s;  background: #3B82F6; }
+  .dot:nth-child(4) { animation-delay: 0.45s; background: #14B8A6; }
+  .dot:nth-child(5) { animation-delay: 0.6s;  background: #F59E0B; }
+</style>
+</head>
+<body>
+  <h1 class="title">🎬 CSS animatsiyalar!</h1>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🌐</div>
+      <span>HTML</span>
+    </div>
+    <div class="card">
+      <div class="emoji">🎨</div>
+      <span>CSS</span>
+    </div>
+    <div class="card">
+      <div class="emoji">⚡</div>
+      <span>JavaScript</span>
+    </div>
+  </div>
+
+  <div class="spinner"></div>
+
+  <div class="wave-row">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Turli effektlar olish uchun animation-duration va animation-delay qiymatlarini o'zgartirib ko'r!</div>
+  </div>
+
+  <div class="exercise-section">
+    <h2>📝 CSS bo'yicha yakuniy topshiriq</h2>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span>Sahifa sarlavhasi uchun fadeIn animatsiyasini yarat</li>
+      <li><span class="task-num">2</span>Har xil animation-delay qiymatli 3 yoki undan ko'p element yasa (kaskad effekti)</li>
+      <li><span class="task-num">3</span>@keyframes yordamida tugmaga cheksiz pulsatsiya qo'sh</li>
+      <li><span class="task-num">4</span>Spinner (aylanib turadigan element) yarat</li>
+      <li><span class="task-num">5</span>Kartochkalarga transition va transform yordamida hover animatsiyasini qo'sh</li>
+    </ul>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 CSS animatsiyalari bo'yicha test</h2><p class="quiz-subtitle">CSS bo'yicha yakuniy test — 10 ta savol!</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. @keyframes qoidasi nima uchun ishlatiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a">Rang berish uchun</label>
+      <label class="quiz-option" data-q="q1" data-v="b">Animatsiya yaratish uchun</label>
+      <label class="quiz-option" data-q="q1" data-v="c">O'zgaruvchilar yaratish uchun</label>
+      <label class="quiz-option" data-q="q1" data-v="d">Media so'rovlar uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. animation-iteration-count: infinite nimani bildiradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a">Animatsiya umuman ijro etilmaydi</label>
+      <label class="quiz-option" data-q="q2" data-v="b">Animatsiya cheksiz takrorlanadi</label>
+      <label class="quiz-option" data-q="q2" data-v="c">Animatsiya 1 marta ijro etiladi</label>
+      <label class="quiz-option" data-q="q2" data-v="d">Cheksiz kechikish</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. transform: scale(2) elementni qanday qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a">Ikki marta kichikroq</label>
+      <label class="quiz-option" data-q="q3" data-v="b">Ikki marta kattaroq</label>
+      <label class="quiz-option" data-q="q3" data-v="c">Ikkita (nusxasini yaratadi)</label>
+      <label class="quiz-option" data-q="q3" data-v="d">50% shaffof</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. animation-delay: 0.5s nimani bildiradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a">Animatsiya davomiyligi 0.5 soniya</label>
+      <label class="quiz-option" data-q="q4" data-v="b">Animatsiya 0.5 soniyadan keyin boshlanadi</label>
+      <label class="quiz-option" data-q="q4" data-v="c">Sekinlashish tezligi</label>
+      <label class="quiz-option" data-q="q4" data-v="d">Animatsiya 0.5 soniyadan keyin takrorlanadi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. animation-fill-mode: forwards nima qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a">Animatsiyani orqaga aylantiradi</label>
+      <label class="quiz-option" data-q="q5" data-v="b">Animatsiyadan keyin element oxirgi holatida qoladi</label>
+      <label class="quiz-option" data-q="q5" data-v="c">Animatsiyani tezlashtiradi</label>
+      <label class="quiz-option" data-q="q5" data-v="d">Animatsiyani ichki elementlarga qo'llaydi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. transform: rotate(90deg) elementni qanchaga buradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a">O'lchamining 90 foiziga</label>
+      <label class="quiz-option" data-q="q6" data-v="b">Soat mili bo'yicha 90 gradusga</label>
+      <label class="quiz-option" data-q="q6" data-v="c">O'ngga 90 pikselga</label>
+      <label class="quiz-option" data-q="q6" data-v="d">Soat miliga qarshi 90° ga</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. animation-timing-function: linear nimani bildiradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a">Animatsiya oxiriga qarab tezlashadi</label>
+      <label class="quiz-option" data-q="q7" data-v="b">Animatsiya bir xil tezlikda boradi</label>
+      <label class="quiz-option" data-q="q7" data-v="c">Animatsiya to'g'ri chiziq bo'ylab harakatlanadi</label>
+      <label class="quiz-option" data-q="q7" data-v="d">Animatsiya oxiriga qarab sekinlashadi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. @keyframes ichidagi from kalit so'zi nimaga teng?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a">50%</label>
+      <label class="quiz-option" data-q="q8" data-v="b">100%</label>
+      <label class="quiz-option" data-q="q8" data-v="c">0%</label>
+      <label class="quiz-option" data-q="q8" data-v="d">-1%</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. animation-direction: alternate nimani bildiradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a">Animatsiya faqat oldinga boradi</label>
+      <label class="quiz-option" data-q="q9" data-v="b">Har bir juft sikl teskari yo'nalishda boradi</label>
+      <label class="quiz-option" data-q="q9" data-v="c">Animatsiya to'xtaydi</label>
+      <label class="quiz-option" data-q="q9" data-v="d">Tasodifiy yo'nalish</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. Animatsiya (@keyframes) transition dan nimasi bilan farq qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a">Hech narsasi bilan</label>
+      <label class="quiz-option" data-q="q10" data-v="b">Transition hodisa (hover) bilan ishga tushadi, @keyframes esa o'zi avtomatik ishga tusha oladi</label>
+      <label class="quiz-option" data-q="q10" data-v="c">@keyframes faqat ranglar uchun</label>
+      <label class="quiz-option" data-q="q10" data-v="d">Transition brauzersiz ishlaydi</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result"><div class="quiz-score"></div><div class="quiz-feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="8-css-grid.uz.html" class="lesson-next-btn">Keyingi dars →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script>
+  initLessonProgress(16, 25);
+  initQuiz({ q1:'b', q2:'b', q3:'b', q4:'b', q5:'b', q6:'b', q7:'b', q8:'c', q9:'b', q10:'b' });
+  initCompleteButton('css-7', '8-css-grid.uz.html');
+</script>
+</body>
+</html>

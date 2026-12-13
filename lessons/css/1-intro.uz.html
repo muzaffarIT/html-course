@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS 1-dars: Kirish — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:40%"></div></div>
+  <span class="lesson-progress-label">10 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge css">🎨 CSS</div>
+    <h1>1-dars: CSS'ga kirish</h1>
+    <div class="lesson-meta"><span>⏱ 35 daqiqa</span><span>📝 10 ta savol</span><span>🔢 7 darsdan 1-dars</span></div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🎨 CSS nima?</h2>
+    <p><strong>CSS</strong> (Cascading Style Sheets — kaskadli uslublar jadvallari) — HTML sahifa <em>qanday ko'rinishini</em> tasvirlaydigan til. HTML sahifaning tuzilmasini yaratadi, CSS esa uni chiroyli qiladi!</p>
+    <p>CSS bo'lmaganida hamma saytlar zerikarli matnli hujjatlarga o'xshab qolardi — oq fonda qora matn. Ranglar, shriftlar, o'lchamlar, elementlarning joylashuvi, animatsiyalar va yana ko'p narsalar uchun CSS javob beradi.</p>
+    <div class="info-box">💡 CSS nomidagi <strong>Cascading</strong> (kaskadli) so'zining sababi shuki, uslublar ota elementlardan ichidagi bola elementlarga «kaskad» bo'lib o'tadi (meros qilib olinadi).</div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📋 CSS qo'shishning uch usuli</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📋 CSS ulash usullari</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>&lt;!-- 1. Tashqi fayl (ENG YAXSHI usul!) --&gt;
+&lt;head&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+
+&lt;!-- 2. head ichidagi style tegida --&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    h1 { color: purple; }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;!-- 3. Inline (to'g'ridan-to'g'ri tegning o'zida — tavsiya etilmaydi) --&gt;
+&lt;h1 style="color: purple; font-size: 32px;"&gt;Sarlavha&lt;/h1&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🎯 CSS sintaksisi — selektorlar va xususiyatlar</h2>
+    <p>CSS qoidasi <strong>selektor</strong> va <strong>e'lonlar bloki</strong>dan iborat:</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🎯 CSS sintaksisi</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>selektor {
+  xususiyat: qiymat;
+  xususiyat: qiymat;
+}
+
+/* Selektorlarga misollar: */
+
+/* Teg bo'yicha */
+h1 { color: purple; }
+p  { font-size: 16px; }
+
+/* Klass bo'yicha (class="btn") */
+.btn { background: blue; color: white; }
+
+/* id bo'yicha (id="header") */
+#header { background: black; }
+
+/* Atribut bo'yicha */
+input[type="email"] { border: 2px solid blue; }
+
+/* Bir nechta selektor */
+h1, h2, h3 { font-family: Arial; }
+
+/* Ichma-ich joylashgan element */
+nav a { color: white; text-decoration: none; }
+
+/* Barcha elementlar */
+* { box-sizing: border-box; }</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>⚡ Asosiy CSS xususiyatlari</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">⚡ Asosiy xususiyatlar</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>/* Matn */
+color: red;              /* matn rangi */
+font-size: 18px;         /* shrift o'lchami */
+font-weight: bold;       /* qalinlik */
+text-align: center;      /* tekislash */
+text-decoration: none;   /* tagiga chizish */
+
+/* Fon */
+background-color: #f5f5f5;
+background-image: url('bg.jpg');
+
+/* O'lchamlar */
+width: 300px;
+height: 200px;
+max-width: 100%;
+
+/* Chekinishlar */
+margin: 20px;            /* tashqi chekinish */
+padding: 10px;           /* ichki chekinish */
+
+/* Ramka */
+border: 2px solid #ccc;
+border-radius: 10px;     /* yumaloq burchaklar */</code></pre>
+    </div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header"><h3>🚀 Jonli CSS muharriri</h3><button class="run-btn">▶ Ishga tushirish</button></div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  /* === Asosiy uslublar === */
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  h1 {
+    color: #7C3AED;
+    font-size: 28px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .subtitle {
+    color: #888;
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .lesson-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    background: #f8f5ff;
+    border-left: 4px solid #7C3AED;
+  }
+
+  .lesson-num {
+    background: #7C3AED;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #7C3AED, #5B21B6);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎨 CSS — bu sehr!</h1>
+    <p class="subtitle">Qara, CSS HTML'ni qanday o'zgartirib yuboradi</p>
+
+    <div class="lesson-item">
+      <div class="lesson-num">1</div>
+      <span>CSS'ga kirish — sen shu yerdasan!</span>
+    </div>
+    <div class="lesson-item">
+      <div class="lesson-num">2</div>
+      <span>Ranglar va fonlar</span>
+    </div>
+    <div class="lesson-item">
+      <div class="lesson-num">3</div>
+      <span>Matn va shriftlar</span>
+    </div>
+
+    <button class="btn">🚀 O'qishni davom ettirish</button>
+  </div>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Ranglar, o'lchamlar va chekinishlarni o'zgartir — dizayn qanday o'zgarishini ko'r!</div>
+  </div>
+
+  <div class="exercise-section">
+    <h2>📝 Topshiriq</h2>
+    <p>«Mening vizitkam» sahifasini CSS yordamida bezat:</p>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span>Sahifa fonini <code>background-color</code> yoki <code>background: linear-gradient(...)</code> orqali ber</li>
+      <li><span class="task-num">2</span>Oq fonli, burchaklari yumaloq va soyali kartochka yarat</li>
+      <li><span class="task-num">3</span>Sarlavhani bezat: o'lcham, rang, tekislash</li>
+      <li><span class="task-num">4</span>Muhim matn uchun sarg'ish fonli <code>.highlight</code> klassini qo'sh</li>
+      <li><span class="task-num">5</span>Foni, rangi va yumaloq burchaklari bor chiroyli tugma yarat</li>
+    </ul>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 CSS bo'yicha test</h2><p class="quiz-subtitle">CSS asoslari bo'yicha bilimingni tekshir</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. CSS qisqartmasi qanday ochiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a">Computer Style Sheets</label>
+      <label class="quiz-option" data-q="q1" data-v="b">Cascading Style Sheets</label>
+      <label class="quiz-option" data-q="q1" data-v="c">Colored Style System</label>
+      <label class="quiz-option" data-q="q1" data-v="d">Creative Styling Script</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. CSS ulashning qaysi usuli eng yaxshisi hisoblanadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a">Inline (style atributi)</label>
+      <label class="quiz-option" data-q="q2" data-v="b">&lt;head&gt; ichidagi &lt;style&gt; tegi</label>
+      <label class="quiz-option" data-q="q2" data-v="c">&lt;link&gt; orqali ulangan tashqi .css fayl</label>
+      <label class="quiz-option" data-q="q2" data-v="d">Hammasi bir xil</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. "btn" klassli elementni qanday tanlaysan?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a">#btn { }</label>
+      <label class="quiz-option" data-q="q3" data-v="b">.btn { }</label>
+      <label class="quiz-option" data-q="q3" data-v="c">btn { }</label>
+      <label class="quiz-option" data-q="q3" data-v="d">@btn { }</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. CSS'dagi color xususiyati nima uchun javob beradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a">Fon rangi</label>
+      <label class="quiz-option" data-q="q4" data-v="b">Matn rangi</label>
+      <label class="quiz-option" data-q="q4" data-v="c">Ramka rangi</label>
+      <label class="quiz-option" data-q="q4" data-v="d">Soya rangi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. Elementning tashqi chekinishi qanday beriladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a">padding</label>
+      <label class="quiz-option" data-q="q5" data-v="b">spacing</label>
+      <label class="quiz-option" data-q="q5" data-v="c">margin</label>
+      <label class="quiz-option" data-q="q5" data-v="d">gap</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. border-radius: 50% nima qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a">Elementni yarim shaffof qiladi</label>
+      <label class="quiz-option" data-q="q6" data-v="b">Elementni dumaloq qiladi</label>
+      <label class="quiz-option" data-q="q6" data-v="c">Elementni ikki baravar kichraytiradi</label>
+      <label class="quiz-option" data-q="q6" data-v="d">Ramka qo'shadi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. CSS'da * { } selektori nimani bildiradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a">* klassli barcha elementlarni tanlaydi</label>
+      <label class="quiz-option" data-q="q7" data-v="b">Sahifadagi barcha elementlarni tanlaydi</label>
+      <label class="quiz-option" data-q="q7" data-v="c">Sintaksis xatosi</label>
+      <label class="quiz-option" data-q="q7" data-v="d">Faqat div elementlarini tanlaydi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. id'si "header" bo'lgan elementni qanday tanlaysan?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a">.header { }</label>
+      <label class="quiz-option" data-q="q8" data-v="b">header { }</label>
+      <label class="quiz-option" data-q="q8" data-v="c">#header { }</label>
+      <label class="quiz-option" data-q="q8" data-v="d">@header { }</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. Padding — bu...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a">Tashqi chekinish (elementdan boshqa elementlargacha)</label>
+      <label class="quiz-option" data-q="q9" data-v="b">Ichki chekinish (ramkadan ichidagi kontentgacha)</label>
+      <label class="quiz-option" data-q="q9" data-v="c">Ramka o'lchami</label>
+      <label class="quiz-option" data-q="q9" data-v="d">Element soyasi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. Uslubni bir nechta selektorga birdaniga qanday qo'llaysan?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a">h1 + h2 { }</label>
+      <label class="quiz-option" data-q="q10" data-v="b">h1 & h2 { }</label>
+      <label class="quiz-option" data-q="q10" data-v="c">h1, h2 { }</label>
+      <label class="quiz-option" data-q="q10" data-v="d">h1 h2 { }</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result"><div class="quiz-score"></div><div class="quiz-feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="2-colors-bg.uz.html" class="lesson-next-btn">Keyingi dars →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script>
+  initLessonProgress(10, 25);
+  initQuiz({ q1:'b', q2:'c', q3:'b', q4:'b', q5:'c', q6:'b', q7:'b', q8:'c', q9:'b', q10:'c' });
+  initCompleteButton('css-1', '2-colors-bg.uz.html');
+</script>
+</body>
+</html>

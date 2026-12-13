@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS 2-dars: Shartlar — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:80%"></div></div>
+  <span class="lesson-progress-label">20 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge js">⚡ JS</div>
+    <h1>2-dars: Shartlar va tarmoqlanish</h1>
+    <div class="lesson-meta"><span>⏱ 40 daqiqa</span><span>📝 10 ta savol</span><span>🔢 5 darsdan 2-dars</span></div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🔀 if / else — shart operatori</h2>
+    <p>Shart operatori dasturga <strong>qaror qabul qilish</strong> imkonini beradi — shartga qarab turli kodni bajaradi.</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🔀 if / else if / else</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>let score = 85;
+
+// Oddiy shart
+if (score >= 90) {
+  console.log("A'lo! 🏆");
+} else if (score >= 75) {
+  console.log("Yaxshi! 👍");
+} else if (score >= 60) {
+  console.log("Qoniqarli 😐");
+} else {
+  console.log("Ko'proq mashq kerak! 💪");
+}
+
+// Qisqa shakl (ternar operator)
+let status = score >= 90 ? "A'lochi" : "Yaxshi o'quvchi";
+// O'qilishi: shart ? ha_bo'lsa : yo'q_bo'lsa
+
+// Bir nechta shartni tekshirish
+let age = 14;
+let hasPermission = true;
+
+if (age >= 13 && hasPermission) {
+  console.log("Xush kelibsan!");
+}
+
+if (age < 10 || age > 18) {
+  console.log("Cheklangan kirish");
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🎯 switch — tanlagich</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🎯 switch/case</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>let day = "Dushanba";
+
+switch (day) {
+  case "Dushanba":
+    console.log("Hafta boshlandi 💪");
+    break;
+  case "Juma":
+    console.log("Hurro, dam olish kunlari yaqin! 🎉");
+    break;
+  case "Shanba":
+  case "Yakshanba":
+    console.log("Dam olish kuni! 😎");
+    break;
+  default:
+    console.log("Ish kuni");
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🔁 Sikllar: for va while</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🔁 Sikllar</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>// for — takrorlanishlar sonini bilganimizda
+for (let i = 1; i <= 5; i++) {
+  console.log(`${i}-dars`);
+}
+// 1-dars, 2-dars, 3-dars, 4-dars, 5-dars
+
+// while — shart rost bo'lguncha
+let count = 0;
+while (count < 3) {
+  console.log("Urinish", count + 1);
+  count++;
+}
+
+// Massivni aylanib chiqish
+let fruits = ["olma", "banan", "apelsin"];
+
+for (let i = 0; i < fruits.length; i++) {
+  console.log(fruits[i]);
+}
+
+// Zamonaviy usul (for...of)
+for (let fruit of fruits) {
+  console.log(`🍎 ${fruit}`);
+}
+
+// forEach
+fruits.forEach((fruit, index) => {
+  console.log(`${index + 1}. ${fruit}`);
+});</code></pre>
+    </div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header"><h3>🚀 Muharrir — Shartlar va sikllar</h3><button class="run-btn">▶ Ishga tushirish</button></div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  body { font-family: Arial; background: #0D0D1A; color: #E2E8F0; padding: 25px; }
+  h1 { color: #A78BFA; margin-bottom: 20px; }
+  .block { background: #1A1A38; border-radius: 12px; padding: 20px; margin-bottom: 15px; border-left: 3px solid #7C3AED; }
+  .block h3 { color: #A78BFA; margin-bottom: 10px; font-size: 15px; }
+  .result { color: #86EFAC; font-family: monospace; line-height: 1.8; }
+  .btn { background: #7C3AED; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; margin: 5px; font-size: 14px; }
+  input { padding: 8px 12px; border-radius: 8px; border: 2px solid rgba(124,58,237,0.4); background: rgba(124,58,237,0.1); color: white; font-size: 15px; width: 80px; margin-right: 8px; }
+</style>
+</head>
+<body>
+  <h1>🔀 Shartlar va sikllar</h1>
+
+  <div class="block">
+    <h3>1. Test bahosi</h3>
+    <input type="number" id="scoreInput" value="85" min="0" max="100">
+    <button class="btn" onclick="checkScore()">Tekshirish</button>
+    <div class="result" id="scoreResult"></div>
+  </div>
+
+  <div class="block">
+    <h3>2. Ko'paytirish jadvali</h3>
+    <input type="number" id="numInput" value="7" min="1" max="9">
+    <button class="btn" onclick="multiTable()">Ko'rsatish</button>
+    <div class="result" id="tableResult"></div>
+  </div>
+
+  <div class="block">
+    <h3>3. Kurslar ro'yxati</h3>
+    <button class="btn" onclick="showCourses()">Kurslarni ko'rsatish</button>
+    <div class="result" id="coursesResult"></div>
+  </div>
+
+  <script>
+    function checkScore() {
+      let score = parseInt(document.getElementById('scoreInput').value);
+      let msg = "";
+
+      if (score >= 90) {
+        msg = "🏆 Aʼlo! Barakalla!";
+      } else if (score >= 75) {
+        msg = "👍 Yaxshi! Shunday davom et!";
+      } else if (score >= 60) {
+        msg = "😐 Qoniqarli. Bundan yaxshiroq qila olasan!";
+      } else {
+        msg = "💪 Koʻproq mashq kerak!";
+      }
+
+      let emoji = score >= 90 ? "🌟" : score >= 75 ? "✅" : "📚";
+      document.getElementById('scoreResult').innerHTML =
+        `Sening balling: ${score}/100<br>${emoji} ${msg}`;
+    }
+
+    function multiTable() {
+      let n = parseInt(document.getElementById('numInput').value);
+      let result = `<strong style="color:#F59E0B">${n} ga koʻpaytirish jadvali:</strong><br>`;
+      for (let i = 1; i <= 10; i++) {
+        result += `${n} × ${i} = ${n * i}<br>`;
+      }
+      document.getElementById('tableResult').innerHTML = result;
+    }
+
+    function showCourses() {
+      let courses = [
+        { name: "HTML", lessons: 7, icon: "🌐" },
+        { name: "CSS", lessons: 7, icon: "🎨" },
+        { name: "JavaScript", lessons: 5, icon: "⚡" }
+      ];
+      let result = "<strong style='color:#F59E0B'>Mavjud kurslar:</strong><br>";
+      courses.forEach((course, i) => {
+        result += `${i + 1}. ${course.icon} ${course.name} — ${course.lessons} ta dars<br>`;
+      });
+      document.getElementById('coursesResult').innerHTML = result;
+    }
+
+    checkScore();
+    showCourses();
+  </script>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Turli qiymatlar kiritib, natijani ko'rish uchun tugmalarni bos!</div>
+  </div>
+
+  <div class="exercise-section">
+    <h2>📝 Topshiriq</h2>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span>Yoshga qarab o'quvchining sinfini aniqlaydigan funksiya yoz (7 yosh = 1-sinf, 17 = 11-sinf)</li>
+      <li><span class="task-num">2</span>Hafta kuni raqamini (1-7) nomiga aylantirish uchun switch'dan foydalan</li>
+      <li><span class="task-num">3</span>1 dan 10 gacha sonlarni chiqaradigan va juftlarini belgilaydigan for sikli yarat</li>
+      <li><span class="task-num">4</span>5 ta davlatdan iborat massivni for...of bilan aylanib chiqib, sahifaga chiqar</li>
+      <li><span class="task-num">5</span>Ternar operator yoz: agar score > 80 bo'lsa — "A'lochi", aks holda "Yaxshi o'quvchi"</li>
+    </ul>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 Shartlar bo'yicha test</h2><p class="quiz-subtitle">JSda bajarilish oqimini boshqarish haqida 10 ta savol</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. if (5 > 3) { A } else { B } bo'lganda nima bajariladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a">B</label>
+      <label class="quiz-option" data-q="q1" data-v="b">A</label>
+      <label class="quiz-option" data-q="q1" data-v="c">Hech narsa</label>
+      <label class="quiz-option" data-q="q1" data-v="d">A va B</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. Ternar operator nima?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a">Uch marta takrorlanadigan sikl</label>
+      <label class="quiz-option" data-q="q2" data-v="b">if/else ning qisqa shakli: shart ? ha : yo'q</label>
+      <label class="quiz-option" data-q="q2" data-v="c">Bir vaqtda uchta shart</label>
+      <label class="quiz-option" data-q="q2" data-v="d">Uchta parametrli funksiya</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. switch'da break nima uchun kerak?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a">Kodni tezlashtirish uchun</label>
+      <label class="quiz-option" data-q="q3" data-v="b">Keyingi case'lar bajarilishini to'xtatish uchun</label>
+      <label class="quiz-option" data-q="q3" data-v="c">Ma'lumot kiritish uchun</label>
+      <label class="quiz-option" data-q="q3" data-v="d">Keyingi takrorlanishga o'tish uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. for (let i = 0; i < 5; i++) necha marta takrorlanadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a">4 marta</label>
+      <label class="quiz-option" data-q="q4" data-v="b">6 marta</label>
+      <label class="quiz-option" data-q="q4" data-v="c">5 marta</label>
+      <label class="quiz-option" data-q="q4" data-v="d">Cheksiz</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. && (VA) operatori qachon true qaytaradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a">Kamida bitta shart true bo'lsa</label>
+      <label class="quiz-option" data-q="q5" data-v="b">Ikkala shart ham true bo'lsa</label>
+      <label class="quiz-option" data-q="q5" data-v="c">Ikkala shart ham false bo'lsa</label>
+      <label class="quiz-option" data-q="q5" data-v="d">Hech qachon</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. fruits.length nima?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a">Massivning oxirgi elementi</label>
+      <label class="quiz-option" data-q="q6" data-v="b">Massivdagi elementlar soni</label>
+      <label class="quiz-option" data-q="q6" data-v="c">Birinchi elementning uzunligi</label>
+      <label class="quiz-option" data-q="q6" data-v="d">Eng katta qiymat</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. for...of nima uchun ishlatiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a">Massiv yaratish uchun</label>
+      <label class="quiz-option" data-q="q7" data-v="b">Takrorlanadigan obyekt (massiv) elementlarini aylanib chiqish uchun</label>
+      <label class="quiz-option" data-q="q7" data-v="c">O'zgaruvchilarni e'lon qilish uchun</label>
+      <label class="quiz-option" data-q="q7" data-v="d">Turni tekshirish uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. switch'dagi default nima?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a">Birinchi case</label>
+      <label class="quiz-option" data-q="q8" data-v="b">Hech bir case mos kelmasa bajariladigan blok</label>
+      <label class="quiz-option" data-q="q8" data-v="c">Majburiy parametr</label>
+      <label class="quiz-option" data-q="q8" data-v="d">switch'dan chiqish</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. while (condition) qachongacha takrorlanadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a">Bir marta</label>
+      <label class="quiz-option" data-q="q9" data-v="b">condition rost (true) bo'lguncha</label>
+      <label class="quiz-option" data-q="q9" data-v="c">Faqat tugma bosilganda</label>
+      <label class="quiz-option" data-q="q9" data-v="d">Belgilangan marta</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. || (YOKI) qachon true qaytaradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a">Ikkala shart ham false bo'lsa</label>
+      <label class="quiz-option" data-q="q10" data-v="b">Ikkala shart ham true bo'lsa</label>
+      <label class="quiz-option" data-q="q10" data-v="c">Kamida bitta shart true bo'lsa</label>
+      <label class="quiz-option" data-q="q10" data-v="d">Hech qachon</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result"><div class="quiz-score"></div><div class="quiz-feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="3-functions.uz.html" class="lesson-next-btn">Keyingi dars →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script>
+  initLessonProgress(20, 25);
+  initQuiz({ q1:'b', q2:'b', q3:'b', q4:'c', q5:'b', q6:'b', q7:'b', q8:'b', q9:'b', q10:'c' });
+  initCompleteButton('js-2', '3-functions.uz.html');
+</script>
+</body>
+</html>

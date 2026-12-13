@@ -244,21 +244,302 @@ const TRANSLATIONS = {
   }
 };
 
+/* Phrases that span inline tags; ids inside are filled in by page scripts. */
+Object.assign(TRANSLATIONS.ru, {
+  'login.sub':  'Войди в свой аккаунт <strong>WebAcademy</strong>',
+  'reg.sub':    'Присоединяйся к <strong>WebAcademy</strong> от Музаффара Хаётова',
+  'footer.tagline.html': 'Платформа веб-разработки для детей от <strong>Музаффара Хаётова</strong>',
+  'kids.hero':  '👶 Программирование<br>для <span class="gradient-text">малышей 1–2 класса</span>',
+  'cert.warn':  '⚠️ Ты прошёл <strong id="done-count">0</strong> из 15 нужных уроков. Продолжай учиться!',
+  'cert.text':  'успешно прошёл(а) курс по основам <strong style="color:#fff">веб-разработки</strong><br>на платформе WebAcademy, включающий уроки по<br><strong style="color:#A78BFA">HTML</strong>, <strong style="color:#93C5FD">CSS</strong> и <strong style="color:#FCD34D">JavaScript</strong>.<br><br>Дата выдачи: <strong style="color:#fff" id="cert-date">—</strong>',
+});
+Object.assign(TRANSLATIONS.uz, {
+  'login.sub':  '<strong>WebAcademy</strong> akkauntingga kir',
+  'reg.sub':    "Muzaffar Xayotovning <strong>WebAcademy</strong> platformasiga qo'shil",
+  'footer.tagline.html': '<strong>Muzaffar Xayotov</strong> yaratgan bolalar uchun veb-dasturlash platformasi',
+  'kids.hero':  '👶 <span class="gradient-text">1–2-sinf kichkintoylari</span><br>uchun dasturlash',
+  'cert.warn':  "⚠️ Sen kerakli 15 ta darsdan <strong id=\"done-count\">0</strong> tasini o'tding. O'qishni davom ettir!",
+  'cert.text':  "<strong style=\"color:#A78BFA\">HTML</strong>, <strong style=\"color:#93C5FD\">CSS</strong> va <strong style=\"color:#FCD34D\">JavaScript</strong> darslarini o'z ichiga olgan<br>WebAcademy platformasidagi <strong style=\"color:#fff\">veb-dasturlash</strong><br>asoslari kursini muvaffaqiyatli tamomladi.<br><br>Berilgan sana: <strong style=\"color:#fff\" id=\"cert-date\">—</strong>",
+});
+
+/* ─── Phrase dictionary ───
+   Exact Russian text of a page element (spaces collapsed) → Uzbek.
+   Covers static pages and text that scripts add later (dashboard cards,
+   form errors), without a data-i18n key on every element. */
+const PHRASES_UZ = {
+  // page titles
+  'WebAcademy — Веб-разработка для детей | Музаффар Хаётов': 'WebAcademy — bolalar uchun veb-dasturlash | Muzaffar Xayotov',
+  'Войти — WebAcademy | Музаффар Хаётов': 'Kirish — WebAcademy | Muzaffar Xayotov',
+  'Регистрация — WebAcademy | Музаффар Хаётов': "Ro'yxatdan o'tish — WebAcademy | Muzaffar Xayotov",
+  'Личный кабинет — WebAcademy': 'Shaxsiy kabinet — WebAcademy',
+  'Сертификат — WebAcademy | Музаффар Хаётов': 'Sertifikat — WebAcademy | Muzaffar Xayotov',
+  'Для малышей (1-2 класс) — WebAcademy Kids': 'Kichkintoylar uchun (1–2-sinf) — WebAcademy Kids',
+
+  // navigation, menus, footer
+  'Меню': 'Menyu',
+  'Переключить язык': 'Tilni almashtirish',
+  '👶 Малышам': '👶 Kichkintoylarga',
+  'Малышам': 'Kichkintoylarga',
+  '📚 Курсы': '📚 Kurslar',
+  '🔑 Войти': '🔑 Kirish',
+  '🚀 Начать бесплатно': '🚀 Bepul boshlash',
+  'Главная': 'Bosh sahifa',
+  '🏠 Главная': '🏠 Bosh sahifa',
+  'Регистрация': "Ro'yxatdan o'tish",
+  'Войти': 'Kirish',
+  'Кабинет': 'Kabinet',
+  '👤 Кабинет': '👤 Kabinet',
+  '← Кабинет': '← Kabinet',
+  'Сертификат': 'Sertifikat',
+  '🏆 Сертификат': '🏆 Sertifikat',
+  'Выйти': 'Chiqish',
+  '🚪 Выйти': '🚪 Chiqish',
+  '← На главную': '← Bosh sahifaga',
+  '← Вернуться': '← Orqaga',
+  '© 2025 WebAcademy by Музаффар Хаётов. Все права защищены.': '© 2025 WebAcademy by Muzaffar Xayotov. Barcha huquqlar himoyalangan.',
+
+  // home: courses
+  'HTML — Основы': 'HTML — Asoslar',
+  'CSS — Дизайн': 'CSS — Dizayn',
+  'JavaScript — Логика': 'JavaScript — Mantiq',
+  '📚 9 уроков': '📚 9 ta dars',
+  '📚 7 уроков': '📚 7 ta dars',
+  '⏱ ~6 часов': '⏱ ~6 soat',
+  '⏱ ~6.5 часа': '⏱ ~6,5 soat',
+  '⏱ ~5.5 часа': '⏱ ~5,5 soat',
+  'Начало': 'Boshlanish',
+  'Стиль': 'Uslub',
+  'Код': 'Kod',
+  'Начать курс →': 'Kursni boshlash →',
+
+  // lesson titles (home page lists and dashboard cards)
+  'Введение в HTML': 'HTML bilan tanishuv',
+  'Теги и элементы': 'Teglar va elementlar',
+  'Текст и заголовки': 'Matn va sarlavhalar',
+  'Ссылки и изображения': 'Havolalar va rasmlar',
+  'Списки и таблицы': "Ro'yxatlar va jadvallar",
+  'Формы': 'Formalar',
+  'Семантический HTML': 'Semantik HTML',
+  'HTML5 Медиа': 'HTML5 media',
+  'Финальный проект': 'Yakuniy loyiha',
+  'Введение в CSS': 'CSS bilan tanishuv',
+  'Цвета и фоны': 'Ranglar va fonlar',
+  'Текст и шрифты': 'Matn va shriftlar',
+  'Блочная модель': 'Blok modeli',
+  'Позиционирование': 'Pozitsiyalash',
+  'Анимации': 'Animatsiyalar',
+  'Переменные и типы данных': "O'zgaruvchilar va ma'lumot turlari",
+  'Переменные и типы': "O'zgaruvchilar va turlar",
+  'Условия и циклы': 'Shartlar va sikllar',
+  'Функции': 'Funksiyalar',
+  'DOM — управление страницей': 'DOM — sahifani boshqarish',
+  'Проект: мини-сайт': 'Loyiha: mini-sayt',
+  'Массивы и объекты': 'Massivlar va obyektlar',
+  '35 мин': '35 daqiqa', '40 мин': '40 daqiqa', '45 мин': '45 daqiqa', '50 мин': '50 daqiqa', '60 мин': '60 daqiqa',
+
+  // home: features, author, footer
+  'Живой редактор кода': 'Jonli kod muharriri',
+  'Пиши код прямо в браузере и сразу видишь результат. Никаких лишних программ!': "Kodni to'g'ridan-to'g'ri brauzerda yoz va natijani darhol ko'r. Ortiqcha dasturlar kerak emas!",
+  'Тесты после каждого урока': 'Har bir darsdan keyin test',
+  '10 вопросов в конце урока помогают закрепить знания и проверить понимание.': "Dars oxiridagi 10 ta savol bilimni mustahkamlash va qanchalik tushunganingni tekshirishga yordam beradi.",
+  'Отслеживание прогресса': 'Natijani kuzatish',
+  'Личный кабинет показывает, сколько уроков пройдено и что осталось изучить.': "Shaxsiy kabinet nechta dars o'tilganini va yana nimani o'rganish qolganini ko'rsatadi.",
+  'Сертификат об окончании': 'Tugatganlik sertifikati',
+  'После прохождения 15+ уроков получи именной сертификат от Музаффара Хаётова.': "15 tadan ortiq darsni o'tgach, Muzaffar Xayotovdan shaxsiy sertifikat ol.",
+  'Практические задания': 'Amaliy topshiriqlar',
+  'В каждом уроке — реальные задачи, которые нужно выполнить самостоятельно.': "Har bir darsda mustaqil bajarish kerak bo'lgan haqiqiy topshiriqlar bor.",
+  'С нуля до результата': 'Noldan natijagacha',
+  'Курс рассчитан на полных новичков. Уже после 5 уроков ты сделаешь свой первый сайт!': "Kurs mutlaqo yangi boshlovchilar uchun. 5 ta darsdan keyinoq birinchi saytingni yaratasan!",
+  '👨‍💻 Об авторе': '👨‍💻 Muallif haqida',
+  'Кто создал эту платформу?': 'Bu platformani kim yaratgan?',
+  'МХ': 'MX',
+  'Музаффар Хаётов': 'Muzaffar Xayotov',
+  '🎓 Преподаватель веб-разработки': "🎓 Veb-dasturlash o'qituvchisi",
+  'Опытный разработчик и педагог, который создал WebAcademy специально для того, чтобы школьники могли освоить программирование в интересном и понятном формате. Более 1200 учеников прошли обучение под его руководством.': "Tajribali dasturchi va pedagog. U WebAcademy'ni maktab o'quvchilari dasturlashni qiziqarli va tushunarli tarzda o'rganishlari uchun yaratgan. Uning rahbarligida 1200 dan ortiq o'quvchi ta'lim olgan.",
+
+  // login / register
+  'Добро пожаловать!': 'Xush kelibsan!',
+  'Войди в свой аккаунт': 'Akkauntingga kir:',
+  'Email или логин': 'Email yoki login',
+  'твой@email.com': 'email yoki login',
+  'Пароль': 'Parol',
+  'Твой пароль': 'Parolingni kirit',
+  '🚀 Войти': '🚀 Kirish',
+  'Нет аккаунта?': "Akkaunting yo'qmi?",
+  'Зарегистрироваться бесплатно': "Bepul ro'yxatdan o'tish",
+  'Создай аккаунт': 'Akkaunt yarat',
+  'Как тебя зовут? *': 'Isming nima? *',
+  'Например, Алишер': 'Masalan, Alisher',
+  'Email или логин *': 'Email yoki login *',
+  'Какой у тебя класс?': "Nechanchi sinfda o'qiysan?",
+  '— Выбери класс —': '— Sinfni tanla —',
+  '1 класс': '1-sinf', '2 класс': '2-sinf', '3 класс': '3-sinf', '4 класс': '4-sinf', '5 класс': '5-sinf', '6 класс': '6-sinf',
+  '7 класс': '7-sinf', '8 класс': '8-sinf', '9 класс': '9-sinf', '10 класс': '10-sinf', '11 класс': '11-sinf',
+  'Придумай пароль *': "Parol o'ylab top *",
+  'Минимум 6 символов': 'Kamida 6 ta belgi',
+  '🚀 Начать учиться!': "🚀 O'qishni boshlash!",
+  'Уже есть аккаунт?': 'Akkaunting bormi?',
+  'Этот email уже используется': 'Bu email yoki login allaqachon band',
+  'Неверный email или пароль': "Email yoki parol noto'g'ri",
+  'Введи своё имя': 'Ismingni kirit',
+  'Пароль должен быть минимум 6 символов': "Parol kamida 6 ta belgidan iborat bo'lishi kerak",
+
+  // dashboard
+  'Добро пожаловать в твой кабинет 👋': 'Kabinetingga xush kelibsan 👋',
+  'Загрузка...': 'Yuklanmoqda...',
+  'Всего уроков': 'Jami darslar',
+  'Пройдено': "O'tildi",
+  'Прогресс': 'Natija',
+  'Твои курсы': 'Kurslaring',
+  'Проходи уроки по порядку, чтобы лучше усвоить материал': "Mavzuni yaxshiroq o'zlashtirish uchun darslarni tartib bilan o'ta",
+  'Получи сертификат!': 'Sertifikat ol!',
+  'Пройди 15 или больше уроков и получи именной сертификат от Музаффара Хаётова': "15 yoki undan ko'p darsni o'ta va Muzaffar Xayotovdan shaxsiy sertifikat ol",
+  '🏆 Получить сертификат': '🏆 Sertifikat olish',
+
+  // certificate
+  '🏆 Сертификат об окончании': '🏆 Tugatganlik sertifikati',
+  'Твой именной сертификат': 'Sening shaxsiy sertifikating',
+  'Пройди 15 уроков, чтобы получить сертификат. Затем распечатай или сохрани его!': "Sertifikat olish uchun 15 ta darsni o'ta. Keyin uni chop et yoki saqlab qo'y!",
+  'WebAcademy — Образовательный центр': "WebAcademy — ta'lim markazi",
+  'СЕРТИФИКАТ': 'SERTIFIKAT',
+  'об успешном окончании курса': 'kursni muvaffaqiyatli tugatgani haqida',
+  'Настоящим подтверждается, что': 'Ushbu sertifikat tasdiqlaydiki,',
+  'Имя Фамилия': 'Ism Familiya',
+  'Подпись автора': 'Muallif imzosi',
+  'Печать': 'Muhr',
+  'Сертификат выдан платформой': 'Sertifikat platforma tomonidan berilgan:',
+  'WebAcademy by Музаффар Хаётов': 'WebAcademy by Muzaffar Xayotov',
+  '🖨️ Распечатать сертификат': '🖨️ Sertifikatni chop etish',
+
+  // kids page
+  '🌈 Специально для маленьких гениев': '🌈 Kichkina dahiylar uchun maxsus',
+  '🎒 1–2 класс': '🎒 1–2-sinf',
+  '🖱️ Без набора текста': '🖱️ Matn terish shart emas',
+  '🎮 Игровой формат': "🎮 O'yin shaklida",
+  '🆓 Бесплатно': '🆓 Bepul',
+  '🌟 Лучшие платформы': '🌟 Eng yaxshi platformalar',
+  'Выбери свою первую платформу': "Birinchi platformangni tanla",
+  'Все платформы проверены, бесплатны и подходят для детей 6–8 лет': "Barcha platformalar tekshirilgan, bepul va 6–8 yoshli bolalar uchun mos",
+  '⭐ Лучший выбор': '⭐ Eng yaxshi tanlov',
+  '👶 1–4 класс': '👶 1–4-sinf',
+  '👶 1–3 класс': '👶 1–3-sinf',
+  '👶 1–2 класс': '👶 1–2-sinf',
+  '🧒 2–5 класс': '🧒 2–5-sinf',
+  '🎮 Все возрасты': '🎮 Barcha yoshlar',
+  'Блочное программирование (drag & drop)': 'Bloklar bilan dasturlash (drag & drop)',
+  'Создание игр и анимаций': "O'yin va animatsiyalar yaratish",
+  'На русском и узбекском языке': "Rus va o'zbek tillarida",
+  'Более 100 млн проектов для вдохновения': "Ilhom uchun 100 milliondan ortiq loyiha",
+  'Сообщество детей со всего мира': "Butun dunyo bolalari hamjamiyati",
+  '🚀 Открыть Scratch': '🚀 Scratchni ochish',
+  '▶ Попробовать': "▶ Sinab ko'rish",
+  'Визуальное программирование': 'Vizual dasturlash',
+  'Персонажи из любимых мультфильмов': 'Sevimli multfilmlar qahramonlari',
+  'Бесплатные видеоуроки': 'Bepul videodarslar',
+  'Поддержка учителей': "O'qituvchilar uchun yordam",
+  'Сертификаты за прохождение': 'Tugatganlik uchun sertifikatlar',
+  '🌐 Открыть Code.org': "🌐 Code.org'ni ochish",
+  '▶ Час кода': '▶ Kod soati',
+  'Без чтения — только иконки': "O'qish shart emas — faqat belgilar",
+  'Планшет и телефон': 'Planshet va telefon',
+  'Персонажи и истории': 'Qahramonlar va hikoyalar',
+  'Простейшее управление': 'Juda oddiy boshqaruv',
+  'Родительский контроль': 'Ota-ona nazorati',
+  'Алгоритмическое мышление': 'Algoritmik fikrlash',
+  '60+ уровней': '60+ bosqich',
+  'Циклы и процедуры': 'Sikllar va protseduralar',
+  'Без интернета (оффлайн)': 'Internetsiz (oflayn)',
+  'iOS и Android': 'iOS va Android',
+  '▶ Бесплатно': '▶ Bepul',
+  'Блочный и текстовый код': 'Blokli va matnli kod',
+  'Minecraft-программирование': 'Minecraft dasturlash',
+  'Создание собственных игр': "O'z o'yiningni yaratish",
+  'Более 3000 курсов': "3000 dan ortiq kurs",
+  'Управление дронами и роботами': 'Dron va robotlarni boshqarish',
+  'От Google — надёжно и безопасно': "Google'dan — ishonchli va xavfsiz",
+  '7 разных мини-игр': "7 xil mini-o'yin",
+  'Переход к текстовому коду': "Matnli kodga o'tish",
+  'Бесплатно навсегда': 'Doim bepul',
+  'Работает в браузере': 'Brauzerda ishlaydi',
+  '▶ Лабиринт': '▶ Labirint',
+  '👨‍👩‍👧 Советы родителям': '👨‍👩‍👧 Ota-onalarga maslahatlar',
+  'Как помочь ребёнку начать?': 'Farzandingizga boshlashda qanday yordam berish mumkin?',
+  'Начните с 15–20 минут': '15–20 daqiqadan boshlang',
+  'Малышам 1–2 класса достаточно 15–20 минут в день. Главное — регулярность, а не длительность.': "1–2-sinf bolalari uchun kuniga 15–20 daqiqa yetarli. Eng muhimi — davomiylik emas, muntazamlik.",
+  'Пусть играет, а не учится': "U o'qimasin, o'ynasin",
+  'Scratch и Lightbot выглядят как игры. Не говорите "учись программированию" — скажите "поиграем в игру про роботов"!': 'Scratch va Lightbot o\'yinga o\'xshaydi. "Dasturlashni o\'rgan" demang — "robotlar haqidagi o\'yinni o\'ynaymiz" deng!',
+  'Хвалите каждый шаг': 'Har bir qadamni maqtang',
+  'Первый созданный персонаж в Scratch — это достижение! Фотографируйте экран и делитесь с родственниками.': "Scratch'da yaratilgan birinchi qahramon — bu yutuq! Ekranni suratga oling va yaqinlaringiz bilan ulashing.",
+  'Занимайтесь вместе': 'Birga shug\'ullaning',
+  'Первые несколько занятий — вместе. Потом ребёнок сам начнёт экспериментировать и удивлять вас!': "Dastlabki bir necha mashg'ulotni birga o'tkazing. Keyin farzandingiz o'zi tajriba qilib, sizni hayratda qoldira boshlaydi!",
+  '🚀 Следующий шаг': '🚀 Keyingi qadam',
+  'Готов к HTML и CSS?': 'HTML va CSS ga tayyormisan?',
+  'Когда освоишь Scratch — переходи к настоящему веб-программированию!': "Scratch'ni o'zlashtirgach — haqiqiy veb-dasturlashga o't!",
+  '🚀 Зарегистрироваться': "🚀 Ro'yxatdan o'tish",
+  '📚 Посмотреть курсы': "📚 Kurslarni ko'rish",
+};
+
 /* ─── Core i18n ─── */
+const PH_ORIG = new WeakMap();   // text node → its Russian text
+const PH_ATTR = new WeakMap();   // element → { attribute: Russian value }
+const PH_SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'CODE', 'PRE', 'NOSCRIPT']);
+const PH_ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+const phNorm = s => s.replace(/\s+/g, ' ').trim();
+
+function phText(node, uz) {
+  let ru = PH_ORIG.get(node);
+  if (ru === undefined) {
+    if (!PHRASES_UZ[phNorm(node.nodeValue)]) return;
+    ru = node.nodeValue;
+    PH_ORIG.set(node, ru);
+  }
+  const uzText = PHRASES_UZ[phNorm(ru)];
+  // keep the spaces around the phrase, swap only the phrase itself
+  const value = uz ? ru.replace(/\S(?:[\s\S]*\S)?/, () => uzText) : ru;
+  if (node.nodeValue !== value) node.nodeValue = value;
+}
+
+function phAttrs(el, uz) {
+  for (const a of PH_ATTRS) {
+    const saved = PH_ATTR.get(el) || {};
+    let ru = saved[a];
+    if (ru === undefined) {
+      const v = el.getAttribute(a);
+      if (!v || !PHRASES_UZ[phNorm(v)]) continue;
+      ru = saved[a] = v;
+      PH_ATTR.set(el, saved);
+    }
+    const value = uz ? PHRASES_UZ[phNorm(ru)] : ru;
+    if (el.getAttribute(a) !== value) el.setAttribute(a, value);
+  }
+}
+
+function phWalk(node, uz) {
+  if (node.nodeType === 3) return phText(node, uz);
+  if (node.nodeType !== 1 || PH_SKIP.has(node.tagName)) return;
+  // keyed elements are handled by applyAll; the AI mentor manages its own language
+  if (node.hasAttribute('data-i18n') || node.hasAttribute('data-i18n-html') || node.id === 'ai-mentor-widget') return;
+  phAttrs(node, uz);
+  for (const child of Array.from(node.childNodes)) phWalk(child, uz);
+}
+
 const i18n = {
-  lang: localStorage.getItem('wa_lang') || 'ru',
+  lang: localStorage.getItem('wa_lang') === 'uz' ? 'uz' : 'ru',
 
   t(key) {
     return TRANSLATIONS[this.lang]?.[key] || TRANSLATIONS['ru']?.[key] || key;
   },
 
+  // Pick between two strings for text built in scripts.
+  pick(ru, uz) {
+    return this.lang === 'uz' ? uz : ru;
+  },
+
   setLang(lang) {
-    this.lang = lang;
-    localStorage.setItem('wa_lang', lang);
-    this.applyAll();
-    this.updateLangButton();
-    // Also update AI mentor if open
-    if (window.aiMentor) window.aiMentor.updateLang();
+    localStorage.setItem('wa_lang', lang === 'uz' ? 'uz' : 'ru');
+    // Pages build part of their content in scripts (dashboard, certificate,
+    // AI mentor); a reload redraws all of it in the new language.
+    location.reload();
   },
 
   applyAll() {
@@ -274,8 +555,11 @@ const i18n = {
     document.querySelectorAll('[data-i18n-html]').forEach(el => {
       el.innerHTML = this.t(el.dataset.i18nHtml);
     });
-    // Update html lang attr
-    document.documentElement.lang = this.lang === 'uz' ? 'uz' : 'ru';
+    const uz = this.lang === 'uz';
+    const title = document.querySelector('title');
+    if (title && title.firstChild) phWalk(title.firstChild, uz);
+    if (document.body) phWalk(document.body, uz);
+    document.documentElement.lang = uz ? 'uz' : 'ru';
   },
 
   updateLangButton() {
@@ -285,7 +569,7 @@ const i18n = {
     if (this.lang === 'uz') {
       // Currently UZ → clicking will switch to RU
       if (btn) btn.innerHTML = '<span class="lang-flag">🇷🇺</span> RU';
-      if (drawerBtn) drawerBtn.innerHTML = '<span class="lang-flag">🇷🇺</span>&nbsp;Русский тилига ўтиш';
+      if (drawerBtn) drawerBtn.innerHTML = '<span class="lang-flag">🇷🇺</span>&nbsp;Русский язык';
     } else {
       // Currently RU → clicking will switch to UZ
       if (btn) btn.innerHTML = '<span class="lang-flag">🇺🇿</span> UZ';
@@ -296,6 +580,12 @@ const i18n = {
   init() {
     this.applyAll();
     this.updateLangButton();
+    // text that scripts add later (dashboard cards, form errors) gets translated too
+    if (this.lang === 'uz' && document.body) {
+      new MutationObserver(muts => {
+        for (const m of muts) for (const n of m.addedNodes) phWalk(n, true);
+      }).observe(document.body, { childList: true, subtree: true });
+    }
   }
 };
 

@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Урок 8: HTML5 Медиа — WebAcademy</title>
   <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
 </head>
 <body class="lesson-page">
 
@@ -25,16 +26,12 @@
       <span>📝 10 вопросов</span>
       <span>🔢 Урок 8 из 9</span>
     </div>
-    <!-- UZ TRANSLATION BLOCK -->
-    <div class="lang-uz" style="display:none;background:rgba(99,102,241,0.1);border-left:3px solid #6366f1;padding:1rem;border-radius:8px;margin-top:1rem">
-      <strong>🇺🇿 O'zbek tilida:</strong> Bu darsda HTML5 media elementlari — video, audio va iframe haqida o'rganamiz.
-    </div>
   </div>
 
   <!-- SECTION 1 -->
   <div class="theory-block">
-    <h2>🎬 HTML5 va Multimedia</h2>
-    <p>HTML5 versiyasidan boshlab (2014) brauzerlar to'g'ridan-to'g'ri <strong>video</strong>, <strong>audio</strong> va boshqa media fayllarni o'qiy oladi — hech qanday qo'shimcha dastur kerak emas!</p>
+    <h2>🎬 HTML5 и мультимедиа</h2>
+    <p>Начиная с HTML5 (2014) браузеры умеют сами воспроизводить <strong>видео</strong>, <strong>аудио</strong> и другие медиафайлы — никаких дополнительных программ не нужно!</p>
     <p>Раньше для видео нужен был Flash-плагин. Теперь достаточно тега <code>&lt;video&gt;</code>. Браузеры Chrome, Firefox, Safari — все поддерживают HTML5 медиа.</p>
     <div class="info-box">💡 <strong>Интересный факт:</strong> YouTube перешёл с Flash на HTML5 видео в 2015 году. С тех пор видео работает быстрее и надёжнее!</div>
   </div>
@@ -320,19 +317,6 @@
   initLessonProgress(8, 25);
   initQuiz({ q1:'b', q2:'c', q3:'c', q4:'b', q5:'b', q6:'b', q7:'c', q8:'a', q9:'c', q10:'b' });
   initCompleteButton('html-8', '9-html-project.html');
-
-  // UZ language toggle for lesson content
-  document.addEventListener('DOMContentLoaded', () => {
-    function updateLangBlocks() {
-      const lang = localStorage.getItem('wa_lang') || 'ru';
-      document.querySelectorAll('.lang-uz').forEach(el => {
-        el.style.display = lang === 'uz' ? 'block' : 'none';
-      });
-    }
-    updateLangBlocks();
-    const origSetLang = i18n.setLang.bind(i18n);
-    i18n.setLang = function(lang) { origSetLang(lang); updateLangBlocks(); };
-  });
 </script>
 </body>
 </html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS 5-dars: Yakuniy loyiha — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:92%"></div></div>
+  <span class="lesson-progress-label">23 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge js">⚡ JS</div>
+    <h1>🏆 5-dars: Yakuniy loyiha — Mini-sayt</h1>
+    <div class="lesson-meta"><span>⏱ 60 daqiqa</span><span>📝 10 ta savol</span><span>🔢 5 darsdan 5-dars (Final!)</span></div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🎯 Kurs davomida nimalarni o'rganding</h2>
+    <p>Tabriklaymiz! Sen WebAcademy kursini oxirigacha o'tding. Kel, o'rgangan narsalaringni bir eslab o'taylik:</p>
+    <ul>
+      <li>🌐 <strong>HTML</strong> — teglar, formalar, jadvallar va semantika yordamida sahifa tuzilmasini yaratish</li>
+      <li>🎨 <strong>CSS</strong> — ranglar, shriftlar, Flexbox, animatsiyalar, hover-effektlar</li>
+      <li>⚡ <strong>JavaScript</strong> — o'zgaruvchilar, shartlar, funksiyalar, DOM, hodisalar</li>
+    </ul>
+    <div class="success-box">🏆 Bu darsda sen barcha bilimlaringni birga qo'llab, <strong>to'liq ishlaydigan interaktiv mini-sayt</strong> yaratasan!</div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🔑 localStorage — sahifa yopilganda ham saqlanadigan ma'lumotlar</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🔑 localStorage</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>// Maʻlumotlarni brauzerda saqlash
+localStorage.setItem("name", "Alisher");
+localStorage.setItem("score", "95");
+
+// Maʻlumotlarni oʻqish
+const name = localStorage.getItem("name");  // "Alisher"
+
+// Obyektni saqlash (JSON orqali)
+const user = { name: "Malika", grade: 8, score: 92 };
+localStorage.setItem("user", JSON.stringify(user));
+
+// Obyektni oʻqish
+const savedUser = JSON.parse(localStorage.getItem("user"));
+console.log(savedUser.name);  // "Malika"
+
+// Bitta kalitni oʻchirish
+localStorage.removeItem("name");
+
+// Hammasini tozalash
+localStorage.clear();</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>⏰ Taymerlar</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">⏰ setTimeout va setInterval</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>// setTimeout — N millisekunddan keyin bir marta bajarish
+setTimeout(() => {
+  console.log("2 soniya oʻtdi!");
+}, 2000);
+
+// setInterval — har N millisekundda qayta-qayta bajarish
+const timer = setInterval(() => {
+  console.log("Har soniyada!");
+}, 1000);
+
+// Intervalni toʻxtatish
+clearInterval(timer);
+
+// Misol — teskari sanoq
+let countdown = 10;
+const interval = setInterval(() => {
+  console.log(countdown);
+  countdown--;
+  if (countdown < 0) {
+    clearInterval(interval);
+    console.log("Vaqt tugadi! 🎉");
+  }
+}, 1000);</code></pre>
+    </div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header"><h3>🚀 Yakuniy loyiha — Interaktiv trenajyor</h3><button class="run-btn">▶ Ishga tushirish</button></div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', Arial; background: #0D0D1A; color: white; min-height: 100vh; }
+
+  header {
+    background: rgba(13,13,26,0.95);
+    backdrop-filter: blur(10px);
+    padding: 15px 25px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  .logo { font-weight: 900; font-size: 1.2rem; color: #A78BFA; }
+
+  .score-badge {
+    background: rgba(124,58,237,0.2);
+    border: 1px solid rgba(124,58,237,0.4);
+    padding: 6px 16px; border-radius: 50px;
+    font-weight: bold; color: #A78BFA;
+  }
+
+  main { padding: 25px; max-width: 700px; margin: 0 auto; }
+
+  h1 { font-size: 2rem; font-weight: 900; text-align: center; margin: 20px 0 8px;
+    background: linear-gradient(135deg, #A78BFA, #F59E0B);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle { text-align: center; color: #64748B; margin-bottom: 30px; }
+
+  /* Quiz */
+  .quiz-card {
+    background: #1A1A38;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 25px; margin-bottom: 20px;
+  }
+
+  .question-num { color: #7C3AED; font-size: 0.85em; font-weight: bold; margin-bottom: 8px; }
+  .question-text { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; }
+
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .option {
+    background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 12px; cursor: pointer; transition: all 0.2s;
+    font-size: 0.9rem;
+  }
+  .option:hover { border-color: #7C3AED; background: rgba(124,58,237,0.1); }
+  .option.correct { border-color: #22C55E; background: rgba(34,197,94,0.1); }
+  .option.wrong   { border-color: #EF4444; background: rgba(239,68,68,0.1); }
+
+  .next-btn {
+    width: 100%; padding: 14px; background: linear-gradient(135deg, #7C3AED, #5B21B6);
+    color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: bold;
+    cursor: pointer; margin-top: 15px; display: none; transition: all 0.2s;
+  }
+  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(124,58,237,0.4); }
+
+  /* Progress */
+  .progress-bar-wrap { background: rgba(255,255,255,0.08); border-radius: 50px; height: 8px; margin-bottom: 20px; }
+  .progress-bar { height: 8px; border-radius: 50px; background: linear-gradient(90deg, #7C3AED, #EC4899); transition: width 0.5s ease; }
+
+  /* Timer */
+  .timer { text-align: center; font-size: 1.5rem; font-weight: bold; color: #F59E0B; margin-bottom: 15px; }
+
+  /* Result */
+  #resultScreen { display: none; text-align: center; padding: 40px 20px; }
+  #resultScreen h2 { font-size: 2rem; margin: 20px 0; }
+  .star { font-size: 4rem; display: block; }
+  .final-score { font-size: 1.5rem; color: #A78BFA; margin: 15px 0; }
+  .restart-btn {
+    padding: 14px 32px; background: linear-gradient(135deg, #7C3AED, #EC4899);
+    color: white; border: none; border-radius: 50px; font-size: 1rem; font-weight: bold;
+    cursor: pointer; margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🚀 WebAcademy Quiz</div>
+  <div class="score-badge" id="scoreBadge">⭐ 0</div>
+</header>
+
+<main>
+  <h1>Yakuniy test!</h1>
+  <p class="subtitle">WebAcademy kursidan olgan barcha bilimlaringni tekshir</p>
+
+  <div id="quizScreen">
+    <div class="timer" id="timer">⏱ 30</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar" style="width:0%"></div>
+    </div>
+
+    <div class="quiz-card" id="quizCard">
+      <div class="question-num" id="qNum">5 savoldan 1-savol</div>
+      <div class="question-text" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Keyingi savol →</button>
+    </div>
+  </div>
+
+  <div id="resultScreen">
+    <span class="star" id="resultStar">⭐</span>
+    <h2 id="resultTitle">Natijalar</h2>
+    <div class="final-score" id="finalScore"></div>
+    <p id="resultMsg" style="color:#94A3B8;margin-top:10px"></p>
+    <button class="restart-btn" onclick="startQuiz()">🔄 Qaytadan boshlash</button>
+  </div>
+</main>
+
+<script>
+const questions = [
+  { q: "Qaysi teg 1-darajali sarlavha yaratadi?", opts: ["&lt;h2&gt;", "&lt;title&gt;", "&lt;h1&gt;", "&lt;header&gt;"], correct: 2 },
+  { q: "Qaysi CSS xususiyati elementlarni bir qatorga joylaydi?", opts: ["display: grid", "display: flex", "position: row", "flex: row"], correct: 1 },
+  { q: "localStorage.setItem('key', 'val') nima qiladi?", opts: ["Maʻlumotlarni oʻqiydi", "Maʻlumotlarni oʻchiradi", "Maʻlumotlarni brauzerda saqlaydi", "Serverga yuboradi"], correct: 2 },
+  { q: "border-radius: 50% elementni qanday qiladi?", opts: ["Shaffof", "Kvadrat", "Koʻrinmas", "Dumaloq"], correct: 3 },
+  { q: "Tugma bosilishiga ishlovchini qanday qoʻshish mumkin?", opts: ["btn.onClick = fn", "btn.click(fn)", "btn.addEventListener('click', fn)", "btn.on('click', fn)"], correct: 2 }
+];
+
+let current = 0;
+let score = 0;
+let timer = null;
+let timeLeft = 30;
+let answered = false;
+
+function startQuiz() {
+  current = 0; score = 0; answered = false;
+  document.getElementById('quizScreen').style.display = 'block';
+  document.getElementById('resultScreen').style.display = 'none';
+  document.getElementById('scoreBadge').textContent = '⭐ 0';
+  showQuestion();
+}
+
+function showQuestion() {
+  clearInterval(timer);
+  timeLeft = 30;
+  answered = false;
+
+  const q = questions[current];
+  document.getElementById('qNum').textContent = `${questions.length} savoldan ${current + 1}-savol`;
+  document.getElementById('qText').innerHTML = q.q;
+  document.getElementById('progressBar').style.width = `${(current / questions.length) * 100}%`;
+  document.getElementById('nextBtn').style.display = 'none';
+
+  const optsDiv = document.getElementById('qOptions');
+  optsDiv.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = opt;
+    btn.onclick = () => selectAnswer(i, btn);
+    optsDiv.appendChild(btn);
+  });
+
+  timer = setInterval(() => {
+    timeLeft--;
+    document.getElementById('timer').textContent = `⏱ ${timeLeft}`;
+    if (timeLeft <= 0) { clearInterval(timer); selectAnswer(-1, null); }
+  }, 1000);
+}
+
+function selectAnswer(idx, btn) {
+  if (answered) return;
+  answered = true;
+  clearInterval(timer);
+  const correct = questions[current].correct;
+  const options = document.querySelectorAll('.option');
+  options.forEach((o, i) => {
+    o.style.pointerEvents = 'none';
+    if (i === correct) o.classList.add('correct');
+    else if (i === idx && idx !== correct) o.classList.add('wrong');
+  });
+  if (idx === correct) {
+    score++;
+    document.getElementById('scoreBadge').textContent = `⭐ ${score}`;
+  }
+  document.getElementById('nextBtn').style.display = 'block';
+  if (current === questions.length - 1) {
+    document.getElementById('nextBtn').textContent = '🏆 Natijani koʻrsatish';
+  }
+}
+
+function nextQuestion() {
+  current++;
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  clearInterval(timer);
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'block';
+  const pct = Math.round((score / questions.length) * 100);
+  const stars = pct === 100 ? "🏆" : pct >= 80 ? "⭐" : pct >= 60 ? "👍" : "💪";
+  document.getElementById('resultStar').textContent = stars;
+  document.getElementById('resultTitle').textContent = pct === 100 ? "Mukammal!" : pct >= 80 ? "Ajoyib!" : pct >= 60 ? "Yaxshi!" : "Takrorlash kerak!";
+  document.getElementById('finalScore').textContent = `${questions.length} tadan ${score} tasi toʻgʻri (${pct}%)`;
+  document.getElementById('resultMsg').textContent = pct === 100 ? "Sen haqiqiy WebAcademy ekspertisan! Endi sertifikatingni olishing mumkin!" : "Kursni yana bir bor oʻtib chiq — hammasini eslab qolasan!";
+  localStorage.setItem('finalQuizScore', score);
+  document.getElementById('progressBar').style.width = '100%';
+}
+
+startQuiz();
+</script>
+</body>
+</html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Bu to'liq ishlaydigan viktorina o'yini! Sen JavaScript yordamida mini-ilova yaratding!</div>
+  </div>
+
+  <div class="exercise-section">
+    <h2>📝 Yakuniy loyiha</h2>
+    <p>O'zingning «O'quvchi portfoliosi» mini-saytingni yarat:</p>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span>To'g'ri semantik tuzilmaga ega <code>portfolio.html</code> faylini yarat</li>
+      <li><span class="task-num">2</span>O'zing haqingda ma'lumot qo'sh (ism, sinf, shahar, qiziqishlar)</li>
+      <li><span class="task-num">3</span>Kartochkalar va hover-effektlar bilan «Mening loyihalarim» bo'limini yasa</li>
+      <li><span class="task-num">4</span>classList orqali mavzuni almashtiradigan «Qorong'i/Yorug' mavzu» tugmasini qo'sh</li>
+      <li><span class="task-num">5</span>Tanlangan mavzuni localStorage'ga saqla, shunda sahifa qayta yuklanganda ham u esda qoladi</li>
+    </ul>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 Kurs bo'yicha yakuniy test</h2><p class="quiz-subtitle">Butun kurs bo'yicha 10 ta yakuniy savol!</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. localStorage nima?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a">Serverdagi ma'lumotlar bazasi</label>
+      <label class="quiz-option" data-q="q1" data-v="b">Brauzerdagi ma'lumotlar ombori</label>
+      <label class="quiz-option" data-q="q1" data-v="c">JavaScript o'zgaruvchisi</label>
+      <label class="quiz-option" data-q="q1" data-v="d">CSS xususiyati</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. setTimeout(fn, 3000) fn ni qancha vaqtdan keyin chaqiradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a">3 daqiqadan keyin</label>
+      <label class="quiz-option" data-q="q2" data-v="b">3 soniyadan keyin</label>
+      <label class="quiz-option" data-q="q2" data-v="c">0.3 soniyadan keyin</label>
+      <label class="quiz-option" data-q="q2" data-v="d">Darhol</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. JSON.stringify nima uchun kerak?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a">Satrni tahlil qilish (parsing) uchun</label>
+      <label class="quiz-option" data-q="q3" data-v="b">Obyektni JSON satrga aylantirish uchun</label>
+      <label class="quiz-option" data-q="q3" data-v="c">Obyekt yaratish uchun</label>
+      <label class="quiz-option" data-q="q3" data-v="d">Ma'lumotlarni o'chirish uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. setInterval qanday to'xtatiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a">stopInterval(id)</label>
+      <label class="quiz-option" data-q="q4" data-v="b">clearInterval(id)</label>
+      <label class="quiz-option" data-q="q4" data-v="c">interval.stop()</label>
+      <label class="quiz-option" data-q="q4" data-v="d">removeInterval(id)</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. display: flex nimani anglatadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a">Element ko'rinmaydi</label>
+      <label class="quiz-option" data-q="q5" data-v="b">Ichki elementlar uchun Flexboxni yoqadi</label>
+      <label class="quiz-option" data-q="q5" data-v="c">Element butun qatorni egallaydi</label>
+      <label class="quiz-option" data-q="q5" data-v="d">Grid yaratadi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. @keyframes nima uchun ishlatiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a">CSS o'zgaruvchilarini e'lon qilish uchun</label>
+      <label class="quiz-option" data-q="q6" data-v="b">Media so'rovlar uchun</label>
+      <label class="quiz-option" data-q="q6" data-v="c">CSS animatsiya yaratish uchun</label>
+      <label class="quiz-option" data-q="q6" data-v="d">Shriftlarni import qilish uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. &lt;article&gt; semantik tegi nima uchun ishlatiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a">Navigatsiya uchun</label>
+      <label class="quiz-option" data-q="q7" data-v="b">Mustaqil kontent uchun (maqola, post)</label>
+      <label class="quiz-option" data-q="q7" data-v="c">Yon panel uchun</label>
+      <label class="quiz-option" data-q="q7" data-v="d">Saytning yuqori qismi (shapka) uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. [3,6,2,8,4] uchun arr.filter(n => n > 5) natijasi...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a">[3,2,4]</label>
+      <label class="quiz-option" data-q="q8" data-v="b">[6,8]</label>
+      <label class="quiz-option" data-q="q8" data-v="c">[8]</label>
+      <label class="quiz-option" data-q="q8" data-v="d">[6,2,8]</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. rgba(0,0,0,0) — bu...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a">Qora rang</label>
+      <label class="quiz-option" data-q="q9" data-v="b">Oq rang</label>
+      <label class="quiz-option" data-q="q9" data-v="c">To'liq shaffof</label>
+      <label class="quiz-option" data-q="q9" data-v="d">Kulrang</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. Veb-dasturlash qaysi uchta texnologiyadan iborat?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a">Python, SQL, PHP</label>
+      <label class="quiz-option" data-q="q10" data-v="b">HTML, CSS, JavaScript</label>
+      <label class="quiz-option" data-q="q10" data-v="c">React, Vue, Angular</label>
+      <label class="quiz-option" data-q="q10" data-v="d">Node.js, MySQL, Docker</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Kursni yakunlash!</button>
+    <div class="quiz-result"><div class="quiz-score"></div><div class="quiz-feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <button class="lesson-complete-btn" id="completeBtn" disabled>🏆 Butun kursni yakunlash!</button>
+    <a href="6-arrays-objects.uz.html" class="lesson-next-btn">Keyingi dars →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script>
+  initLessonProgress(23, 25);
+  initQuiz({ q1:'b', q2:'b', q3:'b', q4:'b', q5:'b', q6:'c', q7:'b', q8:'b', q9:'c', q10:'b' });
+  initCompleteButton('js-5', '6-arrays-objects.uz.html');
+</script>
+</body>
+</html>

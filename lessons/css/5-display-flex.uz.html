@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS 5-dars: Flexbox — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:56%"></div></div>
+  <span class="lesson-progress-label">14 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge css">🎨 CSS</div>
+    <h1>5-dars: Flexbox — moslashuvchan maket</h1>
+    <div class="lesson-meta"><span>⏱ 45 daqiqa</span><span>📝 10 ta savol</span><span>🔢 7 darsdan 5-dars</span></div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📐 Flexbox nima?</h2>
+    <p><strong>Flexbox</strong> (Flexible Box) — moslashuvchan, har qanday ekranga moslashadigan maketlar yaratish uchun kuchli CSS vositasi. Flexbox'gacha elementlarni joylashtirish juda murakkab edi. Endi esa — bor-yo'g'i bir necha qator!</p>
+    <p>Flexbox <strong>ota konteyner</strong> (<em>flex container</em>) va uning <strong>ichki elementlari</strong> (<em>flex items</em>) bilan ishlaydi.</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📐 Flexbox asoslari</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>/* Ota elementda Flexbox'ni yoqamiz */
+.container {
+  display: flex;
+
+  /* Yo'nalish */
+  flex-direction: row;            /* gorizontal (odatiy) */
+  flex-direction: column;         /* vertikal */
+  flex-direction: row-reverse;    /* teskari gorizontal */
+
+  /* Asosiy o'q bo'yicha tekislash (row'da gorizontal) */
+  justify-content: flex-start;    /* chapga */
+  justify-content: flex-end;      /* o'ngga */
+  justify-content: center;        /* markazga */
+  justify-content: space-between; /* oralarida bo'sh joy */
+  justify-content: space-around;  /* atrofida bo'sh joy */
+  justify-content: space-evenly;  /* teng bo'sh joylar */
+
+  /* Ko'ndalang o'q bo'yicha tekislash (row'da vertikal) */
+  align-items: flex-start;   /* tepaga */
+  align-items: flex-end;     /* pastga */
+  align-items: center;       /* markazga */
+  align-items: stretch;      /* cho'zish (odatiy) */
+
+  /* Elementlarni keyingi qatorga o'tkazish */
+  flex-wrap: nowrap;   /* o'tkazmaslik (odatiy) */
+  flex-wrap: wrap;     /* yangi qatorga o'tkazish */
+
+  /* Elementlar orasidagi masofa */
+  gap: 20px;
+  column-gap: 20px;
+  row-gap: 10px;
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🎯 Flex-elementlar xususiyatlari</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🎯 Flex Items</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>/* Element moslashuvchanligi */
+.item {
+  flex-grow: 1;    /* bo'sh joyni egallash (son = ulush) */
+  flex-shrink: 0;  /* siqilmaslik */
+  flex-basis: 200px; /* boshlang'ich o'lcham */
+
+  /* Qisqa yozuv */
+  flex: 1;           /* flex-grow: 1, flex-shrink: 1, flex-basis: 0 */
+  flex: 0 0 200px;   /* qat'iy 200px */
+
+  /* Element tartibi */
+  order: 2;  /* HTMLni o'zgartirmasdan tartibni o'zgartirish */
+
+  /* Alohida tekislash */
+  align-self: center;    /* shu element uchun align-items'ni almashtiradi */
+}</code></pre>
+    </div>
+    <div class="success-box">✅ <strong>Maslahat:</strong> Eng ko'p ishlatiladigan usul — <code>display: flex; align-items: center; justify-content: center;</code> — tarkibni mukammal markazlaydi!</div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header"><h3>🚀 Muharrir — Flexbox amaliyoti</h3><button class="run-btn">▶ Ishga tushirish</button></div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial; background: #0D0D1A; color: white; padding: 20px; }
+
+  h2 { color: #A78BFA; margin: 20px 0 10px; font-size: 16px; }
+
+  /* Navigatsiya */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1A1A38;
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+
+  .logo { font-weight: bold; font-size: 18px; color: #A78BFA; }
+  nav ul { display: flex; gap: 20px; list-style: none; }
+  nav ul li a { color: #94A3B8; text-decoration: none; }
+  nav ul li a:hover { color: white; }
+  .nav-btn { background: #7C3AED; color: white; padding: 8px 16px; border-radius: 8px; text-decoration: none; }
+
+  /* Kartochkalar */
+  .cards {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .card {
+    flex: 1;
+    min-width: 150px;
+    background: #1A1A38;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .card-icon { font-size: 2rem; }
+  .card-title { font-weight: bold; color: #A78BFA; }
+  .card-text { color: #94A3B8; font-size: 0.85rem; }
+
+  /* Markazlangan blok */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(124,58,237,0.2), transparent);
+    border: 1px solid rgba(124,58,237,0.2);
+    border-radius: 16px;
+    padding: 40px;
+    margin-top: 20px;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .hero h1 { font-size: 2rem; color: #A78BFA; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">🚀 WebAcademy</div>
+    <ul>
+      <li><a href="#">HTML</a></li>
+      <li><a href="#">CSS</a></li>
+      <li><a href="#">JS</a></li>
+    </ul>
+    <a href="#" class="nav-btn">Kirish</a>
+  </nav>
+
+  <h2>Bizning kurslar (flex-wrap: wrap)</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🌐</div>
+      <div class="card-title">HTML</div>
+      <div class="card-text">7 ta dars · 4 soat</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎨</div>
+      <div class="card-title">CSS</div>
+      <div class="card-text">7 ta dars · 4.5 soat</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">JavaScript</div>
+      <div class="card-text">5 ta dars · 3.5 soat</div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>Flexbox — CSS kuchi!</h1>
+    <p style="color:#94A3B8">Muallif: Muzaffar Xayotov</p>
+    <a href="#" style="background:#7C3AED;color:white;padding:10px 25px;border-radius:8px;text-decoration:none">Boshlash →</a>
+  </div>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ .cards ichidagi justify-content va align-items'ni o'zgartirib ko'r!</div>
+  </div>
+
+  <div class="exercise-section">
+    <h2>📝 Topshiriq</h2>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span>Flexbox bilan navigatsiya menyusini yarat (logo chapda, havolalar o'ngda)</li>
+      <li><span class="task-num">2</span>flex-wrap: wrap va gap bilan 4 ta kartochkadan iborat to'r yarat</li>
+      <li><span class="task-num">3</span>Vertikal flex va markazlash bilan hero bo'limini yarat</li>
+      <li><span class="task-num">4</span>Kartochkalar teng joy egallashi uchun flex: 1 dan foydalan</li>
+      <li><span class="task-num">5</span>justify-content: space-between bilan footer qo'sh</li>
+    </ul>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 Flexbox bo'yicha test</h2><p class="quiz-subtitle">Moslashuvchan maket haqida 10 ta savol</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. Flexbox qanday yoqiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a">flex: true;</label>
+      <label class="quiz-option" data-q="q1" data-v="b">display: flex;</label>
+      <label class="quiz-option" data-q="q1" data-v="c">layout: flexbox;</label>
+      <label class="quiz-option" data-q="q1" data-v="d">position: flex;</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. justify-content: center elementlarni qanday tekislaydi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a">Vertikal bo'yicha</label>
+      <label class="quiz-option" data-q="q2" data-v="b">Gorizontal bo'yicha (asosiy o'q bo'yicha)</label>
+      <label class="quiz-option" data-q="q2" data-v="c">Diagonal bo'yicha</label>
+      <label class="quiz-option" data-q="q2" data-v="d">Faqat chapdagi elementni</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. flex-direction: row bo'lganda align-items: center nima bo'yicha tekislaydi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a">Gorizontal</label>
+      <label class="quiz-option" data-q="q3" data-v="b">Vertikal</label>
+      <label class="quiz-option" data-q="q3" data-v="c">Diagonal</label>
+      <label class="quiz-option" data-q="q3" data-v="d">Ishlamaydi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. justify-content: space-between nima qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a">Har bir element atrofiga teng chekinish qo'shadi</label>
+      <label class="quiz-option" data-q="q4" data-v="b">Elementlarni oralarida bo'sh joy bilan taqsimlaydi, chetdagilari chetlarga yopishadi</label>
+      <label class="quiz-option" data-q="q4" data-v="c">Barcha elementlarni markazlaydi</label>
+      <label class="quiz-option" data-q="q4" data-v="d">Elementlarni yashiradi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. flex-wrap: wrap nimani anglatadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a">Elementlar siqiladi</label>
+      <label class="quiz-option" data-q="q5" data-v="b">Joy yetmasa, elementlar yangi qatorga o'tadi</label>
+      <label class="quiz-option" data-q="q5" data-v="c">Elementlar yashiriladi</label>
+      <label class="quiz-option" data-q="q5" data-v="d">Elementlar vertikal joylashadi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. flex-konteynerdagi gap: 20px nima qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a">Tashqi chekinish qo'shadi</label>
+      <label class="quiz-option" data-q="q6" data-v="b">Flex-elementlar orasiga masofa qo'shadi</label>
+      <label class="quiz-option" data-q="q6" data-v="c">padding beradi</label>
+      <label class="quiz-option" data-q="q6" data-v="d">Kenglikni belgilaydi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. flex-direction: column nimani anglatadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a">Gorizontal joylashuv</label>
+      <label class="quiz-option" data-q="q7" data-v="b">Vertikal joylashuv (yuqoridan pastga)</label>
+      <label class="quiz-option" data-q="q7" data-v="c">O'ngdan chapga ustun bo'lib joylashuv</label>
+      <label class="quiz-option" data-q="q7" data-v="d">Diagonal joylashuv</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. flex: 1 nimani anglatadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a">Element kengligi 1px</label>
+      <label class="quiz-option" data-q="q8" data-v="b">Element konteynerning 1% ini egallaydi</label>
+      <label class="quiz-option" data-q="q8" data-v="c">Element cho'zilib, bo'sh joyni egallaydi</label>
+      <label class="quiz-option" data-q="q8" data-v="d">Faqat bitta flex-element</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. Elementni gorizontal va vertikal bo'yicha mukammal markazlash qanday qilinadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a">margin: auto;</label>
+      <label class="quiz-option" data-q="q9" data-v="b">display: flex; justify-content: center; align-items: center;</label>
+      <label class="quiz-option" data-q="q9" data-v="c">text-align: center; vertical-align: middle;</label>
+      <label class="quiz-option" data-q="q9" data-v="d">position: center;</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. Flex-elementdagi order: 2 nima qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a">Elementni ikki baravar kattalashtiradi</label>
+      <label class="quiz-option" data-q="q10" data-v="b">HTMLni o'zgartirmasdan ko'rinish tartibini o'zgartiradi</label>
+      <label class="quiz-option" data-q="q10" data-v="c">Elementning 2 ta nusxasini qo'shadi</label>
+      <label class="quiz-option" data-q="q10" data-v="d">Elementni o'ng chetga tekislaydi</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result"><div class="quiz-score"></div><div class="quiz-feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="6-position-hover.uz.html" class="lesson-next-btn">Keyingi dars →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script>
+  initLessonProgress(14, 25);
+  initQuiz({ q1:'b', q2:'b', q3:'b', q4:'b', q5:'b', q6:'b', q7:'b', q8:'c', q9:'b', q10:'b' });
+  initCompleteButton('css-5', '6-position-hover.uz.html');
+</script>
+</body>
+</html>

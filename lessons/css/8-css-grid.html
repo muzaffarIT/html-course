@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Урок 8: CSS Grid — WebAcademy</title>
   <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
 </head>
 <body class="lesson-page">
 <div class="lesson-topbar">
@@ -20,13 +21,10 @@
     <div class="lesson-meta">
       <span>⏱ 40–45 минут</span><span>📝 10 вопросов</span><span>🔢 Урок 8 из 9</span>
     </div>
-    <div class="lang-uz" style="display:none;background:rgba(59,130,246,0.1);border-left:3px solid #3b82f6;padding:1rem;border-radius:8px;margin-top:1rem">
-      <strong>🇺🇿:</strong> Bu darsda CSS Grid — qatorlar va ustunlar bilan ikki o'lchamli tartib haqida o'rganamiz.
-    </div>
   </div>
 
   <div class="theory-block">
-    <h2>📐 CSS Grid nima?</h2>
+    <h2>📐 Что такое CSS Grid?</h2>
     <p><strong>CSS Grid</strong> — это двумерная система раскладки с рядами и колонками. В отличие от Flexbox (одно измерение), Grid работает в двух измерениях.</p>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">📐 Базовый Grid</span><button class="copy-btn">📋 Копировать</button></div>
@@ -193,13 +191,6 @@ footer  { grid-area: footer;  }</code></pre>
   initLessonProgress(17, 25);
   initQuiz({ q1:'b', q2:'b', q3:'c', q4:'b', q5:'b', q6:'b', q7:'c', q8:'b', q9:'b', q10:'b' });
   initCompleteButton('css-8', '9-css-project.html');
-  document.addEventListener('DOMContentLoaded', () => {
-    function updateLangBlocks() {
-      const lang = localStorage.getItem('wa_lang') || 'ru';
-      document.querySelectorAll('.lang-uz').forEach(el => { el.style.display = lang === 'uz' ? 'block' : 'none'; });
-    }
-    updateLangBlocks();
-  });
 </script>
 </body>
 </html>

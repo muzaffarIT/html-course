@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1-dars: HTMLga kirish — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:4%"></div></div>
+  <span class="lesson-progress-label">1 / 25</span>
+</div>
+
+<div class="lesson-content">
+
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge html">🌐 HTML</div>
+    <h1>1-dars: HTMLga kirish</h1>
+    <div class="lesson-meta">
+      <span>⏱ 35–40 daqiqa</span>
+      <span>📝 10 ta savol</span>
+      <span>🔢 7 darsdan 1-dars</span>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="theory-block">
+    <h2>🌐 HTML nima?</h2>
+    <p><strong>HTML</strong> — bu <strong>HyperText Markup Language</strong>, ya'ni gipermatnni belgilash tili. U internetdagi har bir sahifaning asosi. Sen istalgan saytni ochganingda — Google, YouTube yoki VKontakte — brauzer aynan HTML kodni o'qiydi va uni chiroyli sahifa qilib ko'rsatadi.</p>
+    <p>HTML — <strong>dasturlash tili emas</strong>. U o'ylamaydi va qaror qabul qilmaydi. Bu <em>belgilash</em> tili — sen brauzerga shunchaki «mana sarlavha», «mana paragraf», «mana rasm» deb aytasan. Brauzer seni tushunadi va hammasini chiroyli qilib ko'rsatadi.</p>
+    <div class="info-box">💡 <strong>Qiziqarli fakt:</strong> Dunyodagi birinchi veb-sahifa 1991-yil 6-avgustda paydo bo'lgan. Uni Shveytsariyada <strong>Tim Berners-Li</strong> yaratgan. Uni info.cern.ch manzilida ko'rishing mumkin — u hali ham ishlab turibdi!</div>
+    <p>Bugun <strong>HTML5</strong> ishlatiladi — bu 2014-yilda qabul qilingan beshinchi versiya. U video, audio, o'yinlar va yana ko'p narsalarni to'g'ridan-to'g'ri brauzerda ishlatish imkonini beradi.</p>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="theory-block">
+    <h2>🔧 Brauzer qanday ishlaydi?</h2>
+    <p>Tasavvur qil, brauzer — bu <strong>tarjimon</strong>. Sen HTMLda kod yozasan, brauzer esa uni «o'qiydi» va chiroyli sahifa chizib beradi. Jarayon quyidagicha:</p>
+    <ol>
+      <li>Sen kompyuterda HTML fayl yozasan (masalan, <code>index.html</code>)</li>
+      <li>Uni brauzerda ochasan (Chrome, Firefox, Safari...)</li>
+      <li>Brauzer kodni yuqoridan pastga qarab o'qiydi va sahifani quradi</li>
+      <li>Sen tayyor sahifani ko'rasan</li>
+    </ol>
+    <div class="warning-box">⚠️ <strong>Muhim:</strong> Brauzer juda sabrli — kodda xatolar bo'lsa ham, u sahifani ko'rsatishga harakat qiladi. Lekin bu xato qilsa bo'ladi degani emas!</div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="theory-block">
+    <h2>📋 HTML sahifaning tuzilishi</h2>
+    <p>Har bir to'g'ri HTML sahifa bir nechta majburiy qismlardan iborat. Ularni eslab qol — ular doim bir xil!</p>
+
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="code-block-title">📄 HTMLning asosiy tuzilishi</span>
+        <button class="copy-btn">📋 Nusxa olish</button>
+      </div>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="uz"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Mening birinchi sahifam&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Salom, dunyo!&lt;/h1&gt;
+    &lt;p&gt;Bu mening birinchi veb-sahifam.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <p>Har bir qatorni ko'rib chiqamiz:</p>
+    <ul>
+      <li><strong><code>&lt;!DOCTYPE html&gt;</code></strong> — brauzerga bu HTML5 ekanini aytadi. Doim birinchi qatorda turadi!</li>
+      <li><strong><code>&lt;html lang="uz"&gt;</code></strong> — ildiz teg. Qolgan hamma narsa uning ichida bo'ladi. <code>lang="uz"</code> sahifa o'zbek tilida ekanini bildiradi.</li>
+      <li><strong><code>&lt;head&gt;</code></strong> — sahifaning «boshi». Unda foydalanuvchiga <em>ko'rinmaydigan</em> sozlamalar turadi.</li>
+      <li><strong><code>&lt;meta charset="UTF-8"&gt;</code></strong> — o'zbek va rus harflari hamda boshqa belgilarni to'g'ri ko'rsatadi.</li>
+      <li><strong><code>&lt;title&gt;</code></strong> — brauzer varag'ining (tabning) nomi.</li>
+      <li><strong><code>&lt;body&gt;</code></strong> — sahifaning «tanasi». Foydalanuvchi ko'radigan hamma narsa shu yerga yoziladi!</li>
+    </ul>
+
+    <div class="success-box">✅ <strong>Qoida:</strong> Har bir teg ochiladi (<code>&lt;html&gt;</code>) va yopiladi (<code>&lt;/html&gt;</code>). Yopuvchi teg qiya chiziq / bilan ajralib turadi.</div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="theory-block">
+    <h2>🏷️ Teglar nima?</h2>
+    <p>Teglar — brauzer uchun buyruqlar. Ular doim burchakli qavslar <code>&lt; &gt;</code> ichida yoziladi. Ko'pchilik teglar juft bo'ladi — ochuvchi va yopuvchi:</p>
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="code-block-title">🏷️ Teglarga misollar</span>
+        <button class="copy-btn">📋 Nusxa olish</button>
+      </div>
+      <pre><code>&lt;!-- Bu izoh — brauzer uni ko'rsatmaydi --&gt;
+
+&lt;h1&gt;Bu katta sarlavha&lt;/h1&gt;
+&lt;h2&gt;Bu kichikroq sarlavha&lt;/h2&gt;
+&lt;p&gt;Bu matn paragrafi.&lt;/p&gt;
+&lt;strong&gt;Qalin matn&lt;/strong&gt;
+&lt;em&gt;Kursiv matn&lt;/em&gt;
+
+&lt;!-- Yakka teglar (yopuvchi tegi yo'q) --&gt;
+&lt;br&gt;   — yangi qatorga o'tish
+&lt;hr&gt;   — gorizontal chiziq</code></pre>
+    </div>
+  </div>
+
+  <!-- LIVE EDITOR -->
+  <div class="editor-section">
+    <div class="editor-header">
+      <h3>🚀 O'zing sinab ko'r! Kod muharriri</h3>
+      <button class="run-btn">▶ Ishga tushirish</button>
+    </div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Mening sahifam</title>
+</head>
+<body>
+  <h1>Salom! Mening ismim Alisher</h1>
+  <p>Men <strong>7-sinfda</strong> o'qiyman.</p>
+  <p>Sevimli mashg'ulotim: <em>dasturlash</em>!</p>
+  <hr>
+  <p>Bu mening birinchi HTML kodim! 🎉</p>
+</body>
+</html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Ism, sinf va sevimli mashg'ulotni o'zingnikiga almashtir. Natijani ko'rish uchun ▶ Ishga tushirish tugmasini bos!</div>
+  </div>
+
+  <!-- EXERCISE -->
+  <div class="exercise-section">
+    <h2>📝 Amaliy topshiriq</h2>
+    <p>O'zing haqingda HTML sahifa yarat. Yuqoridagi muharrirdan foydalan va barcha bandlarni bajar:</p>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span>Ism va familiyang yozilgan <code>&lt;h1&gt;</code> sarlavha qo'sh</li>
+      <li><span class="task-num">2</span>Sinfing va maktabing haqida <code>&lt;p&gt;</code> paragraf qo'sh</li>
+      <li><span class="task-num">3</span>3 ta sevimli faning haqida paragraf qo'sh (eng yoqtirganingni <code>&lt;strong&gt;</code> bilan ajratib ko'rsat)</li>
+      <li><span class="task-num">4</span>Bo'limlar orasiga <code>&lt;hr&gt;</code> gorizontal chiziq qo'y</li>
+      <li><span class="task-num">5</span>Kodning istalgan joyiga <code>&lt;!-- ... --&gt;</code> izoh qo'sh</li>
+    </ul>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-section">
+    <h2>🧠 Dars bo'yicha test</h2>
+    <p class="quiz-subtitle">10 ta savolga javob ber. Darsdan o'tish uchun kamida 60% to'plashing kerak.</p>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">1. HTML qisqartmasi nimani anglatadi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q1" data-v="a"><input type="radio" name="q1">Hard Text Markup Language</label>
+        <label class="quiz-option" data-q="q1" data-v="b"><input type="radio" name="q1">HyperText Markup Language</label>
+        <label class="quiz-option" data-q="q1" data-v="c"><input type="radio" name="q1">High Tech Modern Language</label>
+        <label class="quiz-option" data-q="q1" data-v="d"><input type="radio" name="q1">HyperText Modern Links</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">2. HTMLni kim yaratgan?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q2" data-v="a"><input type="radio" name="q2">Bill Geyts</label>
+        <label class="quiz-option" data-q="q2" data-v="b"><input type="radio" name="q2">Stiv Jobs</label>
+        <label class="quiz-option" data-q="q2" data-v="c"><input type="radio" name="q2">Tim Berners-Li</label>
+        <label class="quiz-option" data-q="q2" data-v="d"><input type="radio" name="q2">Mark Sukerberg</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">3. HTML hujjatida eng birinchi qaysi teg turishi kerak?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q3" data-v="a"><input type="radio" name="q3">&lt;html&gt;</label>
+        <label class="quiz-option" data-q="q3" data-v="b"><input type="radio" name="q3">&lt;head&gt;</label>
+        <label class="quiz-option" data-q="q3" data-v="c"><input type="radio" name="q3">&lt;!DOCTYPE html&gt;</label>
+        <label class="quiz-option" data-q="q3" data-v="d"><input type="radio" name="q3">&lt;body&gt;</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">4. Foydalanuvchi ko'radigan kontent qayerda joylashadi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q4" data-v="a"><input type="radio" name="q4">&lt;head&gt; tegida</label>
+        <label class="quiz-option" data-q="q4" data-v="b"><input type="radio" name="q4">&lt;body&gt; tegida</label>
+        <label class="quiz-option" data-q="q4" data-v="c"><input type="radio" name="q4">&lt;html&gt; tegida</label>
+        <label class="quiz-option" data-q="q4" data-v="d"><input type="radio" name="q4">&lt;title&gt; tegida</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">5. &lt;title&gt; tegi nima qiladi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q5" data-v="a"><input type="radio" name="q5">Sahifada sarlavha ko'rsatadi</label>
+        <label class="quiz-option" data-q="q5" data-v="b"><input type="radio" name="q5">Brauzer varag'ining nomini belgilaydi</label>
+        <label class="quiz-option" data-q="q5" data-v="c"><input type="radio" name="q5">Qalin matn yaratadi</label>
+        <label class="quiz-option" data-q="q5" data-v="d"><input type="radio" name="q5">Yangi sahifa ochadi</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">6. Yopuvchi teg qanday ko'rinadi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q6" data-v="a"><input type="radio" name="q6">&lt;p&gt;</label>
+        <label class="quiz-option" data-q="q6" data-v="b"><input type="radio" name="q6">&lt;/p&gt;</label>
+        <label class="quiz-option" data-q="q6" data-v="c"><input type="radio" name="q6">&lt;p/&gt;</label>
+        <label class="quiz-option" data-q="q6" data-v="d"><input type="radio" name="q6">&lt;&gt;p&lt;&gt;</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">7. charset="UTF-8" meta tegi nima uchun kerak?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q7" data-v="a"><input type="radio" name="q7">Sarlavhalar yaratish uchun</label>
+        <label class="quiz-option" data-q="q7" data-v="b"><input type="radio" name="q7">O'zbek va rus harflari hamda belgilarni to'g'ri ko'rsatish uchun</label>
+        <label class="quiz-option" data-q="q7" data-v="c"><input type="radio" name="q7">Rasmlar qo'shish uchun</label>
+        <label class="quiz-option" data-q="q7" data-v="d"><input type="radio" name="q7">Matn rangini o'zgartirish uchun</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">8. Qaysi teg matnni kursiv qiladi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q8" data-v="a"><input type="radio" name="q8">&lt;strong&gt;</label>
+        <label class="quiz-option" data-q="q8" data-v="b"><input type="radio" name="q8">&lt;b&gt;</label>
+        <label class="quiz-option" data-q="q8" data-v="c"><input type="radio" name="q8">&lt;em&gt;</label>
+        <label class="quiz-option" data-q="q8" data-v="d"><input type="radio" name="q8">&lt;italic&gt;</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">9. HTML dasturlash tilimi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q9" data-v="a"><input type="radio" name="q9">Ha, HTML — dasturlash tili</label>
+        <label class="quiz-option" data-q="q9" data-v="b"><input type="radio" name="q9">Yo'q, HTML — belgilash tili</label>
+        <label class="quiz-option" data-q="q9" data-v="c"><input type="radio" name="q9">HTML — operatsion tizim</label>
+        <label class="quiz-option" data-q="q9" data-v="d"><input type="radio" name="q9">HTML — brauzer</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">10. &lt;br&gt; tegi nima qiladi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q10" data-v="a"><input type="radio" name="q10">Matnni qalin qiladi</label>
+        <label class="quiz-option" data-q="q10" data-v="b"><input type="radio" name="q10">Ramka chizadi</label>
+        <label class="quiz-option" data-q="q10" data-v="c"><input type="radio" name="q10">Matnni yangi qatorga o'tkazadi</label>
+        <label class="quiz-option" data-q="q10" data-v="d"><input type="radio" name="q10">Havola yaratadi</label>
+      </div>
+    </div>
+
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result">
+      <div class="quiz-score" id="score"></div>
+      <div class="quiz-feedback" id="feedback"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER NAV -->
+  <div class="lesson-footer-nav">
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="2-tags.uz.html" class="lesson-next-btn">Keyingi dars →</a>
+  </div>
+
+</div>
+
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script>
+  initLessonProgress(1, 25);
+  initQuiz({ q1:'b', q2:'c', q3:'c', q4:'b', q5:'b', q6:'b', q7:'b', q8:'c', q9:'b', q10:'c' });
+  initCompleteButton('html-1', '2-tags.uz.html');
+</script>
+</body>
+</html>

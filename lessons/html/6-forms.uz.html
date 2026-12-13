@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6-dars: Formalar — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:24%"></div></div>
+  <span class="lesson-progress-label">6 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge html">🌐 HTML</div>
+    <h1>6-dars: HTML formalar</h1>
+    <div class="lesson-meta"><span>⏱ 45 daqiqa</span><span>📝 10 ta savol</span><span>🔢 7 darsdan 6-dars</span></div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📋 HTML-forma nima?</h2>
+    <p>Formalar — foydalanuvchidan ma'lumot olish usuli. Saytda login va parol kiritganingda, anketa to'ldirganingda yoki buyurtma berganingda — sen HTML-formadan foydalanasan!</p>
+    <p>Asosiy teg — <code>&lt;form&gt;</code>. Uning ichida turli kiritish maydonlari joylashadi.</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📋 Oddiy forma</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>&lt;form action="/submit" method="POST"&gt;
+  &lt;!-- forma maydonlari --&gt;
+&lt;/form&gt;</code></pre>
+    </div>
+    <p>form tegining atributlari:</p>
+    <ul>
+      <li><code>action</code> — ma'lumotlar yuboriladigan URL manzil</li>
+      <li><code>method</code> — yuborish usuli: <code>GET</code> (ma'lumotlar URL'da ko'rinadi) yoki <code>POST</code> (ma'lumotlar yashirin)</li>
+    </ul>
+  </div>
+
+  <div class="theory-block">
+    <h2>⌨️ &lt;input&gt; kiritish maydonlari</h2>
+    <p><code>&lt;input&gt;</code> tegi — formaning eng asosiy elementi. Maydon turi <code>type</code> atributi bilan beriladi:</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">⌨️ input maydon turlari</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>&lt;!-- Matn maydoni --&gt;
+&lt;input type="text" placeholder="Ismingni kirit"&gt;
+
+&lt;!-- Email --&gt;
+&lt;input type="email" placeholder="email@mail.com"&gt;
+
+&lt;!-- Parol --&gt;
+&lt;input type="password" placeholder="Parol"&gt;
+
+&lt;!-- Son --&gt;
+&lt;input type="number" min="0" max="100"&gt;
+
+&lt;!-- Sana --&gt;
+&lt;input type="date"&gt;
+
+&lt;!-- Belgilash katakchasi (checkbox) --&gt;
+&lt;input type="checkbox"&gt; Shartlarga roziman
+
+&lt;!-- Radio tugma --&gt;
+&lt;input type="radio" name="gender" value="male"&gt; Oʻgʻil bola
+&lt;input type="radio" name="gender" value="female"&gt; Qiz bola
+
+&lt;!-- Fayl --&gt;
+&lt;input type="file"&gt;
+
+&lt;!-- Yashirin maydon --&gt;
+&lt;input type="hidden" value="secret_value"&gt;
+
+&lt;!-- Yuborish tugmasi --&gt;
+&lt;input type="submit" value="Yuborish"&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📝 Formaning boshqa elementlari</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📝 textarea, select, button</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>&lt;!-- Koʻp qatorli maydon --&gt;
+&lt;textarea rows="5" cols="40" placeholder="Xabar yoz..."&gt;&lt;/textarea&gt;
+
+&lt;!-- Ochiladigan roʻyxat --&gt;
+&lt;select&gt;
+  &lt;option value=""&gt;-- Tanla --&lt;/option&gt;
+  &lt;option value="html"&gt;HTML&lt;/option&gt;
+  &lt;option value="css"&gt;CSS&lt;/option&gt;
+  &lt;option value="js"&gt;JavaScript&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;!-- Yorliq (label) matnni maydonga bogʻlaydi --&gt;
+&lt;label for="name"&gt;Isming:&lt;/label&gt;
+&lt;input type="text" id="name" name="name"&gt;
+
+&lt;!-- Tugma --&gt;
+&lt;button type="submit"&gt;🚀 Yuborish&lt;/button&gt;
+&lt;button type="reset"&gt;🔄 Tozalash&lt;/button&gt;</code></pre>
+    </div>
+    <div class="success-box">✅ <code>required</code> atributi maydonni majburiy qiladi. <code>disabled</code> atributi maydonni nofaol qiladi.</div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header"><h3>🚀 Muharrir — To'liq ro'yxatdan o'tish formasi</h3><button class="run-btn">▶ Ishga tushirish</button></div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  body { font-family: Arial; padding: 30px; max-width: 500px; margin: 0 auto; background: #f5f5f5; }
+  h1 { color: #7C3AED; text-align: center; }
+  .form-card { background: white; padding: 25px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+  label { display: block; font-weight: bold; margin: 15px 0 5px; color: #333; }
+  input, select, textarea {
+    width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px;
+    font-size: 15px; box-sizing: border-box; outline: none; transition: border 0.2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: #7C3AED; }
+  .btn { width: 100%; padding: 12px; background: #7C3AED; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+  .btn:hover { background: #5B21B6; }
+</style>
+</head>
+<body>
+  <h1>🚀 WebAcademy: roʻyxatdan oʻtish</h1>
+  <div class="form-card">
+    <form>
+      <label for="name">Toʻliq ism</label>
+      <input type="text" id="name" placeholder="Alisher Karimov" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="alisher@mail.com" required>
+
+      <label for="grade">Sinf</label>
+      <select id="grade">
+        <option value="">— Sinfni tanla —</option>
+        <option>1-sinf</option><option>2-sinf</option><option>3-sinf</option>
+        <option>4-sinf</option><option>5-sinf</option><option>6-sinf</option>
+        <option>7-sinf</option><option>8-sinf</option><option>9-sinf</option>
+        <option>10-sinf</option><option>11-sinf</option>
+      </select>
+
+      <label for="password">Parol</label>
+      <input type="password" id="password" placeholder="Kamida 6 ta belgi" required>
+
+      <label>Qaysi kurs seni qiziqtiradi?</label>
+      <input type="checkbox" id="html" checked> <label for="html" style="display:inline;font-weight:normal">HTML</label><br>
+      <input type="checkbox" id="css"> <label for="css" style="display:inline;font-weight:normal">CSS</label><br>
+      <input type="checkbox" id="js"> <label for="js" style="display:inline;font-weight:normal">JavaScript</label>
+
+      <label for="about">Oʻzim haqimda</label>
+      <textarea id="about" rows="3" placeholder="Oʻzing haqingda biroz aytib ber..."></textarea>
+
+      <button class="btn" type="submit">✅ Roʻyxatdan oʻtish</button>
+    </form>
+  </div>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Yangi maydonlar qo'shib ko'r yoki stillarni o'zgartir!</div>
+  </div>
+
+  <div class="exercise-section">
+    <h2>📝 Topshiriq</h2>
+    <p>WebAcademy uchun «Kursga yozilish» formasini yarat:</p>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span>Maydonlar qo'sh: ism, familiya, yosh (son), email, telefon</li>
+      <li><span class="task-num">2</span>Shaharni tanlash uchun ochiladigan ro'yxat qo'sh</li>
+      <li><span class="task-num">3</span>«Daraja: Boshlang'ich / O'rta / Yuqori» radio tugmalarini qo'sh</li>
+      <li><span class="task-num">4</span>Savollar uchun textarea qo'sh</li>
+      <li><span class="task-num">5</span>«Shartlarga roziman» belgilash katakchasini (checkbox) va yuborish tugmasini qo'sh</li>
+    </ul>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 Test</h2><p class="quiz-subtitle">HTML formalar bo'yicha savollar</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. Qaysi teg forma yaratadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a">&lt;input&gt;</label>
+      <label class="quiz-option" data-q="q1" data-v="b">&lt;form&gt;</label>
+      <label class="quiz-option" data-q="q1" data-v="c">&lt;field&gt;</label>
+      <label class="quiz-option" data-q="q1" data-v="d">&lt;submit&gt;</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. Qaysi type parol maydonini yaratadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a">type="secret"</label>
+      <label class="quiz-option" data-q="q2" data-v="b">type="hidden"</label>
+      <label class="quiz-option" data-q="q2" data-v="c">type="password"</label>
+      <label class="quiz-option" data-q="q2" data-v="d">type="private"</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. &lt;label&gt; tegi nima uchun kerak?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a">Tugma yaratish uchun</label>
+      <label class="quiz-option" data-q="q3" data-v="b">Matnni kiritish maydoniga bog'lash uchun</label>
+      <label class="quiz-option" data-q="q3" data-v="c">Ro'yxat yaratish uchun</label>
+      <label class="quiz-option" data-q="q3" data-v="d">Stil berish uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. required atributi nima qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a">Maydonni faqat o'qish uchun qiladi</label>
+      <label class="quiz-option" data-q="q4" data-v="b">Maydonni ixtiyoriy qiladi</label>
+      <label class="quiz-option" data-q="q4" data-v="c">Maydonni to'ldirishni majburiy qiladi</label>
+      <label class="quiz-option" data-q="q4" data-v="d">Yordamchi matn qo'shadi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. Qaysi teg ko'p qatorli kiritish maydonini yaratadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a">&lt;input type="multi"&gt;</label>
+      <label class="quiz-option" data-q="q5" data-v="b">&lt;textarea&gt;</label>
+      <label class="quiz-option" data-q="q5" data-v="c">&lt;multiline&gt;</label>
+      <label class="quiz-option" data-q="q5" data-v="d">&lt;input type="text" multi&gt;</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. Formadagi method="POST" nimani anglatadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a">Ma'lumotlar URL orqali yuboriladi</label>
+      <label class="quiz-option" data-q="q6" data-v="b">Ma'lumotlar so'rov tanasida yashirin yuboriladi</label>
+      <label class="quiz-option" data-q="q6" data-v="c">Forma yuborilmaydi</label>
+      <label class="quiz-option" data-q="q6" data-v="d">Ma'lumotlar qurilmaning o'zida saqlanadi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. Qaysi teg ochiladigan ro'yxat yaratadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a">&lt;dropdown&gt;</label>
+      <label class="quiz-option" data-q="q7" data-v="b">&lt;list&gt;</label>
+      <label class="quiz-option" data-q="q7" data-v="c">&lt;select&gt;</label>
+      <label class="quiz-option" data-q="q7" data-v="d">&lt;choose&gt;</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. name qiymati bir xil bo'lgan radio tugmalar...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a">Hammasi birga tanlanadi</label>
+      <label class="quiz-option" data-q="q8" data-v="b">Guruh hosil qiladi — faqat bittasini tanlash mumkin</label>
+      <label class="quiz-option" data-q="q8" data-v="c">Ishlamaydi</label>
+      <label class="quiz-option" data-q="q8" data-v="d">Belgilash katakchalariga (checkbox) aylanadi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. placeholder atributi nima uchun kerak?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a">Standart qiymatni beradi</label>
+      <label class="quiz-option" data-q="q9" data-v="b">Bo'sh maydon ichida yordamchi matn ko'rsatadi</label>
+      <label class="quiz-option" data-q="q9" data-v="c">Maydonni majburiy qiladi</label>
+      <label class="quiz-option" data-q="q9" data-v="d">Maydonni yashiradi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. &lt;form&gt; tegidagi action atributi nimani ko'rsatadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a">Forma turini</label>
+      <label class="quiz-option" data-q="q10" data-v="b">Forma ma'lumotlari qayerga yuborilishini</label>
+      <label class="quiz-option" data-q="q10" data-v="c">Yuborish tugmasini</label>
+      <label class="quiz-option" data-q="q10" data-v="d">Forma nomini</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result"><div class="quiz-score"></div><div class="quiz-feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="7-semantic.uz.html" class="lesson-next-btn">Keyingi dars →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script>
+  initLessonProgress(6, 25);
+  initQuiz({ q1:'b', q2:'c', q3:'b', q4:'c', q5:'b', q6:'b', q7:'c', q8:'b', q9:'b', q10:'b' });
+  initCompleteButton('html-6', '7-semantic.uz.html');
+</script>
+</body>
+</html>

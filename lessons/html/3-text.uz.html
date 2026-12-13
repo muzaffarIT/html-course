@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3-dars: Matn va sarlavhalar — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:12%"></div></div>
+  <span class="lesson-progress-label">3 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge html">🌐 HTML</div>
+    <h1>3-dars: Matn, paragraflar va formatlash</h1>
+    <div class="lesson-meta"><span>⏱ 35 daqiqa</span><span>📝 10 ta savol</span><span>🔢 7 darsdan 3-dars</span></div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📝 HTMLda matn bilan ishlash</h2>
+    <p>Matn — har qanday saytning asosi. HTMLda matnni bezash va tartibga solishning ko'p usullari bor. Asosiy qoida: <strong>har bir matn qandaydir teg ichida turishi kerak</strong>.</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📝 Matn teglariga to'liq misol</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Dasturlash haqida maqolam&lt;/h1&gt;
+  &lt;p&gt;Dasturlash — bu kompyuter uchun &lt;strong&gt;ko'rsatmalar yozish&lt;/strong&gt;.
+  Bu &lt;em&gt;qiziqarli&lt;/em&gt; va &lt;mark&gt;istiqbolli&lt;/mark&gt;.&lt;/p&gt;
+
+  &lt;h2&gt;Nega dasturlashni o'rganish kerak?&lt;/h2&gt;
+  &lt;p&gt;Birinchi sabab: &lt;abbr title="Axborot texnologiyalari"&gt;IT&lt;/abbr&gt;
+  — eng yuqori maosh to'lanadigan sohalardan biri!&lt;/p&gt;
+
+  &lt;p&gt;Sen quyidagilarni yarata olasan:&lt;br&gt;
+  — Veb-saytlar&lt;br&gt;
+  — Mobil ilovalar&lt;br&gt;
+  — O'yinlar&lt;/p&gt;
+
+  &lt;hr&gt;
+  &lt;p&gt;&lt;small&gt;Muallif: Muzaffar Xayotov, 2025&lt;/small&gt;&lt;/p&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🔤 Maxsus belgilar</h2>
+    <p>Ba'zi belgilarni HTMLga to'g'ridan-to'g'ri yozib bo'lmaydi — masalan, burchakli qavslar <code>&lt;</code> va <code>&gt;</code> teg deb qabul qilinadi. Ular uchun <strong>HTML belgi kodlari</strong> (HTML entities) ishlatiladi:</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🔤 HTML belgi kodlari</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>&amp;lt;   → &lt;   (kichik belgisi)
+&amp;gt;   → &gt;   (katta belgisi)
+&amp;amp;  → &amp;   (ampersand)
+&amp;quot; → "   (qo'shtirnoq)
+&amp;nbsp; →     (uzilmas bo'sh joy)
+&amp;copy; → ©   (mualliflik huquqi)
+&amp;reg;  → ®   (ro'yxatdan o'tgan belgi)
+&amp;mdash;→ —   (uzun tire)</code></pre>
+    </div>
+    <div class="info-box">💡 Agar brauzer belgini kodning bir qismi deb tushunishi mumkin bo'lsa, HTML belgi kodlarini ishlatish shart.</div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📋 Oldindan formatlangan matn</h2>
+    <p><code>&lt;pre&gt;</code> tegi barcha bo'sh joylar va qator ko'chirishlarni qanday bo'lsa, shundayligicha saqlaydi. U ko'pincha kod yoki she'rlarni ko'rsatish uchun ishlatiladi:</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📋 pre tegi</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>&lt;pre&gt;
+  function hello() {
+    console.log("Salom!");
+  }
+&lt;/pre&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header"><h3>🚀 Muharrir — Matnni formatlash</h3><button class="run-btn">▶ Ishga tushirish</button></div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  body { font-family: Georgia, serif; max-width: 600px; margin: 30px auto; padding: 20px; line-height: 1.8; }
+  h1 { color: #5B21B6; }
+  h2 { color: #7C3AED; margin-top: 30px; }
+  hr { border: none; border-top: 2px dashed #ddd; margin: 25px 0; }
+  pre { background: #f5f5f5; padding: 15px; border-radius: 8px; }
+</style>
+</head>
+<body>
+  <h1>WebAcademy &mdash; IT olamiga yo'ling</h1>
+  <p><strong>Veb-dasturlashni</strong> o'rganish uchun eng yaxshi
+  platformaga xush kelibsan!
+  Kurs muallifi &mdash; <em>Muzaffar Xayotov</em>.</p>
+
+  <h2>Nimalarni o'rganasan?</h2>
+  <p>Kurs uch qismdan iborat:<br>
+  1. HTML &mdash; sayt tuzilishi<br>
+  2. CSS &mdash; bezash<br>
+  3. JavaScript &mdash; mantiq</p>
+
+  <hr>
+
+  <pre>
+  Kod misoli:
+  &lt;h1&gt;Salom!&lt;/h1&gt;
+  </pre>
+
+  <p><small>&copy; 2025 WebAcademy by Muzaffar Xayotov</small></p>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ O'z paragraflaring va sarlavhalaringni qo'shib ko'r!</div>
+  </div>
+
+  <div class="exercise-section">
+    <h2>📝 Topshiriq</h2>
+    <p>Istalgan mavzuda (sport, hayvonlar, kino...) maqola-sahifa yarat:</p>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span><code>&lt;h1&gt;</code> sarlavha va 2-3 ta <code>&lt;h2&gt;</code> kichik sarlavha yoz</li>
+      <li><span class="task-num">2</span>Har bir bo'limda kamida 2 ta paragraf bo'lsin</li>
+      <li><span class="task-num">3</span>Ajratib ko'rsatish uchun <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code> va <code>&lt;mark&gt;</code> ishlat</li>
+      <li><span class="task-num">4</span><code>&lt;hr&gt;</code> ajratuvchi chiziqlar qo'sh</li>
+      <li><span class="task-num">5</span>Oxirida <code>&lt;small&gt;</code> va <code>&amp;copy;</code> yordamida muallifni ko'rsat</li>
+    </ul>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 Test</h2><p class="quiz-subtitle">Matn bilan ishlash bo'yicha bilimingni tekshir</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. Qaysi teg matn paragrafini yaratadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a">&lt;text&gt;</label>
+      <label class="quiz-option" data-q="q1" data-v="b">&lt;p&gt;</label>
+      <label class="quiz-option" data-q="q1" data-v="c">&lt;para&gt;</label>
+      <label class="quiz-option" data-q="q1" data-v="d">&lt;t&gt;</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. &lt;pre&gt; tegi nima qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a">Sarlavhadan oldingi yozuvni yaratadi</label>
+      <label class="quiz-option" data-q="q2" data-v="b">Bo'sh joylar va qator ko'chirishlarni saqlaydi</label>
+      <label class="quiz-option" data-q="q2" data-v="c">Matnni qalin qiladi</label>
+      <label class="quiz-option" data-q="q2" data-v="d">Havola yaratadi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. HTMLda © belgisi qanday yoziladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a">&amp;copy;</label>
+      <label class="quiz-option" data-q="q3" data-v="b">&amp;cr;</label>
+      <label class="quiz-option" data-q="q3" data-v="c">&amp;copyright;</label>
+      <label class="quiz-option" data-q="q3" data-v="d">(c)</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. &amp;nbsp; nimani anglatadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a">Yangi qator</label>
+      <label class="quiz-option" data-q="q4" data-v="b">Uzilmas bo'sh joy</label>
+      <label class="quiz-option" data-q="q4" data-v="c">Qalin shrift</label>
+      <label class="quiz-option" data-q="q4" data-v="d">Gorizontal chiziq</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. &lt;hr&gt; tegi nima qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a">Havola yaratadi</label>
+      <label class="quiz-option" data-q="q5" data-v="b">Gorizontal chiziq chizadi</label>
+      <label class="quiz-option" data-q="q5" data-v="c">Sarlavha yaratadi</label>
+      <label class="quiz-option" data-q="q5" data-v="d">Chekinish qo'shadi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. HTMLda uzun tire qanday yoziladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a">&amp;dash;</label>
+      <label class="quiz-option" data-q="q6" data-v="b">&amp;endash;</label>
+      <label class="quiz-option" data-q="q6" data-v="c">&amp;mdash;</label>
+      <label class="quiz-option" data-q="q6" data-v="d">---</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. &lt;abbr&gt; tegi nima uchun ishlatiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a">Kichik sarlavhalar uchun</label>
+      <label class="quiz-option" data-q="q7" data-v="b">Qisqartmalar va ularning to'liq ma'nosi uchun</label>
+      <label class="quiz-option" data-q="q7" data-v="c">Matnni marker bilan belgilash uchun</label>
+      <label class="quiz-option" data-q="q7" data-v="d">Rasm qo'shish uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. Matnni yangi qatorga qanday o'tkazish mumkin?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a">&lt;newline&gt;</label>
+      <label class="quiz-option" data-q="q8" data-v="b">&lt;nl&gt;</label>
+      <label class="quiz-option" data-q="q8" data-v="c">&lt;br&gt;</label>
+      <label class="quiz-option" data-q="q8" data-v="d">&lt;enter&gt;</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. Nega &lt; va &gt; belgilari uchun HTML belgi kodlarini ishlatish muhim?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a">Chiroyli bo'lishi uchun</label>
+      <label class="quiz-option" data-q="q9" data-v="b">Brauzer ularni teg deb o'ylamasligi uchun</label>
+      <label class="quiz-option" data-q="q9" data-v="c">SEO-optimallashtirish uchun</label>
+      <label class="quiz-option" data-q="q9" data-v="d">Bu shart emas</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. &lt;small&gt; tegi matnni...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a">Qalin qiladi</label>
+      <label class="quiz-option" data-q="q10" data-v="b">Kursiv qiladi</label>
+      <label class="quiz-option" data-q="q10" data-v="c">Odatdagidan kichikroq qiladi</label>
+      <label class="quiz-option" data-q="q10" data-v="d">Ustidan chizilgan qiladi</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result"><div class="quiz-score"></div><div class="quiz-feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="4-links-images.uz.html" class="lesson-next-btn">Keyingi dars →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script>
+  initLessonProgress(3, 25);
+  initQuiz({ q1:'b', q2:'b', q3:'a', q4:'b', q5:'b', q6:'c', q7:'b', q8:'c', q9:'b', q10:'c' });
+  initCompleteButton('html-3', '4-links-images.uz.html');
+</script>
+</body>
+</html>

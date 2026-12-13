@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8-dars: HTML5 media — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:32%"></div></div>
+  <span class="lesson-progress-label">8 / 25</span>
+</div>
+
+<div class="lesson-content">
+
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge html">🌐 HTML</div>
+    <h1>8-dars: HTML5 media — video, audio va iframe</h1>
+    <div class="lesson-meta">
+      <span>⏱ 35–40 daqiqa</span>
+      <span>📝 10 ta savol</span>
+      <span>🔢 9 darsdan 8-dars</span>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="theory-block">
+    <h2>🎬 HTML5 va multimedia</h2>
+    <p>HTML5 paydo bo'lganidan beri (2014) brauzerlar <strong>video</strong>, <strong>audio</strong> va boshqa media fayllarni o'zi ijro eta oladi — hech qanday qo'shimcha dastur kerak emas!</p>
+    <p>Ilgari video ko'rsatish uchun Flash-plagin kerak edi. Endi <code>&lt;video&gt;</code> tegining o'zi yetarli. Chrome, Firefox, Safari brauzerlari — hammasi HTML5 mediani qo'llab-quvvatlaydi.</p>
+    <div class="info-box">💡 <strong>Qiziqarli fakt:</strong> YouTube 2015-yilda Flash'dan HTML5 videoga o'tgan. O'shandan beri videolar tezroq va ishonchliroq ishlaydi!</div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="theory-block">
+    <h2>🎥 &lt;video&gt; tegi</h2>
+    <p><code>&lt;video&gt;</code> tegi videoni to'g'ridan-to'g'ri sahifaga joylashtirish imkonini beradi:</p>
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="code-block-title">🎥 video tegi</span>
+        <button class="copy-btn">📋 Nusxa olish</button>
+      </div>
+      <pre><code>&lt;video width="640" height="360" controls&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+  &lt;source src="video.webm" type="video/webm"&gt;
+  Brauzeringiz videoni qoʻllab-quvvatlamaydi.
+&lt;/video&gt;</code></pre>
+    </div>
+    <p><code>&lt;video&gt;</code> tegining asosiy atributlari:</p>
+    <ul>
+      <li><code>controls</code> — boshqaruv tugmalarini ko'rsatadi (ijro etish, pauza, ovoz balandligi)</li>
+      <li><code>autoplay</code> — videoni avtomatik ishga tushiradi</li>
+      <li><code>muted</code> — ovozni o'chiradi (autoplay uchun kerak)</li>
+      <li><code>loop</code> — videoni qayta-qayta takrorlaydi</li>
+      <li><code>poster="image.jpg"</code> — video boshlanguncha ko'rinib turadigan rasm (muqova)</li>
+      <li><code>width</code> va <code>height</code> — videoning piksellardagi o'lchami</li>
+    </ul>
+    <div class="success-box">✅ <strong>Maslahat:</strong> Har doim <code>controls</code> atributini qo'sh, aks holda foydalanuvchi videoni boshqara olmaydi!</div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="theory-block">
+    <h2>🔊 &lt;audio&gt; tegi</h2>
+    <p><code>&lt;audio&gt;</code> tegi xuddi shunday ishlaydi, faqat ovoz uchun:</p>
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="code-block-title">🔊 audio tegi</span>
+        <button class="copy-btn">📋 Nusxa olish</button>
+      </div>
+      <pre><code>&lt;audio controls&gt;
+  &lt;source src="music.mp3" type="audio/mpeg"&gt;
+  &lt;source src="music.ogg" type="audio/ogg"&gt;
+  Brauzeringiz audioni qoʻllab-quvvatlamaydi.
+&lt;/audio&gt;</code></pre>
+    </div>
+    <p>Qo'llab-quvvatlanadigan audio formatlari:</p>
+    <ul>
+      <li><strong>MP3</strong> (.mp3) — eng mashhur format</li>
+      <li><strong>OGG</strong> (.ogg) — ochiq format</li>
+      <li><strong>WAV</strong> (.wav) — siqilmagan, yuqori sifatli</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="theory-block">
+    <h2>🖼️ &lt;iframe&gt; tegi — saytlarni joylashtirish</h2>
+    <p><code>&lt;iframe&gt;</code> boshqa veb-sahifani sening sahifang ichiga joylashtirish imkonini beradi. U YouTube, Google Maps, ob-havo vidjetlari va boshqalar uchun ishlatiladi.</p>
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="code-block-title">🖼️ YouTube videoni joylashtirish</span>
+        <button class="copy-btn">📋 Nusxa olish</button>
+      </div>
+      <pre><code>&lt;!-- YouTube videoni qanday joylashtirish mumkin --&gt;
+&lt;iframe
+  width="560"
+  height="315"
+  src="https://www.youtube.com/embed/VIDEO_ID"
+  title="Mening videom"
+  frameborder="0"
+  allowfullscreen&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Google Maps xaritasini qanday joylashtirish mumkin --&gt;
+&lt;iframe
+  src="https://maps.google.com/maps?q=Tashkent&output=embed"
+  width="400"
+  height="300"
+  style="border:0;"
+  allowfullscreen&gt;
+&lt;/iframe&gt;</code></pre>
+    </div>
+    <div class="warning-box">⚠️ <strong>Muhim:</strong> Hamma saytlar ham iframe orqali joylashtirishga ruxsat bermaydi. Masalan, Google.com'ni joylashtirib bo'lmaydi — ular buni xavfsizlik sozlamalarida taqiqlab qo'ygan.</div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="theory-block">
+    <h2>🎮 YouTube videoni joylashtirish — qadamma-qadam</h2>
+    <ol>
+      <li>YouTube'da videoni och</li>
+      <li><strong>"Ulashish"</strong> tugmasini bos</li>
+      <li><strong>"Joylashtirish"</strong> bandini tanla</li>
+      <li><code>&lt;iframe&gt;</code> kodidan nusxa ol</li>
+      <li>Uni o'zingning HTML kodingga qo'y!</li>
+    </ol>
+    <div class="info-box">💡 <strong>Scratch loyihalari uchun:</strong> Scratch.mit.edu saytida ham "Joylashtirish" (Embed) tugmasi bor — shu yo'l bilan o'yiningni istalgan saytda ko'rsata olasan!</div>
+  </div>
+
+  <!-- LIVE EDITOR -->
+  <div class="editor-section">
+    <div class="editor-header">
+      <h3>🚀 O'zing sinab ko'r! Kod muharriri</h3>
+      <button class="run-btn">▶ Ishga tushirish</button>
+    </div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Media sahifa</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #1a1a2e; color: white; }
+    h1 { color: #a78bfa; }
+    .media-box { background: #16213e; padding: 15px; border-radius: 10px; margin: 15px 0; }
+    audio { width: 100%; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <h1>🎬 Mening media sahifam</h1>
+
+  <div class="media-box">
+    <h2>🔊 Audio pleyer</h2>
+    <audio controls>
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+      Brauzer audioni qoʻllab-quvvatlamaydi.
+    </audio>
+  </div>
+
+  <div class="media-box">
+    <h2>🌍 Toshkent xaritasi</h2>
+    <iframe
+      src="https://www.openstreetmap.org/export/embed.html?bbox=69.2,41.2,69.4,41.4&layer=mapnik"
+      width="100%"
+      height="200"
+      style="border:0;border-radius:8px">
+    </iframe>
+  </div>
+</body>
+</html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Parametrlarni o'zgartirib ko'r. ▶ Ishga tushirish tugmasini bos!</div>
+  </div>
+
+  <!-- EXERCISE -->
+  <div class="exercise-section">
+    <h2>📝 Amaliy topshiriq</h2>
+    <p>"Mening media markazim" sahifasini yarat:</p>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span><code>&lt;h1&gt;</code> sarlavhasini qo'sh: "Mening media markazim"</li>
+      <li><span class="task-num">2</span><code>controls</code> atributi bor <code>&lt;audio&gt;</code> tegini qo'y</li>
+      <li><span class="task-num">3</span>Shahringning OpenStreetMap xaritasi bilan <code>&lt;iframe&gt;</code> qo'sh</li>
+      <li><span class="task-num">4</span>Sahifani <code>&lt;style&gt;</code> yordamida bezat</li>
+      <li><span class="task-num">5</span>Har bir elementga <code>&lt;p&gt;</code> orqali tavsif qo'sh</li>
+    </ul>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-section">
+    <h2>🧠 Dars bo'yicha test</h2>
+    <p class="quiz-subtitle">10 ta savolga javob ber. Darsdan o'tish uchun kamida 60% to'plash kerak.</p>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">1. HTML5'da videoni joylashtirish uchun qaysi teg ishlatiladi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q1" data-v="a"><input type="radio" name="q1">&lt;movie&gt;</label>
+        <label class="quiz-option" data-q="q1" data-v="b"><input type="radio" name="q1">&lt;video&gt;</label>
+        <label class="quiz-option" data-q="q1" data-v="c"><input type="radio" name="q1">&lt;media&gt;</label>
+        <label class="quiz-option" data-q="q1" data-v="d"><input type="radio" name="q1">&lt;play&gt;</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">2. Qaysi atribut video/audio boshqaruv tugmalarini ko'rsatadi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q2" data-v="a"><input type="radio" name="q2">play</label>
+        <label class="quiz-option" data-q="q2" data-v="b"><input type="radio" name="q2">buttons</label>
+        <label class="quiz-option" data-q="q2" data-v="c"><input type="radio" name="q2">controls</label>
+        <label class="quiz-option" data-q="q2" data-v="d"><input type="radio" name="q2">show</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">3. Boshqa sahifani joylashtirish uchun qaysi teg ishlatiladi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q3" data-v="a"><input type="radio" name="q3">&lt;embed&gt;</label>
+        <label class="quiz-option" data-q="q3" data-v="b"><input type="radio" name="q3">&lt;include&gt;</label>
+        <label class="quiz-option" data-q="q3" data-v="c"><input type="radio" name="q3">&lt;iframe&gt;</label>
+        <label class="quiz-option" data-q="q3" data-v="d"><input type="radio" name="q3">&lt;frame&gt;</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">4. Qaysi atribut mediani avtomatik ijro etadi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q4" data-v="a"><input type="radio" name="q4">start</label>
+        <label class="quiz-option" data-q="q4" data-v="b"><input type="radio" name="q4">autoplay</label>
+        <label class="quiz-option" data-q="q4" data-v="c"><input type="radio" name="q4">begin</label>
+        <label class="quiz-option" data-q="q4" data-v="d"><input type="radio" name="q4">run</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">5. &lt;video&gt; ichidagi &lt;source&gt; tegi nimani belgilaydi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q5" data-v="a"><input type="radio" name="q5">Video o'lchamini</label>
+        <label class="quiz-option" data-q="q5" data-v="b"><input type="radio" name="q5">Faylga yo'l va uning formatini</label>
+        <label class="quiz-option" data-q="q5" data-v="c"><input type="radio" name="q5">Fon rangini</label>
+        <label class="quiz-option" data-q="q5" data-v="d"><input type="radio" name="q5">Video sarlavhasini</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">6. &lt;video&gt; tegidagi poster atributi nimani belgilaydi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q6" data-v="a"><input type="radio" name="q6">Video davomiyligini</label>
+        <label class="quiz-option" data-q="q6" data-v="b"><input type="radio" name="q6">Video boshlanguncha ko'rinadigan rasmni</label>
+        <label class="quiz-option" data-q="q6" data-v="c"><input type="radio" name="q6">Video muallifini</label>
+        <label class="quiz-option" data-q="q6" data-v="d"><input type="radio" name="q6">Subtitrlarni</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">7. Qaysi audio format eng mashhur?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q7" data-v="a"><input type="radio" name="q7">WAV</label>
+        <label class="quiz-option" data-q="q7" data-v="b"><input type="radio" name="q7">OGG</label>
+        <label class="quiz-option" data-q="q7" data-v="c"><input type="radio" name="q7">MP3</label>
+        <label class="quiz-option" data-q="q7" data-v="d"><input type="radio" name="q7">FLAC</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">8. &lt;video&gt; tegidagi loop atributi nimani anglatadi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q8" data-v="a"><input type="radio" name="q8">Ijroni qayta-qayta takrorlashni</label>
+        <label class="quiz-option" data-q="q8" data-v="b"><input type="radio" name="q8">Ovozni o'chirishni</label>
+        <label class="quiz-option" data-q="q8" data-v="c"><input type="radio" name="q8">Subtitr qo'shishni</label>
+        <label class="quiz-option" data-q="q8" data-v="d"><input type="radio" name="q8">Tugmalarni ko'rsatishni</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">9. YouTube qachon Flash'dan HTML5'ga o'tgan?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q9" data-v="a"><input type="radio" name="q9">2010</label>
+        <label class="quiz-option" data-q="q9" data-v="b"><input type="radio" name="q9">2013</label>
+        <label class="quiz-option" data-q="q9" data-v="c"><input type="radio" name="q9">2015</label>
+        <label class="quiz-option" data-q="q9" data-v="d"><input type="radio" name="q9">2020</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">10. iframe'dagi allowfullscreen atributi nimaga imkon beradi?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q10" data-v="a"><input type="radio" name="q10">O'lchamni o'zgartirishga</label>
+        <label class="quiz-option" data-q="q10" data-v="b"><input type="radio" name="q10">iframe'ni butun ekranga ochishga</label>
+        <label class="quiz-option" data-q="q10" data-v="c"><input type="radio" name="q10">Ramkani yashirishga</label>
+        <label class="quiz-option" data-q="q10" data-v="d"><input type="radio" name="q10">Ovoz qo'shishga</label>
+      </div>
+    </div>
+
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result">
+      <div class="quiz-score" id="score"></div>
+      <div class="quiz-feedback" id="feedback"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER NAV -->
+  <div class="lesson-footer-nav">
+    <a href="7-semantic.uz.html" class="lesson-back-btn">← Oldingi dars</a>
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="9-html-project.uz.html" class="lesson-next-btn">Keyingi dars →</a>
+  </div>
+
+</div>
+
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script src="../../assets/js/i18n.js"></script>
+<script>
+  initLessonProgress(8, 25);
+  initQuiz({ q1:'b', q2:'c', q3:'c', q4:'b', q5:'b', q6:'b', q7:'c', q8:'a', q9:'c', q10:'b' });
+  initCompleteButton('html-8', '9-html-project.uz.html');
+</script>
+</body>
+</html>

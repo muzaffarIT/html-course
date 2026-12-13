@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5-dars: Ro'yxatlar va jadvallar — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:20%"></div></div>
+  <span class="lesson-progress-label">5 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge html">🌐 HTML</div>
+    <h1>5-dars: Ro'yxatlar va jadvallar</h1>
+    <div class="lesson-meta"><span>⏱ 40 daqiqa</span><span>📝 10 ta savol</span><span>🔢 7 darsdan 5-dars</span></div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📋 Belgili ro'yxat &lt;ul&gt;</h2>
+    <p><strong>ul</strong> (unordered list — tartiblanmagan ro'yxat) belgilar (nuqta, doiracha, kvadratcha) bilan ro'yxat yaratadi. Har bir band — <code>&lt;li&gt;</code> tegi (list item).</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📋 Belgili ro'yxatlar</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>&lt;ul&gt;
+  &lt;li&gt;HTML — tuzilma&lt;/li&gt;
+  &lt;li&gt;CSS — bezak&lt;/li&gt;
+  &lt;li&gt;JavaScript — mantiq&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Ichma-ich ro'yxat --&gt;
+&lt;ul&gt;
+  &lt;li&gt;Frontend
+    &lt;ul&gt;
+      &lt;li&gt;HTML&lt;/li&gt;
+      &lt;li&gt;CSS&lt;/li&gt;
+      &lt;li&gt;JavaScript&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Backend
+    &lt;ul&gt;
+      &lt;li&gt;Python&lt;/li&gt;
+      &lt;li&gt;Node.js&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🔢 Raqamli ro'yxat &lt;ol&gt;</h2>
+    <p><strong>ol</strong> (ordered list — tartiblangan ro'yxat) raqamlangan ro'yxat yaratadi. Raqamlash qayerdan boshlanishini va turini sozlash mumkin:</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🔢 Raqamli ro'yxatlar</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>&lt;!-- Oddiy ro'yxat 1, 2, 3... --&gt;
+&lt;ol&gt;
+  &lt;li&gt;Birinchi qadam&lt;/li&gt;
+  &lt;li&gt;Ikkinchi qadam&lt;/li&gt;
+  &lt;li&gt;Uchinchi qadam&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Harflar: a, b, c --&gt;
+&lt;ol type="a"&gt;
+  &lt;li&gt;A variant&lt;/li&gt;
+  &lt;li&gt;B variant&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- 5 dan boshlash --&gt;
+&lt;ol start="5"&gt;
+  &lt;li&gt;Beshinchi band&lt;/li&gt;
+  &lt;li&gt;Oltinchi band&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📊 Jadvallar</h2>
+    <p>Jadvallar ma'lumotlarni qator va ustunlarda ko'rsatish uchun ishlatiladi. Asosiy teglar:</p>
+    <ul>
+      <li><code>&lt;table&gt;</code> — jadval konteyneri</li>
+      <li><code>&lt;thead&gt;</code> — jadval sarlavha qismi</li>
+      <li><code>&lt;tbody&gt;</code> — jadvalning asosiy qismi</li>
+      <li><code>&lt;tr&gt;</code> — qator (table row)</li>
+      <li><code>&lt;th&gt;</code> — sarlavha katakchasi (qalin, markazda)</li>
+      <li><code>&lt;td&gt;</code> — oddiy katakcha (table data)</li>
+    </ul>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📊 To'liq jadval</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>&lt;table border="1" cellpadding="8" style="border-collapse: collapse;"&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Til&lt;/th&gt;
+      &lt;th&gt;Vazifasi&lt;/th&gt;
+      &lt;th&gt;Qiyinligi&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;HTML&lt;/td&gt;
+      &lt;td&gt;Tuzilma&lt;/td&gt;
+      &lt;td&gt;⭐ Oson&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;CSS&lt;/td&gt;
+      &lt;td&gt;Bezak&lt;/td&gt;
+      &lt;td&gt;⭐⭐ O'rtacha&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;JavaScript&lt;/td&gt;
+      &lt;td&gt;Mantiq&lt;/td&gt;
+      &lt;td&gt;⭐⭐⭐ Qiyin&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+    </div>
+    <div class="info-box">💡 <code>colspan</code> va <code>rowspan</code> atributlari katakchalarni gorizontal va vertikal bo'yicha birlashtirish imkonini beradi.</div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header"><h3>🚀 Muharrir — Ro'yxatlar va jadvallar</h3><button class="run-btn">▶ Ishga tushirish</button></div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  body { font-family: Arial; padding: 20px; }
+  table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+  th { background: #7C3AED; color: white; padding: 12px; }
+  td { padding: 10px; border: 1px solid #ddd; }
+  tr:nth-child(even) td { background: #f9f9f9; }
+  ul, ol { line-height: 2; }
+</style>
+</head>
+<body>
+  <h1>Mening o'quv rejam</h1>
+
+  <h2>Kurslar (tartib bilan):</h2>
+  <ol>
+    <li>HTML — hamma narsaning asosi</li>
+    <li>CSS — saytning go'zalligi</li>
+    <li>JavaScript — interaktivlik</li>
+    <li>React — zamonaviy frontend</li>
+  </ol>
+
+  <h2>Men nimalarni bilaman:</h2>
+  <ul>
+    <li>HTML sahifalar yaratish</li>
+    <li>Matnni formatlash
+      <ul>
+        <li>Qalin, kursiv</li>
+        <li>Sarlavhalar</li>
+      </ul>
+    </li>
+    <li>Havola va rasmlar qo'shish</li>
+  </ul>
+
+  <h2>Darslar bo'yicha natija</h2>
+  <table>
+    <thead>
+      <tr><th>Dars</th><th>Mavzu</th><th>Holati</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>HTML bilan tanishuv</td><td>✅ O'tildi</td></tr>
+      <tr><td>2</td><td>Teglar va elementlar</td><td>✅ O'tildi</td></tr>
+      <tr><td>3</td><td>Matn</td><td>✅ O'tildi</td></tr>
+      <tr><td>4</td><td>Havolalar va rasmlar</td><td>✅ O'tildi</td></tr>
+      <tr><td>5</td><td>Ro'yxatlar va jadvallar</td><td>🔄 Jarayonda</td></tr>
+    </tbody>
+  </table>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Jadvalga o'z qatorlaringni yoki ro'yxatga yangi bandlar qo'shib ko'r!</div>
+  </div>
+
+  <div class="exercise-section">
+    <h2>📝 Topshiriq</h2>
+    <p>Ro'yxat va jadvallardan foydalanib «Dars jadvali» sahifasini yarat:</p>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span>Sevimli fanlaringdan belgili ro'yxat tuz</li>
+      <li><span class="task-num">2</span>«Mening kun tartibim» raqamli ro'yxatini tuz</li>
+      <li><span class="task-num">3</span>Haftalik dars jadvalini yarat (5 ta ustun — kunlar, 6 ta qator — darslar)</li>
+      <li><span class="task-num">4</span>Jadval sarlavhalarini &lt;th&gt; orqali bezab, uslub qo'sh</li>
+      <li><span class="task-num">5</span>Ichma-ich ro'yxat tuz: fan → shu fan mavzulari</li>
+    </ul>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 Test</h2><p class="quiz-subtitle">Ro'yxatlar va jadvallar bo'yicha savollar</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. Qaysi teg belgili ro'yxat yaratadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a">&lt;ol&gt;</label>
+      <label class="quiz-option" data-q="q1" data-v="b">&lt;ul&gt;</label>
+      <label class="quiz-option" data-q="q1" data-v="c">&lt;list&gt;</label>
+      <label class="quiz-option" data-q="q1" data-v="d">&lt;ml&gt;</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. Qaysi teg ro'yxat bandini bildiradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a">&lt;item&gt;</label>
+      <label class="quiz-option" data-q="q2" data-v="b">&lt;point&gt;</label>
+      <label class="quiz-option" data-q="q2" data-v="c">&lt;li&gt;</label>
+      <label class="quiz-option" data-q="q2" data-v="d">&lt;p&gt;</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. Jadvaldagi &lt;tr&gt; nima?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a">Ma'lumot katakchasi</label>
+      <label class="quiz-option" data-q="q3" data-v="b">Jadval qatori</label>
+      <label class="quiz-option" data-q="q3" data-v="c">Jadval sarlavhasi</label>
+      <label class="quiz-option" data-q="q3" data-v="d">Jadvalning asosiy qismi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. &lt;th&gt; ning &lt;td&gt; dan farqi nimada?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a">Hech qanday farqi yo'q</label>
+      <label class="quiz-option" data-q="q4" data-v="b">&lt;th&gt; — sarlavha (qalin, markazda), &lt;td&gt; — oddiy katakcha</label>
+      <label class="quiz-option" data-q="q4" data-v="c">&lt;td&gt; — bu sarlavha</label>
+      <label class="quiz-option" data-q="q4" data-v="d">&lt;th&gt; qator yaratadi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. Harfli (a, b, c) raqamli ro'yxatni qanday yaratish mumkin?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a">&lt;ul type="a"&gt;</label>
+      <label class="quiz-option" data-q="q5" data-v="b">&lt;ol type="a"&gt;</label>
+      <label class="quiz-option" data-q="q5" data-v="c">&lt;ol letters="true"&gt;</label>
+      <label class="quiz-option" data-q="q5" data-v="d">&lt;list type="abc"&gt;</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. &lt;thead&gt; tegi nima uchun kerak?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a">Sahifa sarlavhasini yaratish uchun</label>
+      <label class="quiz-option" data-q="q6" data-v="b">Jadvalning sarlavha qismini belgilash uchun</label>
+      <label class="quiz-option" data-q="q6" data-v="c">Qator qo'shish uchun</label>
+      <label class="quiz-option" data-q="q6" data-v="d">Katakchalarni birlashtirish uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. colspan atributi nima uchun ishlatiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a">Ustun kengligini pikselda berish uchun</label>
+      <label class="quiz-option" data-q="q7" data-v="b">Bir nechta ustunni bitta katakchaga birlashtirish uchun</label>
+      <label class="quiz-option" data-q="q7" data-v="c">Qatorlarni birlashtirish uchun</label>
+      <label class="quiz-option" data-q="q7" data-v="d">Rang qo'shish uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. &lt;ol start="3"&gt; nimani anglatadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a">3 ta elementdan iborat ro'yxat</label>
+      <label class="quiz-option" data-q="q8" data-v="b">Raqamlash 3 dan boshlanadi</label>
+      <label class="quiz-option" data-q="q8" data-v="c">3 darajali ichma-ichlik</label>
+      <label class="quiz-option" data-q="q8" data-v="d">3 piksel chekinish</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. Ro'yxat ichiga ro'yxat joylash mumkinmi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a">Yo'q, bu taqiqlangan</label>
+      <label class="quiz-option" data-q="q9" data-v="b">Ha, &lt;li&gt; tegi ichiga &lt;ul&gt; yoki &lt;ol&gt; joylash mumkin</label>
+      <label class="quiz-option" data-q="q9" data-v="c">Faqat belgili ro'yxatlarni</label>
+      <label class="quiz-option" data-q="q9" data-v="d">Faqat raqamli ro'yxatlarni</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. &lt;tbody&gt; tegida nima bo'ladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a">Jadval sarlavhasi</label>
+      <label class="quiz-option" data-q="q10" data-v="b">Jadvalning asosiy ma'lumotlari (qatorlari)</label>
+      <label class="quiz-option" data-q="q10" data-v="c">Pastki kolontitul</label>
+      <label class="quiz-option" data-q="q10" data-v="d">Jadval uslublari</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result"><div class="quiz-score"></div><div class="quiz-feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="6-forms.uz.html" class="lesson-next-btn">Keyingi dars →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script>
+  initLessonProgress(5, 25);
+  initQuiz({ q1:'b', q2:'c', q3:'b', q4:'b', q5:'b', q6:'b', q7:'b', q8:'b', q9:'b', q10:'b' });
+  initCompleteButton('html-5', '6-forms.uz.html');
+</script>
+</body>
+</html>

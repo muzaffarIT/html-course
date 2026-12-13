@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS 3-dars: Matn va shriftlar — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:48%"></div></div>
+  <span class="lesson-progress-label">12 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge css">🎨 CSS</div>
+    <h1>3-dars: Matn va shriftlar</h1>
+    <div class="lesson-meta"><span>⏱ 35 daqiqa</span><span>📝 10 ta savol</span><span>🔢 7 darsdan 3-dars</span></div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🔤 Matnning CSS xususiyatlari</h2>
+    <p>Tipografika — dizaynning eng muhim qismlaridan biri. CSS matnning tashqi ko'rinishini to'liq boshqarish imkonini beradi:</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🔤 Matnning barcha xususiyatlari</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>/* Shrift */
+font-family: 'Arial', sans-serif;
+font-size: 18px;           /* o'lcham */
+font-weight: bold;         /* qalinlik: 100-900, bold, normal */
+font-style: italic;        /* uslub: normal, italic, oblique */
+font-variant: small-caps;  /* hamma harflar bosh harf, lekin kichik */
+
+/* Matn */
+color: #333;
+text-align: center;        /* left | right | center | justify */
+text-decoration: underline;/* none | underline | line-through | overline */
+text-transform: uppercase; /* uppercase | lowercase | capitalize */
+letter-spacing: 2px;       /* harflar orasidagi masofa */
+word-spacing: 5px;         /* so'zlar orasidagi masofa */
+line-height: 1.7;          /* qatorlar orasidagi masofa */
+text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* soya */
+text-indent: 30px;         /* birinchi qator chekinishi */
+white-space: nowrap;       /* matnni keyingi qatorga o'tkazmaslik */
+overflow: hidden;          /* sig'magan matnni yashirish */
+text-overflow: ellipsis;   /* kesilgan matn uchun ... */</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🌐 Google Fonts</h2>
+    <p>Google Fonts — chiroyli shriftlarning bepul kutubxonasi. U <code>&lt;link&gt;</code> tegi orqali ulanadi:</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🌐 Google Fonts'ni ulash</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>&lt;!-- Sahifangning head qismida --&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet"&gt;
+
+/* CSSda ishlatish */
+body {
+  font-family: 'Nunito', sans-serif;
+}
+
+h1 {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 900;
+}
+
+/* Google Fonts'dagi mashhur shriftlar:
+   - Nunito (do'stona)
+   - Inter (zamonaviy)
+   - Roboto (neytral)
+   - Montserrat (zamonaviy-uslubli)
+   - Poppins (yumaloq)
+   - JetBrains Mono (kod uchun)
+*/</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📐 CSSda o'lchov birliklari</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📐 Birliklar</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>/* Mutlaq */
+font-size: 18px;   /* piksellar — eng ko'p ishlatiladi */
+font-size: 14pt;   /* punktlar (bosmaxonada ishlatiladi) */
+
+/* Nisbiy */
+font-size: 1.2em;  /* 1.2 × ota elementning o'lchami */
+font-size: 1.2rem; /* 1.2 × sahifaning asosiy o'lchami (16px) */
+font-size: 5vw;    /* brauzer oynasi kengligining 5% */
+font-size: 5vh;    /* brauzer oynasi balandligining 5% */
+
+/* Eng yaxshi usul */
+html { font-size: 16px; }      /* asosiy o'lcham */
+body { font-size: 1rem; }      /* 16px */
+h1   { font-size: 2.5rem; }   /* 40px */
+p    { font-size: 1.1rem; }   /* 17.6px */</code></pre>
+    </div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header"><h3>🚀 Muharrir — Tipografika</h3><button class="run-btn">▶ Ishga tushirish</button></div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #0D0D1A;
+    color: #E2E8F0;
+    padding: 30px;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #A78BFA, #F59E0B);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: #94A3B8;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+  }
+
+  p {
+    font-size: 1.05rem;
+    color: #CBD5E1;
+    margin-bottom: 1.2rem;
+    text-indent: 2em;
+  }
+
+  blockquote {
+    border-left: 3px solid #7C3AED;
+    padding-left: 20px;
+    font-style: italic;
+    color: #A78BFA;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin: 1.5rem 0;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(124,58,237,0.15);
+    color: #A78BFA;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.88rem;
+  }
+
+  .caption {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+  <h1>WebAcademy</h1>
+  <p class="subtitle">Muzaffar Xayotov platformasi</p>
+
+  <p>Veb-dasturlash — raqamli olamlar yaratish san'ati.
+  Har bir sayt g'oyadan boshlanadi va kod orqali hayotga keladi.</p>
+
+  <p>HTML <code>tuzilma</code> yaratadi, CSS <code>go'zallik</code> qo'shadi,
+  JavaScript esa sahifalarga <code>jon</code> bag'ishlaydi.</p>
+
+  <blockquote>
+    "Yaxshi dizayn — bu narsaning qanday ko'rinishi emas,
+    balki qanday ishlashidir."<br>
+    <strong style="color:#F59E0B">— Stiv Jobs</strong>
+  </blockquote>
+
+  <p class="caption">© 2025 Muzaffar Xayotov</p>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Shriftlar, o'lchamlar va matn effektlarini o'zgartirib ko'r!</div>
+  </div>
+
+  <div class="exercise-section">
+    <h2>📝 Topshiriq</h2>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span>Google Font (Nunito, Poppins yoki Inter) ulab, sahifaga qo'lla</li>
+      <li><span class="task-num">2</span>Gradientli matn va letter-spacing bilan sarlavha yarat</li>
+      <li><span class="task-num">3</span>rem'da turli font-size bilan 3 ta paragraf qo'sh</li>
+      <li><span class="task-num">4</span>Kichik sarlavha uchun text-transform: uppercase dan foydalan</li>
+      <li><span class="task-num">5</span>Sarlavhalardan biriga text-shadow qo'sh</li>
+    </ul>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 Tipografika bo'yicha test</h2><p class="quiz-subtitle">Shriftlar va matn haqida 10 ta savol</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. font-weight: bold nimaga teng?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a">font-weight: 300</label>
+      <label class="quiz-option" data-q="q1" data-v="b">font-weight: 700</label>
+      <label class="quiz-option" data-q="q1" data-v="c">font-weight: 500</label>
+      <label class="quiz-option" data-q="q1" data-v="d">font-weight: 900</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. text-transform: uppercase matnni qanday qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a">Kursiv</label>
+      <label class="quiz-option" data-q="q2" data-v="b">Kichik harfli</label>
+      <label class="quiz-option" data-q="q2" data-v="c">Bosh harfli</label>
+      <label class="quiz-option" data-q="q2" data-v="d">Qalin</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. letter-spacing nima uchun javob beradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a">Qatorlar orasidagi masofa</label>
+      <label class="quiz-option" data-q="q3" data-v="b">Harflar orasidagi masofa</label>
+      <label class="quiz-option" data-q="q3" data-v="c">Shrift o'lchami</label>
+      <label class="quiz-option" data-q="q3" data-v="d">Matn soyasi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. 1rem nimaga teng?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a">Ekran kengligining 1%</label>
+      <label class="quiz-option" data-q="q4" data-v="b">Ota elementning shrift o'lchamiga</label>
+      <label class="quiz-option" data-q="q4" data-v="c">Hujjatning asosiy shrift o'lchamiga (odatda 16px)</label>
+      <label class="quiz-option" data-q="q4" data-v="d">1 pikselga</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. Havoladagi tagchiziqni qanday olib tashlash mumkin?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a">text-decoration: hidden</label>
+      <label class="quiz-option" data-q="q5" data-v="b">underline: remove</label>
+      <label class="quiz-option" data-q="q5" data-v="c">text-decoration: none</label>
+      <label class="quiz-option" data-q="q5" data-v="d">text-style: plain</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. line-height: 1.7 nimani anglatadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a">Qator balandligi 1.7 piksel</label>
+      <label class="quiz-option" data-q="q6" data-v="b">Qatorlar orasidagi masofa 1.7 × shrift o'lchami</label>
+      <label class="quiz-option" data-q="q6" data-v="c">Sahifa balandligining 17%</label>
+      <label class="quiz-option" data-q="q6" data-v="d">1.7em chekinish</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. Qaysi xizmat bepul veb-shriftlar beradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a">Font Adobe</label>
+      <label class="quiz-option" data-q="q7" data-v="b">Google Fonts</label>
+      <label class="quiz-option" data-q="q7" data-v="c">Microsoft Fonts</label>
+      <label class="quiz-option" data-q="q7" data-v="d">Apple Fonts</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. text-align: justify matnni qanday qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a">Markazga tekislaydi</label>
+      <label class="quiz-option" data-q="q8" data-v="b">O'ng chetga tekislaydi</label>
+      <label class="quiz-option" data-q="q8" data-v="c">Kenglik bo'yicha tekislaydi (ikkala tomonni)</label>
+      <label class="quiz-option" data-q="q8" data-v="d">Kursiv qiladi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. font-style: italic matnni qanday qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a">Qalin</label>
+      <label class="quiz-option" data-q="q9" data-v="b">Kursiv</label>
+      <label class="quiz-option" data-q="q9" data-v="c">Tagiga chizilgan</label>
+      <label class="quiz-option" data-q="q9" data-v="d">Kichik</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. sans-serif nimani anglatadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a">Serifli (bezakli uchli) shrift</label>
+      <label class="quiz-option" data-q="q10" data-v="b">Serifsiz shrift</label>
+      <label class="quiz-option" data-q="q10" data-v="c">Bir xil kenglikdagi (monospace) shrift</label>
+      <label class="quiz-option" data-q="q10" data-v="d">Kursiv shrift</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result"><div class="quiz-score"></div><div class="quiz-feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="4-box-model.uz.html" class="lesson-next-btn">Keyingi dars →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script>
+  initLessonProgress(12, 25);
+  initQuiz({ q1:'b', q2:'c', q3:'b', q4:'c', q5:'c', q6:'b', q7:'b', q8:'c', q9:'b', q10:'b' });
+  initCompleteButton('css-3', '4-box-model.uz.html');
+</script>
+</body>
+</html>

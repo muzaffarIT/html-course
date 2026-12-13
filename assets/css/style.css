@@ -537,6 +537,7 @@ body {
 }
 #lang-toggle:hover { background: rgba(124,58,237,0.15); border-color: rgba(124,58,237,0.3); color: var(--primary-light); }
 .lang-flag { font-size: 1rem; line-height: 1; }
+#lang-toggle.lang-fixed { position: fixed; top: 1rem; right: 1rem; z-index: 50; }
 
 /* ===== AI MENTOR WIDGET ===== */
 #ai-mentor-widget { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999; }

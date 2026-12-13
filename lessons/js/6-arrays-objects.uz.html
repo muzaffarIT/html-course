@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6-dars: JS massivlar va obyektlar — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:96%"></div></div>
+  <span class="lesson-progress-label">24 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge js" style="background:rgba(245,158,11,0.2);color:#FCD34D">⚡ JavaScript</div>
+    <h1>6-dars: Massivlar va obyektlar</h1>
+    <div class="lesson-meta">
+      <span>⏱ 40–45 daqiqa</span><span>📝 10 ta savol</span><span>🔢 7 darsdan 6-dars</span>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📦 Massivlar (Arrays)</h2>
+    <p><strong>Massiv</strong> — qiymatlarning tartiblangan ro'yxati. Xuddi xaridlar ro'yxati yoki sinfdagi o'quvchilar ro'yxati kabi.</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📦 Massivlar</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>// Massiv yaratish
+let fruits = ['olma', 'banan', 'apelsin'];
+let numbers = [1, 2, 3, 4, 5];
+let mixed = ['salom', 42, true, null];
+
+// Indeks bo'yicha murojaat (0 dan boshlanadi!)
+console.log(fruits[0]);  // 'olma'
+console.log(fruits[1]);  // 'banan'
+console.log(fruits[2]);  // 'apelsin'
+
+// Massiv uzunligi
+console.log(fruits.length);  // 3
+
+// Element qo'shish
+fruits.push('mango');        // Oxiriga
+fruits.unshift('qulupnay');  // Boshiga
+
+// O'chirish
+fruits.pop();    // Oxirgisini o'chirish
+fruits.shift();  // Birinchisini o'chirish
+
+// Massiv bo'yicha sikl
+fruits.forEach(function(fruit) {
+  console.log('Meva: ' + fruit);
+});</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🗂️ Obyektlar (Objects)</h2>
+    <p><strong>Obyekt</strong> — "kalit: qiymat" juftliklari to'plami. Xuddi ism, yosh, shahar maydonlari bor anketa kabi.</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🗂️ Obyektlar</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>// Obyekt yaratish
+let student = {
+  name: 'Alisher',
+  age: 12,
+  grade: '6-sinf',
+  city: 'Toshkent',
+  isActive: true
+};
+
+// Xususiyatlarga murojaat
+console.log(student.name);      // 'Alisher'
+console.log(student['age']);    // 12 (boshqa usul)
+
+// Xususiyatlarni o'zgartirish
+student.age = 13;
+student.city = 'Samarqand';
+
+// Yangi xususiyat qo'shish
+student.email = 'alisher@mail.com';
+
+// Barcha xususiyatlarni aylanib chiqish
+for (let key in student) {
+  console.log(key + ': ' + student[key]);
+}
+
+// Obyekt metodlari
+let person = {
+  name: 'Alisher',
+  greet() {
+    return 'Salom, men ' + this.name + '!';
+  }
+};
+console.log(person.greet());  // 'Salom, men Alisher!'</code></pre>
+    </div>
+    <div class="info-box">💡 Obyekt metodi ichidagi <code>this</code> obyektning o'zini ko'rsatadi. Bu boshqa xususiyatlarga murojaat qilish imkonini beradi!</div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header">
+      <h3>🚀 Massiv va obyektlarni sinab ko'r!</h3>
+      <button class="run-btn">▶ Ishga tushirish</button>
+    </div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  body { background:#0f172a; color:#e2e8f0; font-family:Arial; padding:20px; }
+  h1 { color:#fcd34d; }
+  .card { background:#1e293b; border-radius:10px; padding:15px; margin:15px 0; }
+  h2 { color:#f59e0b; margin-bottom:10px; }
+  .student-card { border:2px solid #f59e0b; }
+  .info { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .field { background:#0f172a; padding:10px; border-radius:6px; }
+  .label { color:#94a3b8; font-size:.8rem; }
+  .value { color:white; font-weight:bold; }
+  .list { list-style:none; padding:0; }
+  .list li { background:#0f172a; padding:8px 12px; border-radius:6px; margin:5px 0; display:flex; align-items:center; gap:10px; }
+  .list li::before { content:'✅'; }
+  button { background:#f59e0b; color:#0f172a; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-weight:bold; margin:5px; }
+  button:hover { background:#fcd34d; }
+  #output { background:#0f172a; padding:10px; border-radius:6px; min-height:40px; color:#10b981; font-family:monospace; }
+</style></head>
+<body>
+  <h1>📚 Sinf ro'yxati</h1>
+
+  <!-- O'quvchi obyekti -->
+  <div class="card student-card">
+    <h2>👤 O'quvchi profili</h2>
+    <div class="info" id="studentInfo"></div>
+  </div>
+
+  <!-- Ko'nikmalar massivi -->
+  <div class="card">
+    <h2>🚀 Mening ko'nikmalarim</h2>
+    <ul class="list" id="skillsList"></ul>
+    <button onclick="addSkill()">➕ Ko'nikma qo'shish</button>
+    <button onclick="removeSkill()">➖ Oxirgisini o'chirish</button>
+  </div>
+
+  <div id="output">Yuqoridagi tugmalarni bos...</div>
+
+  <script>
+    // Obyekt
+    const student = {
+      name: 'Alisher Karimov',
+      age: 12,
+      grade: '6-sinf',
+      city: 'Toshkent',
+      email: 'alisher@mail.com'
+    };
+
+    // Obyektni ko'rsatamiz
+    const info = document.getElementById('studentInfo');
+    for (let key in student) {
+      info.innerHTML += `<div class="field"><div class="label">${key}</div><div class="value">${student[key]}</div></div>`;
+    }
+
+    // Ko'nikmalar massivi
+    let skills = ['HTML', 'CSS', 'JavaScript', 'Git'];
+
+    function renderSkills() {
+      const list = document.getElementById('skillsList');
+      list.innerHTML = skills.map(s => `<li>${s}</li>`).join('');
+    }
+    renderSkills();
+
+    function addSkill() {
+      const newSkill = prompt('Yangi koʻnikma:');
+      if (newSkill) {
+        skills.push(newSkill);
+        renderSkills();
+        document.getElementById('output').textContent = `✅ Qoʻshildi: ${newSkill}. Jami: ${skills.length}`;
+      }
+    }
+
+    function removeSkill() {
+      const removed = skills.pop();
+      renderSkills();
+      document.getElementById('output').textContent = `❌ Oʻchirildi: ${removed}. Qoldi: ${skills.length}`;
+    }
+  </script>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Ko'nikmalarni qo'sh va o'chir, massiv va obyektlarni o'rgan!</div>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 Dars bo'yicha test</h2>
+    <p class="quiz-subtitle">O'tish uchun kamida 60%.</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. JavaScriptda massiv qanday yaratiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a"><input type="radio" name="q1">let arr = {1, 2, 3}</label>
+      <label class="quiz-option" data-q="q1" data-v="b"><input type="radio" name="q1">let arr = [1, 2, 3]</label>
+      <label class="quiz-option" data-q="q1" data-v="c"><input type="radio" name="q1">let arr = (1, 2, 3)</label>
+      <label class="quiz-option" data-q="q1" data-v="d"><input type="radio" name="q1">let arr = array(1, 2, 3)</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. Massivning birinchi elementi qaysi indeksda?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a"><input type="radio" name="q2">1</label>
+      <label class="quiz-option" data-q="q2" data-v="b"><input type="radio" name="q2">0</label>
+      <label class="quiz-option" data-q="q2" data-v="c"><input type="radio" name="q2">-1</label>
+      <label class="quiz-option" data-q="q2" data-v="d"><input type="radio" name="q2">first</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. push() metodi elementni qayerga qo'shadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a"><input type="radio" name="q3">Massiv boshiga</label>
+      <label class="quiz-option" data-q="q3" data-v="b"><input type="radio" name="q3">Massiv oxiriga</label>
+      <label class="quiz-option" data-q="q3" data-v="c"><input type="radio" name="q3">O'rtasiga</label>
+      <label class="quiz-option" data-q="q3" data-v="d"><input type="radio" name="q3">Elementni o'chiradi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. JavaScriptda obyekt qanday yaratiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a"><input type="radio" name="q4">let obj = [name: 'Ali']</label>
+      <label class="quiz-option" data-q="q4" data-v="b"><input type="radio" name="q4">let obj = {name: 'Ali'}</label>
+      <label class="quiz-option" data-q="q4" data-v="c"><input type="radio" name="q4">let obj = (name: 'Ali')</label>
+      <label class="quiz-option" data-q="q4" data-v="d"><input type="radio" name="q4">let obj = new Object['Ali']</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. student obyektining name xususiyatini qanday olish mumkin?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a"><input type="radio" name="q5">student(name)</label>
+      <label class="quiz-option" data-q="q5" data-v="b"><input type="radio" name="q5">student.name yoki student['name']</label>
+      <label class="quiz-option" data-q="q5" data-v="c"><input type="radio" name="q5">get(student.name)</label>
+      <label class="quiz-option" data-q="q5" data-v="d"><input type="radio" name="q5">student[name]</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. Massivdagi pop() metodi nima qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a"><input type="radio" name="q6">Oxiriga qo'shadi</label>
+      <label class="quiz-option" data-q="q6" data-v="b"><input type="radio" name="q6">Birinchi elementni o'chiradi</label>
+      <label class="quiz-option" data-q="q6" data-v="c"><input type="radio" name="q6">Oxirgi elementni o'chiradi</label>
+      <label class="quiz-option" data-q="q6" data-v="d"><input type="radio" name="q6">Massivni tozalaydi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. forEach() nimani aylanib chiqadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a"><input type="radio" name="q7">Faqat sonlarni</label>
+      <label class="quiz-option" data-q="q7" data-v="b"><input type="radio" name="q7">Massivning har bir elementini</label>
+      <label class="quiz-option" data-q="q7" data-v="c"><input type="radio" name="q7">Faqat satrlarni</label>
+      <label class="quiz-option" data-q="q7" data-v="d"><input type="radio" name="q7">Obyekt xususiyatlarini</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. Obyekt metodi ichidagi this nima?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a"><input type="radio" name="q8">Global o'zgaruvchi</label>
+      <label class="quiz-option" data-q="q8" data-v="b"><input type="radio" name="q8">Obyektning o'ziga havola</label>
+      <label class="quiz-option" data-q="q8" data-v="c"><input type="radio" name="q8">Massiv</label>
+      <label class="quiz-option" data-q="q8" data-v="d"><input type="radio" name="q8">Funksiya</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. arr.length nimani qaytaradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a"><input type="radio" name="q9">Oxirgi elementni</label>
+      <label class="quiz-option" data-q="q9" data-v="b"><input type="radio" name="q9">Elementlar sonini</label>
+      <label class="quiz-option" data-q="q9" data-v="c"><input type="radio" name="q9">Birinchi elementni</label>
+      <label class="quiz-option" data-q="q9" data-v="d"><input type="radio" name="q9">Indeksni</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. for...in nimani aylanib chiqadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a"><input type="radio" name="q10">Massiv elementlarini</label>
+      <label class="quiz-option" data-q="q10" data-v="b"><input type="radio" name="q10">Obyekt kalitlarini</label>
+      <label class="quiz-option" data-q="q10" data-v="c"><input type="radio" name="q10">0 dan N gacha sonlarni</label>
+      <label class="quiz-option" data-q="q10" data-v="d"><input type="radio" name="q10">Faqat satrlarni</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result"><div class="quiz-score" id="score"></div><div class="quiz-feedback" id="feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <a href="5-project.uz.html" class="lesson-back-btn">← Oldingi</a>
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="7-js-project.uz.html" class="lesson-next-btn">Keyingi →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script src="../../assets/js/i18n.js"></script>
+<script>
+  initLessonProgress(24, 25);
+  initQuiz({ q1:'b', q2:'b', q3:'b', q4:'b', q5:'b', q6:'c', q7:'b', q8:'b', q9:'b', q10:'b' });
+  initCompleteButton('js-6', '7-js-project.uz.html');
+</script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS 1-dars: O'zgaruvchilar — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:76%"></div></div>
+  <span class="lesson-progress-label">19 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge js">⚡ JS</div>
+    <h1>1-dars: JavaScript'ga kirish. O'zgaruvchilar</h1>
+    <div class="lesson-meta"><span>⏱ 45 daqiqa</span><span>📝 10 ta savol</span><span>🔢 5 darsdan 1-dars</span></div>
+  </div>
+
+  <div class="theory-block">
+    <h2>⚡ JavaScript nima?</h2>
+    <p><strong>JavaScript</strong> (JS) — veb-sahifalarni <em>interaktiv va jonli</em> qiladigan dasturlash tili. JS yordamida sen:</p>
+    <ul>
+      <li>🎮 To'g'ridan-to'g'ri brauzerda o'yinlar yarata olasan</li>
+      <li>✅ Formalarni yuborishdan oldin tekshira olasan</li>
+      <li>🌗 Qorong'i va yorug' mavzuni almashtira olasan</li>
+      <li>📊 Sahifani qayta yuklamasdan ma'lumotlarni yangilay olasan</li>
+      <li>🎨 Animatsiya va effektlar yarata olasan</li>
+    </ul>
+    <div class="info-box">💡 JS'ni HTML'ga qanday ulash mumkin: <code>&lt;script src="script.js"&gt;&lt;/script&gt;</code> yoki <code>&lt;script&gt; ... &lt;/script&gt;</code></div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📦 O'zgaruvchilar: let, const, var</h2>
+    <p>O'zgaruvchilar — ma'lumotlarni saqlash uchun «qutilar». Zamonaviy JS'da <code>let</code> va <code>const</code> ishlatiladi:</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📦 O'zgaruvchilarni e'lon qilish</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>// let — o'zgaruvchi, qiymatini o'zgartirish mumkin
+let name = "Alisher";
+let age = 14;
+let isStudent = true;
+
+name = "Malika";  // ✅ o'zgartirish mumkin
+
+// const — konstanta, qiymatini o'zgartirib bo'lmaydi
+const PI = 3.14159;
+const platformName = "WebAcademy";
+
+PI = 3; // ❌ Xato! const'ni o'zgartirib bo'lmaydi
+
+// var — eski usul (zamonaviy JS'da tavsiya etilmaydi)
+var oldVariable = "eskirgan";
+
+// Brauzer konsoliga chiqarish
+console.log(name);         // "Malika"
+console.log("Salom,", name, "!", "Sen", age, "yoshdasan");
+
+// Shablon satrlar (template literals)
+console.log(`Salom, ${name}! Sen ${age} yoshdasan.`);
+// Natija: "Salom, Malika! Sen 14 yoshdasan."</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🔢 Ma'lumot turlari</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🔢 JS ma'lumot turlari</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>// String (satr) — qo'shtirnoq ichidagi matn
+let name = "Muzaffar";
+let greeting = 'Salom!';
+let message = `Xush kelibsiz, ${name}!`;
+
+// Number (son) — butun va kasr sonlar
+let age = 14;
+let price = 99.99;
+let negative = -5;
+
+// Boolean (mantiqiy) — true yoki false
+let isLoggedIn = true;
+let isAdmin = false;
+
+// Array (massiv) — qiymatlar ro'yxati
+let fruits = ["olma", "banan", "apelsin"];
+let numbers = [1, 2, 3, 4, 5];
+
+// Object (obyekt) — xususiyatlar to'plami
+let student = {
+  name: "Alisher",
+  age: 14,
+  grade: 8,
+  isActive: true
+};
+
+// Turini tekshirish
+console.log(typeof name);     // "string"
+console.log(typeof age);      // "number"
+console.log(typeof isLoggedIn); // "boolean"
+console.log(typeof fruits);   // "object" (massiv ham obyekt)</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🧮 Operatorlar</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🧮 Matematika va taqqoslash</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>// Arifmetik amallar
+let a = 10, b = 3;
+console.log(a + b);   // 13
+console.log(a - b);   // 7
+console.log(a * b);   // 30
+console.log(a / b);   // 3.333...
+console.log(a % b);   // 1 (bo'lishdagi qoldiq)
+console.log(a ** b);  // 1000 (10 ning 3-darajasi)
+
+// Satrlar
+let hello = "Salom" + ", " + "dunyo!";  // konkatenatsiya (satrlarni qo'shish)
+
+// Taqqoslash (true/false qaytaradi)
+console.log(5 > 3);    // true
+console.log(5 < 3);    // false
+console.log(5 === 5);  // true (qat'iy tenglik)
+console.log(5 !== 3);  // true (teng emas)
+console.log(5 >= 5);   // true
+
+// Mantiqiy amallar
+console.log(true && false);  // false (VA)
+console.log(true || false);  // true  (YOKI)
+console.log(!true);          // false (EMAS)</code></pre>
+    </div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header"><h3>🚀 JavaScript muharriri</h3><button class="run-btn">▶ Ishga tushirish</button></div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  body { font-family: 'Segoe UI', Arial; background: #0D0D1A; color: #E2E8F0; padding: 30px; }
+  h1 { color: #A78BFA; margin-bottom: 20px; }
+  .output { background: #1A1A38; border-radius: 12px; padding: 20px; font-family: monospace; line-height: 2; border: 1px solid rgba(255,255,255,0.08); }
+  .line { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .label { color: #64748B; font-size: 0.85em; margin-right: 8px; }
+  .string { color: #86EFAC; }
+  .number { color: #FCD34D; }
+  .bool { color: #60A5FA; }
+  .btn { background: linear-gradient(135deg, #7C3AED, #5B21B6); color: white; border: none; padding: 12px 24px; border-radius: 10px; font-size: 15px; cursor: pointer; margin-top: 15px; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>⚡ JavaScript — o'zgaruvchilar</h1>
+<div class="output" id="output"></div>
+<button class="btn" onclick="runDemo()">▶ Kodni ishga tushirish</button>
+
+<script>
+function runDemo() {
+  // === O'ZGARUVCHILAR ===
+  let studentName = "Alisher Karimov";  // satr
+  const courseName = "WebAcademy";      // konstanta
+  let grade = 8;                         // son
+  let isLoggedIn = true;                 // mantiqiy qiymat
+  let score = 0;
+
+  // Matematika
+  let a = 25, b = 7;
+  let sum = a + b;
+  let product = a * b;
+  let remainder = a % b;
+
+  // Shablon satr
+  let greeting = `Salom, ${studentName}! Sen ${grade}-sinfda oʻqiysan.`;
+
+  // Massiv
+  let courses = ["HTML", "CSS", "JavaScript"];
+
+  // Natijani chiqarish
+  const out = document.getElementById('output');
+  out.innerHTML = `
+    <div class="line"><span class="label">let studentName =</span><span class="string">"${studentName}"</span></div>
+    <div class="line"><span class="label">const courseName =</span><span class="string">"${courseName}"</span></div>
+    <div class="line"><span class="label">let grade =</span><span class="number">${grade}</span></div>
+    <div class="line"><span class="label">let isLoggedIn =</span><span class="bool">${isLoggedIn}</span></div>
+    <div class="line"><span class="label">${a} + ${b} =</span><span class="number">${sum}</span></div>
+    <div class="line"><span class="label">${a} * ${b} =</span><span class="number">${product}</span></div>
+    <div class="line"><span class="label">${a} % ${b} =</span><span class="number">${remainder}</span></div>
+    <div class="line"><span class="label">greeting =</span><span class="string">"${greeting}"</span></div>
+    <div class="line"><span class="label">courses =</span><span class="string">[${courses.map(c => '"' + c + '"').join(', ')}]</span></div>
+  `;
+}
+runDemo();
+</script>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ O'zgaruvchilarning qiymatlarini o'zgartir va «Ishga tushirish» tugmasini bos!</div>
+  </div>
+
+  <div class="exercise-section">
+    <h2>📝 Topshiriq</h2>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span>O'zgaruvchilar yarat: ism (let), yosh (let), sevimli dasturlash tili (const)</li>
+      <li><span class="task-num">2</span>Ularni shablon satr orqali chiqar: <code>`Mening ismim ${name}...`</code></li>
+      <li><span class="task-num">3</span>Tug'ilgan yilingni hisobla: <code>let birthYear = 2025 - age;</code></li>
+      <li><span class="task-num">4</span>Qiziqishlaring (hobbi) massivini yarat va uni chiqar</li>
+      <li><span class="task-num">5</span>Turlarni tekshirish uchun <code>typeof</code> dan foydalan</li>
+    </ul>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 JS o'zgaruvchilari bo'yicha test</h2><p class="quiz-subtitle">JavaScript va o'zgaruvchilar haqida 10 ta savol</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. const nima?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a">Qiymatini o'zgartirish mumkin bo'lgan o'zgaruvchi</label>
+      <label class="quiz-option" data-q="q1" data-v="b">Konstanta — qiymatini qayta berib bo'lmaydi</label>
+      <label class="quiz-option" data-q="q1" data-v="c">Eskirgan o'zgaruvchi turi</label>
+      <label class="quiz-option" data-q="q1" data-v="d">Massivlar uchun idish</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. Brauzer konsoliga matn qanday chiqariladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a">print("matn")</label>
+      <label class="quiz-option" data-q="q2" data-v="b">echo "matn"</label>
+      <label class="quiz-option" data-q="q2" data-v="c">console.log("matn")</label>
+      <label class="quiz-option" data-q="q2" data-v="d">write("matn")</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. 10 % 3 nima qaytaradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a">3</label>
+      <label class="quiz-option" data-q="q3" data-v="b">0.33</label>
+      <label class="quiz-option" data-q="q3" data-v="c">1</label>
+      <label class="quiz-option" data-q="q3" data-v="d">10</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. JS'da shablon satr qanday yoziladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a">"Salom, ${name}"</label>
+      <label class="quiz-option" data-q="q4" data-v="b">'Salom, ${name}'</label>
+      <label class="quiz-option" data-q="q4" data-v="c">`Salom, ${name}`</label>
+      <label class="quiz-option" data-q="q4" data-v="d">«Salom, ${name}»</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. true/false ma'lumot turi qanday nomlanadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a">String</label>
+      <label class="quiz-option" data-q="q5" data-v="b">Number</label>
+      <label class="quiz-option" data-q="q5" data-v="c">Boolean</label>
+      <label class="quiz-option" data-q="q5" data-v="d">Null</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. typeof "hello" nima qaytaradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a">"number"</label>
+      <label class="quiz-option" data-q="q6" data-v="b">"string"</label>
+      <label class="quiz-option" data-q="q6" data-v="c">"text"</label>
+      <label class="quiz-option" data-q="q6" data-v="d">"char"</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. JS'da massiv nima?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a">Bitta qiymat</label>
+      <label class="quiz-option" data-q="q7" data-v="b">Kvadrat qavslar [] ichidagi qiymatlar ro'yxati</label>
+      <label class="quiz-option" data-q="q7" data-v="c">Funksiya</label>
+      <label class="quiz-option" data-q="q7" data-v="d">Metodlari bor obyekt</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. === operatori nimani tekshiradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a">Qiymat berishni</label>
+      <label class="quiz-option" data-q="q8" data-v="b">Qat'iy tenglikni (qiymat VA tur)</label>
+      <label class="quiz-option" data-q="q8" data-v="c">Qat'iy bo'lmagan tenglikni</label>
+      <label class="quiz-option" data-q="q8" data-v="d">Katta yoki tenglikni</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. JS'da "5" + 3 nima bo'ladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a">8</label>
+      <label class="quiz-option" data-q="q9" data-v="b">Xato</label>
+      <label class="quiz-option" data-q="q9" data-v="c">"53"</label>
+      <label class="quiz-option" data-q="q9" data-v="d">NaN</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. Nega var o'rniga let ishlatiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a">let tezroq ishlaydi</label>
+      <label class="quiz-option" data-q="q10" data-v="b">let blok ko'rinish sohasiga ega, var esa funksiya ko'rinish sohasiga</label>
+      <label class="quiz-option" data-q="q10" data-v="c">var eskirgan</label>
+      <label class="quiz-option" data-q="q10" data-v="d">Farqi yo'q</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result"><div class="quiz-score"></div><div class="quiz-feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="2-conditions.uz.html" class="lesson-next-btn">Keyingi dars →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script>
+  initLessonProgress(19, 25);
+  initQuiz({ q1:'b', q2:'c', q3:'c', q4:'c', q5:'c', q6:'b', q7:'b', q8:'b', q9:'c', q10:'b' });
+  initCompleteButton('js-1', '2-conditions.uz.html');
+</script>
+</body>
+</html>

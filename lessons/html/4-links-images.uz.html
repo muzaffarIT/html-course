@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-dars: Havolalar va rasmlar — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:16%"></div></div>
+  <span class="lesson-progress-label">4 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge html">🌐 HTML</div>
+    <h1>4-dars: Havolalar va rasmlar</h1>
+    <div class="lesson-meta"><span>⏱ 40 daqiqa</span><span>📝 10 ta savol</span><span>🔢 7 darsdan 4-dars</span></div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🔗 Giperhavolalar — &lt;a&gt; tegi</h2>
+    <p>Havolalar — internetni <strong>internet</strong> qiladigan narsa! Havolalarsiz biz bir sahifadan boshqasiga o'ta olmas edik. Havolalar uchun teg — <code>&lt;a&gt;</code> (inglizcha <em>anchor</em> — langar so'zidan).</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🔗 Havola turlari</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>&lt;!-- Tashqi havola --&gt;
+&lt;a href="https://google.com"&gt;Google saytini ochish&lt;/a&gt;
+
+&lt;!-- Yangi varaqda ochish --&gt;
+&lt;a href="https://youtube.com" target="_blank"&gt;YouTube (yangi varaq)&lt;/a&gt;
+
+&lt;!-- Saytning boshqa sahifasiga havola (nisbiy) --&gt;
+&lt;a href="about.html"&gt;Biz haqimizda&lt;/a&gt;
+
+&lt;!-- Email manzilga havola --&gt;
+&lt;a href="mailto:muzaffar@example.com"&gt;Bizga yozish&lt;/a&gt;
+
+&lt;!-- Langar havola (shu sahifadagi bo'limga) --&gt;
+&lt;a href="#contacts"&gt;Kontaktlarga o'tish&lt;/a&gt;
+&lt;section id="contacts"&gt;Kontaktlar...&lt;/section&gt;</code></pre>
+    </div>
+    <div class="info-box">💡 <code>href</code> atributi (HyperText Reference) — havola olib boradigan manzil. Usiz <code>&lt;a&gt;</code> tegi ishlamaydi!</div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🖼️ Rasmlar — &lt;img&gt; tegi</h2>
+    <p><code>&lt;img&gt;</code> tegi — yakka teg (uning yopuvchi tegi yo'q). Uning ikkita majburiy atributi bor:</p>
+    <ul>
+      <li><strong><code>src</code></strong> — rasmga yo'l (URL yoki fayl nomi)</li>
+      <li><strong><code>alt</code></strong> — rasm yuklanmasa, uning o'rnida ko'rsatiladigan matn (SEO uchun ham muhim)</li>
+    </ul>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🖼️ Rasmlar</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>&lt;!-- Internetdan olingan rasm --&gt;
+&lt;img src="https://picsum.photos/400/200" alt="Tasodifiy surat"&gt;
+
+&lt;!-- O'lchami ko'rsatilgan rasm --&gt;
+&lt;img src="photo.jpg" alt="Mening suratim" width="300" height="200"&gt;
+
+&lt;!-- Rasm-havola (rasmni bosish mumkin!) --&gt;
+&lt;a href="https://google.com"&gt;
+  &lt;img src="logo.png" alt="Google saytiga oʻtish"&gt;
+&lt;/a&gt;
+
+&lt;!-- Boshqa papkadagi rasm --&gt;
+&lt;img src="images/photo.jpg" alt="Tavsif"&gt;</code></pre>
+    </div>
+    <div class="warning-box">⚠️ <strong>Muhim:</strong> <code>alt</code> atributini doim to'ldir! Bu ko'rish qobiliyati zaif odamlarga yordam beradi va saytning qidiruv tizimlarida yuqoriroq chiqishiga ko'maklashadi.</div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📁 Nisbiy va mutlaq yo'llar</h2>
+    <p>Fayllarga yo'llar ikki xil bo'ladi:</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📁 Fayllarga yo'llar</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>&lt;!-- Mutlaq yo'l — to'liq URL --&gt;
+&lt;img src="https://example.com/images/photo.jpg" alt="Surat"&gt;
+
+&lt;!-- Joriy papkadan boshlanadigan nisbiy yo'l --&gt;
+&lt;img src="photo.jpg" alt="Shu papkada"&gt;
+&lt;img src="images/photo.jpg" alt="images papkasida"&gt;
+&lt;img src="../photo.jpg" alt="Bir daraja yuqorida"&gt;
+&lt;img src="../../photo.jpg" alt="Ikki daraja yuqorida"&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header"><h3>🚀 Muharrir — Havolalar va rasmlar</h3><button class="run-btn">▶ Ishga tushirish</button></div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  body { font-family: Arial; padding: 20px; }
+  a { color: #7C3AED; }
+  img { border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+  .card { border: 2px solid #ddd; border-radius: 12px; padding: 15px; display: inline-block; }
+</style>
+</head>
+<body>
+  <h1>Foydali saytlar</h1>
+
+  <p>
+    <a href="https://google.com" target="_blank">🔍 Google</a> |
+    <a href="https://youtube.com" target="_blank">▶ YouTube</a> |
+    <a href="mailto:hello@webacademy.uz">✉️ Bizga yozish</a>
+  </p>
+
+  <h2>Kun rasmi</h2>
+  <div class="card">
+    <img src="https://picsum.photos/350/200?random=1"
+         alt="Chiroyli surat" width="350"><br>
+    <small>Internetdan olingan tasodifiy surat</small>
+  </div>
+
+  <h2>Bosiladigan rasm</h2>
+  <a href="https://webacademy.uz" target="_blank">
+    <img src="https://picsum.photos/200/100?random=2"
+         alt="WebAcademy" width="200">
+  </a>
+
+  <h2>Langar havolalar</h2>
+  <a href="#section2">2-bo'limga o'tish ↓</a>
+
+  <div style="height: 200px; background: #f0f0f0; margin: 20px 0; display: flex; align-items: center; justify-content: center;">
+    ... katta blok ...
+  </div>
+
+  <h2 id="section2">2-bo'lim</h2>
+  <p>Sen bu yerga langar havola orqali kelding!</p>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Rasmlar va havolalarning URL manzillarini o'zgartirib ko'r!</div>
+  </div>
+
+  <div class="exercise-section">
+    <h2>📝 Topshiriq</h2>
+    <p>Rasmlar va havolalardan iborat «Mening sevimli saytlarim» sahifasini yarat:</p>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span>Sevimli saytlaringga <code>target="_blank"</code> atributi bilan 3 ta havola qo'sh</li>
+      <li><span class="task-num">2</span>Internetdan 2 ta rasm joylashtir (picsum.photos saytidan foydalan)</li>
+      <li><span class="task-num">3</span>Bitta rasmni bosiladigan havolaga aylantir</li>
+      <li><span class="task-num">4</span>Email manzilga havola qo'sh</li>
+      <li><span class="task-num">5</span>Har bir rasmning alt atributiga tavsif yoz</li>
+    </ul>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 Test</h2><p class="quiz-subtitle">Havolalar va rasmlar bo'yicha savollar</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. &lt;a&gt; tegining qaysi atributi havola manzilini ko'rsatadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a">src</label>
+      <label class="quiz-option" data-q="q1" data-v="b">href</label>
+      <label class="quiz-option" data-q="q1" data-v="c">url</label>
+      <label class="quiz-option" data-q="q1" data-v="d">link</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. Havolani yangi varaqda qanday ochish mumkin?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a">target="new"</label>
+      <label class="quiz-option" data-q="q2" data-v="b">open="new"</label>
+      <label class="quiz-option" data-q="q2" data-v="c">target="_blank"</label>
+      <label class="quiz-option" data-q="q2" data-v="d">window="new"</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. &lt;img&gt; tegi bu...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a">Juft teg (yopuvchi teg kerak)</label>
+      <label class="quiz-option" data-q="q3" data-v="b">Yakka teg (yopuvchi teg kerak emas)</label>
+      <label class="quiz-option" data-q="q3" data-v="c">Blokli element</label>
+      <label class="quiz-option" data-q="q3" data-v="d">Eskirgan teg</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. &lt;img&gt; tegidagi alt atributi nima uchun kerak?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a">Rasm o'lchamini belgilaydi</label>
+      <label class="quiz-option" data-q="q4" data-v="b">Faylga yo'lni ko'rsatadi</label>
+      <label class="quiz-option" data-q="q4" data-v="c">Rasm tavsifi (ko'rish qobiliyati zaif odamlar va SEO uchun)</label>
+      <label class="quiz-option" data-q="q4" data-v="d">Ramka qo'shadi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. Email manzilga havola qanday yaratiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a">href="email:mail@mail.com"</label>
+      <label class="quiz-option" data-q="q5" data-v="b">href="mail:mail@mail.com"</label>
+      <label class="quiz-option" data-q="q5" data-v="c">href="mailto:mail@mail.com"</label>
+      <label class="quiz-option" data-q="q5" data-v="d">href="send:mail@mail.com"</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. Fayl yo'lidagi "../" nimani anglatadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a">Ichki papkaga o'tish</label>
+      <label class="quiz-option" data-q="q6" data-v="b">Bir daraja yuqoriga chiqish</label>
+      <label class="quiz-option" data-q="q6" data-v="c">Mutlaq yo'l</label>
+      <label class="quiz-option" data-q="q6" data-v="d">Boshqa saytga havola</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. Rasmni qanday qilib bosiladigan havolaga aylantirish mumkin?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a">&lt;img&gt; tegiga href qo'shish kerak</label>
+      <label class="quiz-option" data-q="q7" data-v="b">&lt;img&gt; ni &lt;a&gt; tegi ichiga joylash kerak</label>
+      <label class="quiz-option" data-q="q7" data-v="c">link atributidan foydalanish kerak</label>
+      <label class="quiz-option" data-q="q7" data-v="d">Buning iloji yo'q</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. href="#section" langar havolasi qayerga olib boradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a">Boshqa saytga</label>
+      <label class="quiz-option" data-q="q8" data-v="b">Shu sahifadagi id="section" bo'lgan elementga</label>
+      <label class="quiz-option" data-q="q8" data-v="c">section.html fayliga</label>
+      <label class="quiz-option" data-q="q8" data-v="d">Hech qayerga</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. &lt;img&gt; tegining qaysi atributi rasmga yo'lni ko'rsatadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a">href</label>
+      <label class="quiz-option" data-q="q9" data-v="b">path</label>
+      <label class="quiz-option" data-q="q9" data-v="c">src</label>
+      <label class="quiz-option" data-q="q9" data-v="d">url</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. Mutlaq yo'l nima?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a">Joriy papkaga nisbatan yo'l</label>
+      <label class="quiz-option" data-q="q10" data-v="b">Protokol ko'rsatilgan to'liq URL (https://...)</label>
+      <label class="quiz-option" data-q="q10" data-v="c">Ikki nuqtali yo'l (../)</label>
+      <label class="quiz-option" data-q="q10" data-v="d">Kompyuterdagi lokal faylga yo'l</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result"><div class="quiz-score"></div><div class="quiz-feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="5-lists-tables.uz.html" class="lesson-next-btn">Keyingi dars →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script>
+  initLessonProgress(4, 25);
+  initQuiz({ q1:'b', q2:'c', q3:'b', q4:'c', q5:'c', q6:'b', q7:'b', q8:'b', q9:'c', q10:'b' });
+  initCompleteButton('html-4', '5-lists-tables.uz.html');
+</script>
+</body>
+</html>

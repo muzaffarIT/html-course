@@ -8,20 +8,21 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<button id="lang-toggle" class="lang-fixed" onclick="i18n.setLang(i18n.lang==='ru'?'uz':'ru')" title="Til / Язык"><span class="lang-flag">🇺🇿</span> UZ</button>
 <div class="auth-page">
   <div class="auth-card">
     <div class="auth-header">
       <div class="logo-big">🔑</div>
       <h1>Добро пожаловать!</h1>
-      <p>Войди в свой аккаунт <strong>WebAcademy</strong></p>
+      <p data-i18n-html="login.sub">Войди в свой аккаунт <strong>WebAcademy</strong></p>
     </div>
 
     <div class="form-error" id="login-error"></div>
 
     <form id="login-form">
       <div class="form-group">
-        <label class="form-label">Email</label>
-        <input class="form-input" id="login-email" type="email" placeholder="твой@email.com" required>
+        <label class="form-label">Email или логин</label>
+        <input class="form-input" id="login-email" type="text" autocomplete="username" placeholder="твой@email.com" required>
       </div>
       <div class="form-group">
         <label class="form-label">Пароль</label>
@@ -35,6 +36,7 @@
   </div>
 </div>
 
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/main.js"></script>
 <script>
 document.getElementById('login-form').addEventListener('submit', function(e) {

@@ -15,6 +15,7 @@
     <a href="certificate.html" class="btn btn-sm btn-gold">🏆 Сертификат</a>
     <button onclick="WA.logout()" class="btn btn-sm btn-secondary">Выйти</button>
   </div>
+  <button id="lang-toggle" onclick="i18n.setLang(i18n.lang==='ru'?'uz':'ru')" title="Til / Язык"><span class="lang-flag">🇺🇿</span> UZ</button>
   <button class="nav-hamburger" id="nav-hamburger" aria-label="Меню">
     <span></span><span></span><span></span>
   </button>
@@ -22,6 +23,8 @@
 
 <div class="nav-mobile-drawer" id="nav-mobile-drawer">
   <div class="nav-drawer-inner">
+    <button class="nav-drawer-lang" onclick="i18n.setLang(i18n.lang==='ru'?'uz':'ru')" id="drawer-lang"><span class="lang-flag">🇺🇿</span>&nbsp;O'zbek tiliga o'tish</button>
+    <div class="nav-drawer-divider"></div>
     <a href="index.html">🏠 Главная</a>
     <a href="certificate.html">🏆 Сертификат</a>
     <div class="nav-drawer-divider"></div>
@@ -68,13 +71,15 @@
   </div>
 </div>
 
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/main.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const user = WA.requireAuth();
   if (!user) return;
 
-  document.getElementById('dash-name').textContent = '👋 Привет, ' + user.name + '!';
+  const T = (ru, uz) => i18n.pick(ru, uz);
+  document.getElementById('dash-name').textContent = T('👋 Привет, ', '👋 Salom, ') + user.name + '!';
 
   const done = WA.getTotalCompleted();
   const total = WA.getTotalLessons();
@@ -83,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('stat-total').textContent = total;
   document.getElementById('stat-done').textContent = done;
   document.getElementById('stat-pct').textContent = pct + '%';
-  document.getElementById('stat-cert').textContent = WA.canGetCertificate() ? '✅ Готов!' : done + '/15';
+  document.getElementById('stat-cert').textContent = WA.canGetCertificate() ? T('✅ Готов!', '✅ Tayyor!') : done + '/15';
 
   // Render tracks
   const grid = document.getElementById('tracks-grid');
@@ -97,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="track-header">
         <span class="track-icon">${course.icon}</span>
         <h3>${course.label}</h3>
-        <span style="color:var(--text2);font-size:0.85rem">${completedInCourse}/${course.lessons.length} уроков</span>
+        <span style="color:var(--text2);font-size:0.85rem">${completedInCourse}/${course.lessons.length} ${T('уроков', 'ta dars')}</span>
       </div>
       <div class="track-progress">
         <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text2)">
@@ -109,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <ul class="track-lessons">
           ${course.lessons.map(l => {
             const done = user.progress[l.id]?.completed;
-            return `<li class="${done ? 'completed' : ''}" onclick="window.location.href='${l.file}'">
+            return `<li class="${done ? 'completed' : ''}" onclick="window.location.href='${i18n.lang === 'uz' ? l.file.replace(/\.html$/, '.uz.html') : l.file}'">
               <span class="lesson-check ${done ? 'done' : ''}">${done ? '✓' : ''}</span>
               ${l.title}
               <span style="margin-left:auto;font-size:0.78rem;opacity:0.6">${l.duration}</span>

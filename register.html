@@ -8,12 +8,13 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<button id="lang-toggle" class="lang-fixed" onclick="i18n.setLang(i18n.lang==='ru'?'uz':'ru')" title="Til / Язык"><span class="lang-flag">🇺🇿</span> UZ</button>
 <div class="auth-page">
   <div class="auth-card">
     <div class="auth-header">
       <div class="logo-big">🚀</div>
       <h1>Создай аккаунт</h1>
-      <p>Присоединяйся к <strong>WebAcademy</strong> от Музаффара Хаётова</p>
+      <p data-i18n-html="reg.sub">Присоединяйся к <strong>WebAcademy</strong> от Музаффара Хаётова</p>
     </div>
 
     <div class="form-error" id="reg-error"></div>
@@ -49,6 +50,7 @@
   </div>
 </div>
 
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/main.js"></script>
 <script>
 document.getElementById('reg-form').addEventListener('submit', function(e) {

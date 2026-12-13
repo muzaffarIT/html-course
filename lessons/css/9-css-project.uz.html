@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9-dars: CSS yakuniy loyiha — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:72%"></div></div>
+  <span class="lesson-progress-label">18 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge css" style="background:rgba(59,130,246,0.2);color:#93C5FD">🎨 CSS</div>
+    <h1>9-dars: Yakuniy loyiha — CSS'da chiroyli sayt</h1>
+    <div class="lesson-meta">
+      <span>⏱ 50–60 daqiqa</span><span>📝 10 ta savol</span><span>🔢 9 darsdan 9-dars</span>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🎯 Nima yaratamiz?</h2>
+    <p>CSS bo'yicha yakuniy loyiha — HTML kursida yaratgan shaxsiy saytimizni bezaymiz va bunda quyidagilardan foydalanamiz:</p>
+    <ul>
+      <li>✅ CSS o'zgaruvchilari (<code>:root</code>, <code>var()</code>)</li>
+      <li>✅ Gradientlar va soyalar</li>
+      <li>✅ Flexbox va Grid</li>
+      <li>✅ Animatsiyalar va o'tishlar</li>
+      <li>✅ Moslashuvchan dizayn (<code>@media</code>)</li>
+    </ul>
+    <div class="success-box">🏆 Bu darsdan keyin sen CSS dasturchisi sertifikatini olasan!</div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🎨 CSS o'zgaruvchilari — kuchli vosita</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🎨 CSS Variables</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>/* O'zgaruvchilarni :root ichida e'lon qilamiz */
+:root {
+  --primary: #a78bfa;
+  --bg: #0f172a;
+  --text: #e2e8f0;
+  --card: #1e293b;
+  --radius: 12px;
+  --shadow: 0 4px 20px rgba(167,139,250,0.3);
+}
+
+/* O'zgaruvchilardan foydalanamiz */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+h1 { color: var(--primary); }</code></pre>
+    </div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header">
+      <h3>🚀 Chiroyli sayt yarat!</h3>
+      <button class="run-btn">▶ Ishga tushirish</button>
+    </div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+:root {
+  --primary: #a78bfa;
+  --secondary: #f59e0b;
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'Segoe UI',sans-serif; }
+
+/* Header */
+header {
+  background: linear-gradient(135deg, #1e1b4b, #312e81);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+.logo { font-size:1.3rem; font-weight:700; color:var(--primary); }
+nav a { color:var(--muted); text-decoration:none; margin-left:20px; transition:.2s; }
+nav a:hover { color:var(--primary); }
+
+/* Hero */
+.hero {
+  text-align:center;
+  padding: 80px 20px;
+  background: radial-gradient(ellipse at center, #1e1b4b 0%, var(--bg) 70%);
+}
+.hero h1 { font-size:3rem; margin-bottom:15px; }
+.hero h1 span { background:linear-gradient(135deg,var(--primary),var(--secondary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hero p { color:var(--muted); font-size:1.1rem; max-width:500px; margin:0 auto 30px; }
+.btn { display:inline-block; padding:12px 28px; border-radius:30px; text-decoration:none; font-weight:600; transition:.3s; }
+.btn-primary { background:var(--primary); color:white; }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(167,139,250,0.4); }
+
+/* Cards Grid */
+.section { padding:60px 30px; }
+.section h2 { text-align:center; color:var(--primary); margin-bottom:30px; font-size:2rem; }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.card {
+  background:var(--card);
+  border-radius:12px;
+  padding:25px;
+  text-align:center;
+  transition:transform .3s, box-shadow .3s;
+  border:1px solid rgba(167,139,250,0.1);
+}
+.card:hover { transform:translateY(-6px); box-shadow:0 12px 30px rgba(167,139,250,0.2); }
+.card .icon { font-size:2.5rem; margin-bottom:12px; }
+.card h3 { color:white; margin-bottom:8px; }
+.card p { color:var(--muted); font-size:.9rem; }
+
+/* Footer */
+footer { background:var(--card); text-align:center; padding:20px; color:var(--muted); }
+</style></head>
+<body>
+<header>
+  <div class="logo">🚀 WebAcademy</div>
+  <nav>
+    <a href="#">Bosh sahifa</a>
+    <a href="#">Kurslar</a>
+    <a href="#">Aloqa</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Bugunoq <span>veb-dasturchi</span> bo'l!</h1>
+  <p>Maktab o'quvchilari uchun HTML, CSS va JavaScript bo'yicha interaktiv darslar</p>
+  <a href="#" class="btn btn-primary">🚀 Bepul boshlash</a>
+</div>
+
+<div class="section">
+  <h2>🎓 Bizning kurslar</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🌐</div>
+      <h3>HTML</h3>
+      <p>Har bir saytning asosi. Boshlang'ich darslardan loyihagacha — 9 ta dars</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>CSS</h3>
+      <p>Dizayn va go'zallik. Grid, Flexbox, animatsiyalar</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>JavaScript</h3>
+      <p>Mantiq va harakat. O'zgaruvchilardan loyihalargacha</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 WebAcademy — Muzaffar Xayotov 🚀</p>
+</footer>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ :root ichidagi ranglarni o'zgartir va dizayn bilan tajriba qilib ko'r!</div>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 CSS bo'yicha yakuniy test</h2>
+    <p class="quiz-subtitle">CSS bo'yicha barcha bilimlaringni tekshiramiz. Kamida 60% to'pla.</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. CSS o'zgaruvchilari qayerda e'lon qilinadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a"><input type="radio" name="q1">:body</label>
+      <label class="quiz-option" data-q="q1" data-v="b"><input type="radio" name="q1">:root</label>
+      <label class="quiz-option" data-q="q1" data-v="c"><input type="radio" name="q1">:vars</label>
+      <label class="quiz-option" data-q="q1" data-v="d"><input type="radio" name="q1">:global</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. --primary CSS o'zgaruvchisidan qanday foydalaniladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a"><input type="radio" name="q2">$primary</label>
+      <label class="quiz-option" data-q="q2" data-v="b"><input type="radio" name="q2">@primary</label>
+      <label class="quiz-option" data-q="q2" data-v="c"><input type="radio" name="q2">var(--primary)</label>
+      <label class="quiz-option" data-q="q2" data-v="d"><input type="radio" name="q2">use(--primary)</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. CSS'da gradient qanday yaratiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a"><input type="radio" name="q3">background: gradient(red, blue)</label>
+      <label class="quiz-option" data-q="q3" data-v="b"><input type="radio" name="q3">background: linear-gradient(red, blue)</label>
+      <label class="quiz-option" data-q="q3" data-v="c"><input type="radio" name="q3">color: linear(red, blue)</label>
+      <label class="quiz-option" data-q="q3" data-v="d"><input type="radio" name="q3">fill: gradient(red, blue)</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. transition xususiyati nima uchun ishlatiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a"><input type="radio" name="q4">Kalit kadrli animatsiya uchun</label>
+      <label class="quiz-option" data-q="q4" data-v="b"><input type="radio" name="q4">Holatlar orasida silliq o'tish uchun</label>
+      <label class="quiz-option" data-q="q4" data-v="c"><input type="radio" name="q4">Jadval yaratish uchun</label>
+      <label class="quiz-option" data-q="q4" data-v="d"><input type="radio" name="q4">Shriftni o'zgartirish uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. @media nima uchun ishlatiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a"><input type="radio" name="q5">Media fayllarni qo'shish uchun</label>
+      <label class="quiz-option" data-q="q5" data-v="b"><input type="radio" name="q5">Turli ekranlarga moslashuvchan dizayn uchun</label>
+      <label class="quiz-option" data-q="q5" data-v="c"><input type="radio" name="q5">Animatsiyalar yaratish uchun</label>
+      <label class="quiz-option" data-q="q5" data-v="d"><input type="radio" name="q5">Shriftlarni sozlash uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. box-shadow nima qo'shadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a"><input type="radio" name="q6">Element atrofida ramka</label>
+      <label class="quiz-option" data-q="q6" data-v="b"><input type="radio" name="q6">Element atrofida soya</label>
+      <label class="quiz-option" data-q="q6" data-v="c"><input type="radio" name="q6">Gradient</label>
+      <label class="quiz-option" data-q="q6" data-v="d"><input type="radio" name="q6">Animatsiya</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. border-radius:50% qanday shakl hosil qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a"><input type="radio" name="q7">Kvadrat</label>
+      <label class="quiz-option" data-q="q7" data-v="b"><input type="radio" name="q7">Doira</label>
+      <label class="quiz-option" data-q="q7" data-v="c"><input type="radio" name="q7">Uchburchak</label>
+      <label class="quiz-option" data-q="q7" data-v="d"><input type="radio" name="q7">To'g'ri to'rtburchak</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. @keyframes nima uchun ishlatiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a"><input type="radio" name="q8">O'zgaruvchilar berish uchun</label>
+      <label class="quiz-option" data-q="q8" data-v="b"><input type="radio" name="q8">CSS animatsiyasining qadamlarini belgilash uchun</label>
+      <label class="quiz-option" data-q="q8" data-v="c"><input type="radio" name="q8">Grid yaratish uchun</label>
+      <label class="quiz-option" data-q="q8" data-v="d"><input type="radio" name="q8">Shriftlar qo'shish uchun</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. Flexbox'da justify-content: center nima qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a"><input type="radio" name="q9">Vertikal bo'yicha tekislaydi</label>
+      <label class="quiz-option" data-q="q9" data-v="b"><input type="radio" name="q9">Gorizontal o'q bo'yicha markazga joylaydi</label>
+      <label class="quiz-option" data-q="q9" data-v="c"><input type="radio" name="q9">Chekinishlar qo'shadi</label>
+      <label class="quiz-option" data-q="q9" data-v="d"><input type="radio" name="q9">Ustun yaratadi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. hover paytida transform: translateY(-5px) qanday effekt beradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a"><input type="radio" name="q10">Elementni aylantiradi</label>
+      <label class="quiz-option" data-q="q10" data-v="b"><input type="radio" name="q10">Yuqoriga "ko'tarilish" effekti</label>
+      <label class="quiz-option" data-q="q10" data-v="c"><input type="radio" name="q10">Rangni o'zgartiradi</label>
+      <label class="quiz-option" data-q="q10" data-v="d"><input type="radio" name="q10">Cho'zilish</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result"><div class="quiz-score" id="score"></div><div class="quiz-feedback" id="feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <a href="8-css-grid.uz.html" class="lesson-back-btn">← Oldingi dars</a>
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ CSS kursini yakunlash 🏆</button>
+    <a href="../../lessons/js/1-intro-vars.uz.html" class="lesson-next-btn">JavaScript'ga o'tish →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script src="../../assets/js/i18n.js"></script>
+<script>
+  initLessonProgress(18, 25);
+  initQuiz({ q1:'b', q2:'c', q3:'b', q4:'b', q5:'b', q6:'b', q7:'b', q8:'b', q9:'b', q10:'b' });
+  initCompleteButton('css-9', '../../lessons/js/1-intro-vars.uz.html');
+</script>
+</body>
+</html>

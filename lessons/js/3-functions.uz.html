@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS 3-dars: Funksiyalar — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <script src="../../assets/js/lang-route.js"></script>
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Kabinet</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:84%"></div></div>
+  <span class="lesson-progress-label">21 / 25</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge js">⚡ JS</div>
+    <h1>3-dars: Funksiyalar</h1>
+    <div class="lesson-meta"><span>⏱ 45 daqiqa</span><span>📝 10 ta savol</span><span>🔢 5 darsdan 3-dars</span></div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🔧 Funksiya nima?</h2>
+    <p><strong>Funksiya</strong> — bu nomi bor kod bloki, uni xohlagancha marta chaqirish mumkin. Funksiyalar bir xil kodni qayta-qayta yozmaslikka yordam beradi va dasturni tartibli qiladi.</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🔧 Funksiya yaratish usullari</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>// 1. Function Declaration (oddiy funksiya)
+function greet(name) {
+  return `Salom, ${name}! 👋`;
+}
+console.log(greet("Alisher"));  // "Salom, Alisher! 👋"
+
+// 2. Function Expression (oʻzgaruvchiga yozilgan funksiya)
+const add = function(a, b) {
+  return a + b;
+};
+console.log(add(3, 5));  // 8
+
+// 3. Arrow Function (strelkali funksiya — zamonaviy uslub)
+const multiply = (a, b) => a * b;
+console.log(multiply(4, 5));  // 20
+
+// Kod bloki bor strelkali funksiya
+const getGrade = (score) => {
+  if (score >= 90) return "A";
+  if (score >= 75) return "B";
+  return "C";
+};
+
+// Parametrsiz funksiya
+const sayHello = () => console.log("Salom!");
+
+// Standart qiymatli parametrlar
+function welcome(name = "Oʻquvchi", course = "WebAcademy") {
+  return `Xush kelibsiz, ${name}! Kurs: ${course}`;
+}
+welcome();            // "Xush kelibsiz, Oʻquvchi! Kurs: WebAcademy"
+welcome("Malika");    // "Xush kelibsiz, Malika! Kurs: WebAcademy"</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📦 Ko'rinish sohasi</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📦 Scope (ko'rinish sohasi)</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>// Global oʻzgaruvchi — hamma joyda koʻrinadi
+let globalVar = "Men globalman";
+
+function myFunc() {
+  // Lokal oʻzgaruvchi — faqat funksiya ichida koʻrinadi
+  let localVar = "Men lokalman";
+  console.log(globalVar);  // ✅ koʻrinadi
+  console.log(localVar);   // ✅ koʻrinadi
+}
+
+console.log(globalVar);    // ✅ koʻrinadi
+console.log(localVar);     // ❌ Xato! ReferenceError
+
+// Yopilish (closure)
+function makeCounter() {
+  let count = 0;
+  return function() {
+    count++;
+    return count;
+  };
+}
+const counter = makeCounter();
+console.log(counter());  // 1
+console.log(counter());  // 2
+console.log(counter());  // 3</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🛠️ Satr va massivlarning tayyor metodlari</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🛠️ Foydali metodlar</span><button class="copy-btn">📋 Nusxa olish</button></div>
+      <pre><code>// Satrlar
+let str = "WebAcademy";
+str.length;          // 10
+str.toUpperCase();   // "WEBACADEMY"
+str.toLowerCase();   // "webacademy"
+str.includes("Web"); // true
+str.replace("Web", "JS"); // "JSAcademy"
+str.split("");       // ["W","e","b","A"...]
+str.trim();          // chetlaridagi boʻsh joylarni olib tashlaydi
+
+// Massivlar
+let arr = [3, 1, 4, 1, 5, 9];
+arr.length;          // 6
+arr.push(2);         // oxiriga qoʻshish
+arr.pop();           // oxiridan oʻchirish
+arr.unshift(0);      // boshiga qoʻshish
+arr.shift();         // boshidan oʻchirish
+arr.indexOf(4);      // 2 (indeks)
+arr.includes(5);     // true
+arr.sort();          // saralash
+arr.reverse();       // teskari aylantirish
+arr.join(", ");      // "3, 1, 4, 1, 5, 9"
+
+// map, filter, find
+let nums = [1, 2, 3, 4, 5];
+let doubled = nums.map(n => n * 2);       // [2,4,6,8,10]
+let evens = nums.filter(n => n % 2 === 0); // [2,4]
+let found = nums.find(n => n > 3);        // 4</code></pre>
+    </div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header"><h3>🚀 Muharrir — Funksiyalar</h3><button class="run-btn">▶ Ishga tushirish</button></div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  body { font-family: Arial; background: #0D0D1A; color: white; padding: 20px; }
+  h1 { color: #A78BFA; }
+  .section { background: #1A1A38; border-radius: 12px; padding: 20px; margin: 15px 0; border-left: 3px solid #7C3AED; }
+  h3 { color: #F59E0B; margin-bottom: 10px; }
+  input { padding: 8px; border-radius: 6px; border: none; background: rgba(255,255,255,0.1); color: white; width: 120px; margin: 5px; }
+  button { background: #7C3AED; color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; margin: 5px; }
+  .result { color: #86EFAC; font-family: monospace; margin-top: 10px; line-height: 1.8; }
+</style>
+</head>
+<body>
+  <h1>🔧 JavaScript funksiyalari</h1>
+
+  <div class="section">
+    <h3>Kalkulyator</h3>
+    <input type="number" id="num1" value="10">
+    <input type="number" id="num2" value="5">
+    <button onclick="calculate('+')">+</button>
+    <button onclick="calculate('-')">-</button>
+    <button onclick="calculate('*')">×</button>
+    <button onclick="calculate('/')">÷</button>
+    <div class="result" id="calcResult"></div>
+  </div>
+
+  <div class="section">
+    <h3>Satrga ishlov berish</h3>
+    <input type="text" id="strInput" value="webacademy" style="width:200px">
+    <button onclick="transformString()">Ishlov berish</button>
+    <div class="result" id="strResult"></div>
+  </div>
+
+  <div class="section">
+    <h3>Massiv bilan ishlash</h3>
+    <button onclick="showArrayDemo()">Massivni koʻrsatish</button>
+    <div class="result" id="arrResult"></div>
+  </div>
+
+  <script>
+    // Kalkulyator funksiyasi (arrow function)
+    const calculate = (op) => {
+      const a = parseFloat(document.getElementById('num1').value);
+      const b = parseFloat(document.getElementById('num2').value);
+      let result;
+      switch(op) {
+        case '+': result = a + b; break;
+        case '-': result = a - b; break;
+        case '*': result = a * b; break;
+        case '/': result = b !== 0 ? (a / b).toFixed(2) : 'Xato: nolga boʻlib boʻlmaydi!'; break;
+      }
+      document.getElementById('calcResult').textContent = `${a} ${op} ${b} = ${result}`;
+    };
+
+    // Satrga ishlov beruvchi funksiya
+    function transformString() {
+      const str = document.getElementById('strInput').value;
+      const res = document.getElementById('strResult');
+      res.innerHTML = `
+        Asl matn: "${str}"<br>
+        Katta harflarda: "${str.toUpperCase()}"<br>
+        Uzunligi: ${str.length} ta belgi<br>
+        "web" bormi: ${str.includes('web')}<br>
+        Teskari: "${str.split('').reverse().join('')}"
+      `;
+    }
+
+    // Massiv bilan ishlaydigan funksiya
+    function showArrayDemo() {
+      const scores = [85, 92, 71, 68, 95, 88, 76];
+      const avg = scores => scores.reduce((a, b) => a + b, 0) / scores.length;
+      const passing = scores.filter(s => s >= 75);
+      const stars = scores.map(s => s >= 90 ? '⭐' : s >= 75 ? '✅' : '❌');
+
+      document.getElementById('arrResult').innerHTML = `
+        Barcha baholar: [${scores.join(', ')}]<br>
+        Oʻrtacha: ${avg(scores).toFixed(1)}<br>
+        Oʻtganlar (≥75): [${passing.join(', ')}]<br>
+        Natijalar: ${stars.join(' ')}<br>
+        Eng yuqori: ${Math.max(...scores)}<br>
+        Eng past: ${Math.min(...scores)}
+      `;
+    }
+  </script>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Sonlarni kirit, amal tugmalarini bos va funksiyalar qanday ishlashini kuzat!</div>
+  </div>
+
+  <div class="exercise-section">
+    <h2>📝 Topshiriq</h2>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span>Bahoni (5, 4, 3, 2) qaytaradigan <code>gradeStudent(score)</code> funksiyasini yoz</li>
+      <li><span class="task-num">2</span>Birinchi harfni katta qiladigan <code>formatName</code> strelkali funksiyasini yarat</li>
+      <li><span class="task-num">3</span><code>map()</code> yordamida o'quvchilar ismlari katta harflarda yozilgan massiv yarat</li>
+      <li><span class="task-num">4</span><code>filter()</code> yordamida bahosi 80 dan yuqori o'quvchilarni ajratib ol</li>
+      <li><span class="task-num">5</span>Salomlashish uchun standart qiymatli parametrga ega funksiya yarat</li>
+    </ul>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 Funksiyalar bo'yicha test</h2><p class="quiz-subtitle">JavaScript funksiyalari haqida 10 ta savol</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. Strelkali funksiya qanday to'g'ri e'lon qilinadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a">function => (a, b) { return a + b; }</label>
+      <label class="quiz-option" data-q="q1" data-v="b">const add = (a, b) => a + b;</label>
+      <label class="quiz-option" data-q="q1" data-v="c">const add = function arrow(a, b) { }</label>
+      <label class="quiz-option" data-q="q1" data-v="d">arrow function add(a, b) { }</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. return yozilmagan funksiya nima qaytaradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a">0</label>
+      <label class="quiz-option" data-q="q2" data-v="b">null</label>
+      <label class="quiz-option" data-q="q2" data-v="c">undefined</label>
+      <label class="quiz-option" data-q="q2" data-v="d">Xato</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. [1,2,3] uchun arr.map(n => n * 2) nima qaytaradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a">[1,2,3]</label>
+      <label class="quiz-option" data-q="q3" data-v="b">[2,4,6]</label>
+      <label class="quiz-option" data-q="q3" data-v="c">6</label>
+      <label class="quiz-option" data-q="q3" data-v="d">[2,2,2]</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. [1,2,3,4] uchun arr.filter(n => n > 2) nima qaytaradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a">[1,2]</label>
+      <label class="quiz-option" data-q="q4" data-v="b">[2,3,4]</label>
+      <label class="quiz-option" data-q="q4" data-v="c">[3,4]</label>
+      <label class="quiz-option" data-q="q4" data-v="d">[2]</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. Standart qiymatli parametr qanday e'lon qilinadi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a">function f(a, b = 10) { }</label>
+      <label class="quiz-option" data-q="q5" data-v="b">function f(a, default b = 10) { }</label>
+      <label class="quiz-option" data-q="q5" data-v="c">function f(a, b) { default = 10; }</label>
+      <label class="quiz-option" data-q="q5" data-v="d">function f(a, b || 10) { }</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. "abc" uchun str.split("") nima qaytaradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a">"abc"</label>
+      <label class="quiz-option" data-q="q6" data-v="b">["abc"]</label>
+      <label class="quiz-option" data-q="q6" data-v="c">["a","b","c"]</label>
+      <label class="quiz-option" data-q="q6" data-v="d">3</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. arr.push("x") nima qiladi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a">"x" ni massiv boshiga qo'shadi</label>
+      <label class="quiz-option" data-q="q7" data-v="b">"x" ni massiv oxiriga qo'shadi</label>
+      <label class="quiz-option" data-q="q7" data-v="c">Oxirgi elementni o'chiradi</label>
+      <label class="quiz-option" data-q="q7" data-v="d">Yangi massiv yaratadi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. Ko'rinish sohasi (scope) nima?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a">O'zgaruvchining o'lchami</label>
+      <label class="quiz-option" data-q="q8" data-v="b">O'zgaruvchidan foydalanish mumkin bo'lgan joy (soha)</label>
+      <label class="quiz-option" data-q="q8" data-v="c">O'zgaruvchining turi</label>
+      <label class="quiz-option" data-q="q8" data-v="d">Funksiyaning nomi</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. ["a","b","c"] uchun arr.join(", ") nima qaytaradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a">["a", "b", "c"]</label>
+      <label class="quiz-option" data-q="q9" data-v="b">"a,b,c"</label>
+      <label class="quiz-option" data-q="q9" data-v="c">"a, b, c"</label>
+      <label class="quiz-option" data-q="q9" data-v="d">3</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. Math.max(1, 5, 3, 9, 2) nima qaytaradi?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a">1</label>
+      <label class="quiz-option" data-q="q10" data-v="b">5</label>
+      <label class="quiz-option" data-q="q10" data-v="c">2</label>
+      <label class="quiz-option" data-q="q10" data-v="d">9</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Javoblarni tekshirish</button>
+    <div class="quiz-result"><div class="quiz-score"></div><div class="quiz-feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Darsni yakunlash</button>
+    <a href="4-dom.uz.html" class="lesson-next-btn">Keyingi dars →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script>
+  initLessonProgress(21, 25);
+  initQuiz({ q1:'b', q2:'c', q3:'b', q4:'c', q5:'a', q6:'c', q7:'b', q8:'b', q9:'c', q10:'d' });
+  initCompleteButton('js-3', '4-dom.uz.html');
+</script>
+</body>
+</html>

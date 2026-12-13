@@ -20,6 +20,7 @@
   <div class="nav-links">
     <a href="dashboard.html" class="btn btn-sm btn-secondary">← Кабинет</a>
   </div>
+  <button id="lang-toggle" onclick="i18n.setLang(i18n.lang==='ru'?'uz':'ru')" title="Til / Язык"><span class="lang-flag">🇺🇿</span> UZ</button>
   <button class="nav-hamburger" id="nav-hamburger" aria-label="Меню">
     <span></span><span></span><span></span>
   </button>
@@ -27,6 +28,8 @@
 
 <div class="nav-mobile-drawer no-print" id="nav-mobile-drawer">
   <div class="nav-drawer-inner">
+    <button class="nav-drawer-lang" onclick="i18n.setLang(i18n.lang==='ru'?'uz':'ru')" id="drawer-lang"><span class="lang-flag">🇺🇿</span>&nbsp;O'zbek tiliga o'tish</button>
+    <div class="nav-drawer-divider"></div>
     <a href="index.html">🏠 Главная</a>
     <a href="dashboard.html">👤 Кабинет</a>
   </div>
@@ -39,7 +42,7 @@
       <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;margin-bottom:0.8rem">Твой именной сертификат</h1>
       <p style="color:var(--text2)">Пройди 15 уроков, чтобы получить сертификат. Затем распечатай или сохрани его!</p>
       <div id="progress-warn" style="margin-top:1rem;padding:1rem;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);border-radius:12px;color:#FCD34D;display:none">
-        ⚠️ Ты прошёл <strong id="done-count">0</strong> из 15 нужных уроков. Продолжай учиться!
+        <span data-i18n-html="cert.warn">⚠️ Ты прошёл <strong id="done-count">0</strong> из 15 нужных уроков. Продолжай учиться!</span>
       </div>
     </div>
 
@@ -56,7 +59,7 @@
       <div style="color:rgba(255,255,255,0.7);font-size:0.9rem">Настоящим подтверждается, что</div>
       <div class="cert-name" id="cert-student-name">Имя Фамилия</div>
 
-      <div class="cert-text">
+      <div class="cert-text" data-i18n-html="cert.text">
         успешно прошёл(а) курс по основам <strong style="color:#fff">веб-разработки</strong><br>
         на платформе WebAcademy, включающий уроки по<br>
         <strong style="color:#A78BFA">HTML</strong>, <strong style="color:#93C5FD">CSS</strong> и <strong style="color:#FCD34D">JavaScript</strong>.<br><br>
@@ -79,7 +82,7 @@
       <div class="cert-author">
         Сертификат выдан платформой<br>
         <strong>WebAcademy by Музаффар Хаётов</strong><br>
-        <span style="font-size:0.8rem;opacity:0.6">muzaffarit.github.io/htlm-course</span>
+        <span style="font-size:0.8rem;opacity:0.6">muzaffarit.github.io/html-course</span>
       </div>
     </div>
 
@@ -90,15 +93,21 @@
   </div>
 </div>
 
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/main.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const user = WA.getCurrentUser();
   const done = user ? WA.getTotalCompleted() : 0;
-  const name = user ? user.name : 'Ученик';
+  const name = user ? user.name : i18n.pick('Ученик', "O'quvchi");
 
   document.getElementById('cert-student-name').textContent = name;
-  document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' });
+  // browsers format Uzbek dates poorly ("2026 M12 13"), so build it by hand
+  const now = new Date();
+  const UZ_MONTHS = ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+  document.getElementById('cert-date').textContent = i18n.lang === 'uz'
+    ? `${now.getDate()}-${UZ_MONTHS[now.getMonth()]}, ${now.getFullYear()}-yil`
+    : now.toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' });
 
   if (!user || done < 15) {
     const warn = document.getElementById('progress-warn');
