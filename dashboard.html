@@ -12,7 +12,8 @@
 <nav class="navbar">
   <a href="index.html" class="nav-logo"><span class="logo-icon">🚀</span><span>WebAcademy</span></a>
   <div class="nav-links">
-    <a href="certificate.html" class="btn btn-sm btn-gold">🏆 Сертификат</a>
+    <a href="final-project.html" class="btn btn-sm btn-secondary">🎯 Итоговый проект</a>
+    <a href="certificate.html" class="btn btn-sm btn-gold">🏆 Сертификаты</a>
     <button onclick="WA.logout()" class="btn btn-sm btn-secondary">Выйти</button>
   </div>
   <button id="lang-toggle" onclick="i18n.setLang(i18n.lang==='ru'?'uz':'ru')" title="Til / Язык"><span class="lang-flag">🇺🇿</span> UZ</button>
@@ -26,7 +27,8 @@
     <button class="nav-drawer-lang" onclick="i18n.setLang(i18n.lang==='ru'?'uz':'ru')" id="drawer-lang"><span class="lang-flag">🇺🇿</span>&nbsp;O'zbek tiliga o'tish</button>
     <div class="nav-drawer-divider"></div>
     <a href="index.html">🏠 Главная</a>
-    <a href="certificate.html">🏆 Сертификат</a>
+    <a href="final-project.html">🎯 Итоговый проект</a>
+    <a href="certificate.html">🏆 Сертификаты</a>
     <div class="nav-drawer-divider"></div>
     <button onclick="WA.logout()">🚪 Выйти</button>
   </div>
@@ -50,7 +52,7 @@
     </div>
     <div class="dash-stat">
       <span class="dash-stat-icon">🏆</span>
-      <div><div class="dash-stat-val" id="stat-cert">—</div><div class="dash-stat-label">Сертификат</div></div>
+      <div><div class="dash-stat-val" id="stat-cert">—</div><div class="dash-stat-label">Сертификаты</div></div>
     </div>
   </div>
 </div>
@@ -63,12 +65,27 @@
     <!-- filled by JS -->
   </div>
 
-  <div style="margin-top:2.5rem;padding:1.5rem;background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(124,58,237,0.05));border:1px solid rgba(245,158,11,0.15);border-radius:16px;text-align:center">
-    <div style="font-size:2rem;margin-bottom:0.5rem">🏆</div>
-    <h3 style="font-weight:800;margin-bottom:0.4rem">Получи сертификат!</h3>
-    <p style="color:var(--text2);font-size:0.9rem;margin-bottom:1rem">Пройди 15 или больше уроков и получи именной сертификат от Музаффара Хаётова</p>
-    <a href="certificate.html" class="btn btn-gold">🏆 Получить сертификат</a>
-  </div>
+  <section class="dash-section">
+    <h2 class="dash-section-title">🎯 Итоговый проект</h2>
+    <p class="dash-section-sub">Твой личный сайт на HTML, CSS и JavaScript — последний шаг к главному сертификату.</p>
+    <div class="fp-dash" id="fp-card">
+      <div class="fp-dash-icon">🎯</div>
+      <div class="fp-dash-body">
+        <h3>Личный сайт</h3>
+        <p id="fp-card-text"></p>
+        <div class="progress-bar-wrap" id="fp-card-bar" hidden><div class="progress-bar-fill" id="fp-card-fill" style="width:0%"></div></div>
+      </div>
+      <a href="final-project.html" class="btn btn-primary" id="fp-card-btn">Открыть проект →</a>
+    </div>
+  </section>
+
+  <section class="dash-section">
+    <h2 class="dash-section-title">🏆 Сертификаты</h2>
+    <p class="dash-section-sub">Пройди все уроки курса — и получишь его сертификат. Все 25 уроков и итоговый проект — главный сертификат «Frontend-разработчик».</p>
+    <div class="cert-cards" id="cert-cards">
+      <!-- filled by JS -->
+    </div>
+  </section>
 </div>
 
 <script src="assets/js/i18n.js"></script>
@@ -84,11 +101,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const done = WA.getTotalCompleted();
   const total = WA.getTotalLessons();
   const pct = Math.round((done / total) * 100);
+  const certs = WA.CERT_TYPES.map(t => WA.getCertificateStatus(t, user));
+  const certsOpen = certs.filter(s => s.complete).length;
 
   document.getElementById('stat-total').textContent = total;
   document.getElementById('stat-done').textContent = done;
   document.getElementById('stat-pct').textContent = pct + '%';
-  document.getElementById('stat-cert').textContent = WA.canGetCertificate() ? T('✅ Готов!', '✅ Tayyor!') : done + '/15';
+  document.getElementById('stat-cert').textContent = `${certsOpen}/${certs.length}`;
 
   // Render tracks
   const grid = document.getElementById('tracks-grid');
@@ -125,7 +144,53 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
     grid.appendChild(card);
   });
+
+  // ── Final project card ──
+  const main = certs[WA.CERT_TYPES.indexOf('main')];
+  const draft = WA.getFinalProjectDraft(user);
+  const fpText = document.getElementById('fp-card-text');
+  const fpCard = document.getElementById('fp-card');
+  if (main.projectDone) {
+    const date = WA.formatDate(user.progress[WA.FINAL_PROJECT_ID].completedAt);
+    fpCard.classList.add('done');
+    fpText.textContent = T(`✅ Проект принят ${date}. Главный сертификат открыт!`, `✅ Loyiha qabul qilindi: ${date}. Asosiy sertifikat ochildi!`);
+  } else {
+    const lessonsNote = main.done < main.total
+      ? T(` Сдать его можно после всех 25 уроков (пройдено: ${main.done}).`, ` Uni barcha 25 ta darsdan keyin topshirish mumkin (o'tilgan: ${main.done}).`)
+      : T(' Все уроки пройдены — можно сдавать!', " Barcha darslar o'tildi — topshirsang bo'ladi!");
+    if (draft && draft.total) {
+      fpText.textContent = T(`Черновик: выполнено ${draft.passed} из ${draft.total} требований.`, `Qoralama: ${draft.total} ta talabdan ${draft.passed} tasi bajarildi.`) + lessonsNote;
+      document.getElementById('fp-card-bar').hidden = false;
+      document.getElementById('fp-card-fill').style.width = Math.round(draft.passed / draft.total * 100) + '%';
+    } else {
+      fpText.textContent = T('Сделай свой сайт: о себе, хобби, форма связи и немного JavaScript.', "O'z saytingni yarat: o'zing haqingda, qiziqishlaring, aloqa formasi va ozgina JavaScript.") + lessonsNote;
+    }
+  }
+
+  // ── Certificates ──
+  const CARD = {
+    html: { icon: '🌐', title: ['HTML-разработчик', 'HTML-dasturchi'] },
+    css:  { icon: '🎨', title: ['CSS-разработчик', 'CSS-dasturchi'] },
+    js:   { icon: '⚡', title: ['JavaScript-разработчик', 'JavaScript-dasturchi'] },
+    main: { icon: '🎓', title: ['Frontend-разработчик', 'Frontend-dasturchi'] }
+  };
+  document.getElementById('cert-cards').innerHTML = certs.map(st => {
+    const c = CARD[st.type];
+    const pctDone = Math.round(st.done / st.total * 100);
+    let meta = T(`${st.done}/${st.total} уроков`, `${st.done}/${st.total} ta dars`);
+    if (st.needsProject) meta += ' · ' + (st.projectDone ? T('проект ✅', 'loyiha ✅') : T('проект ❌', 'loyiha ❌'));
+    const state = st.complete ? T('✅ Открыт', '✅ Ochiq') : T('🔒 Закрыт', '🔒 Yopiq');
+    const link = st.complete ? T('Открыть сертификат →', 'Sertifikatni ochish →') : T('Что осталось →', 'Nima qoldi →');
+    return `<a class="cert-card${st.complete ? ' unlocked' : ''}${st.type === 'main' ? ' main' : ''}" href="certificate.html?type=${st.type}">
+      <div class="cert-card-top"><span class="cert-card-icon">${c.icon}</span><span class="cert-card-state">${state}</span></div>
+      <h3>${T(c.title[0], c.title[1])}</h3>
+      <div class="cert-card-meta">${meta}</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pctDone}%"></div></div>
+      <span class="cert-card-link">${link}</span>
+    </a>`;
+  }).join('');
 });
 </script>
+<script src="assets/js/ai-mentor.js"></script>
 </body>
 </html>

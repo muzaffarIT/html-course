@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Итоговый проект — WebAcademy</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-logo"><span class="logo-icon">🚀</span><span>WebAcademy</span></a>
+  <div class="nav-links">
+    <a href="certificate.html?type=main" class="btn btn-sm btn-gold">🏆 Сертификаты</a>
+    <a href="dashboard.html" class="btn btn-sm btn-secondary">← Кабинет</a>
+  </div>
+  <button id="lang-toggle" onclick="i18n.setLang(i18n.lang==='ru'?'uz':'ru')" title="Til / Язык"><span class="lang-flag">🇺🇿</span> UZ</button>
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-mobile-drawer" id="nav-mobile-drawer">
+  <div class="nav-drawer-inner">
+    <button class="nav-drawer-lang" onclick="i18n.setLang(i18n.lang==='ru'?'uz':'ru')" id="drawer-lang"><span class="lang-flag">🇺🇿</span>&nbsp;O'zbek tiliga o'tish</button>
+    <div class="nav-drawer-divider"></div>
+    <a href="index.html">🏠 Главная</a>
+    <a href="dashboard.html">👤 Кабинет</a>
+    <a href="certificate.html?type=main">🏆 Сертификаты</a>
+  </div>
+</div>
+
+<main class="fp-page">
+  <header class="fp-hero">
+    <div class="section-label">🎯 Итоговый проект</div>
+    <h1>Твой личный сайт</h1>
+    <p class="fp-lead">Собери всё, чему научился, в одном проекте: сделай свой личный сайт на HTML, CSS и JavaScript. Пиши код слева — справа сразу видно результат, а внизу список требований проверяется сам.</p>
+
+    <div class="fp-brief">
+      <div class="fp-brief-item"><b>👋 Обо мне</b><span>Расскажи, кто ты, где учишься и о чём мечтаешь.</span></div>
+      <div class="fp-brief-item"><b>🎨 Хобби и навыки</b><span>Список или таблица того, что ты любишь и умеешь.</span></div>
+      <div class="fp-brief-item"><b>✉️ Форма связи</b><span>Форма, через которую тебе можно написать.</span></div>
+      <div class="fp-brief-item"><b>⚡ Интерактив</b><span>Кнопка или эффект на JavaScript, который оживляет страницу.</span></div>
+    </div>
+
+    <div class="fp-status" id="fp-status"></div>
+  </header>
+
+  <section class="fp-workspace">
+    <div class="fp-pane">
+      <div class="fp-pane-head">
+        <span>📝 Код: HTML + CSS + JS</span>
+        <span class="fp-save-state" id="fp-save-state"></span>
+        <button type="button" class="fp-btn-ghost" id="fp-reset">↺ Сбросить к шаблону</button>
+      </div>
+      <textarea id="fp-code" class="fp-code" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Код твоего сайта"></textarea>
+    </div>
+    <div class="fp-pane">
+      <div class="fp-pane-head">
+        <span>👀 Результат</span>
+        <button type="button" class="fp-btn-ghost" id="fp-refresh" style="margin-left:auto">⟳ Обновить</button>
+      </div>
+      <iframe id="fp-preview" class="fp-preview" title="Предпросмотр твоего сайта" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+    </div>
+  </section>
+
+  <section class="fp-bottom">
+    <div class="fp-card">
+      <div class="fp-card-head">
+        <h2>✅ Требования</h2>
+        <span class="fp-score" id="fp-score">0/10</span>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="fp-score-bar" style="width:0%"></div></div>
+      <ul class="fp-checklist" id="fp-checklist"></ul>
+    </div>
+
+    <div class="fp-side">
+      <div class="fp-card">
+        <h2>🚀 Сдать проект</h2>
+        <p class="fp-submit-note" id="fp-submit-note"></p>
+        <button type="button" class="btn btn-gold btn-full" id="fp-submit" disabled>🚀 Сдать проект</button>
+        <div class="fp-submit-result" id="fp-submit-result"></div>
+      </div>
+      <div class="fp-card">
+        <h2>⭐ Бонусные задания</h2>
+        <p>Не обязательно для сдачи, но сделает сайт ещё круче.</p>
+        <ul class="fp-checklist fp-bonus" id="fp-bonus"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script id="fp-checker">
+/* ── Final project checker ──
+   Pure: run(code, parse) only reads the document that parse(code) returns
+   (DOMParser in the browser), plus regexes on the CSS and JS text.
+   Returns { items, bonus, passed, total, allPassed }. */
+const FinalProjectCheck = (() => {
+  const all = (root, sel) => Array.from(root.querySelectorAll(sel));
+  // comments don't count: a "TODO: display: flex" comment must not pass the check
+  const stripCss = s => s.replace(/\/\*[\s\S]*?\*\//g, '');
+  const stripJs = s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:\\])\/\/.*$/gm, '$1');
+  const typeOf = el => String(el.getAttribute('type') || '').trim().toLowerCase();
+  const EVENTS = 'click|dblclick|input|change|submit|keydown|keyup|keypress|mouseover|mouseout|mouseenter|mouseleave|mousemove|focus|blur|scroll|load';
+  const HANDLER_RE = new RegExp(`addEventListener\\s*\\(|\\.on(${EVENTS})\\s*=(?!=)`, 'i');
+  const CHANGE_RE = new RegExp([
+    '\\.(textContent|innerHTML|innerText|outerHTML|value|src|href|className|hidden)\\s*\\+?=(?!=)',
+    '\\.style\\.[a-zA-Z]+\\s*=(?!=)',
+    '\\.style\\.setProperty\\s*\\(',
+    '\\.classList\\.(add|remove|toggle|replace)\\s*\\(',
+    '\\.(append|appendChild|prepend|before|after|remove|removeChild|insertBefore|insertAdjacentHTML|insertAdjacentElement|insertAdjacentText|setAttribute|replaceWith|replaceChildren)\\s*\\(',
+    'document\\.write\\s*\\('
+  ].join('|'));
+
+  function facts(doc) {
+    const css = stripCss(all(doc, 'style').map(s => s.textContent).join('\n'));
+    const inline = [];
+    all(doc, '*').forEach(el => Array.from(el.attributes || []).forEach(a => {
+      if (/^on[a-z]+$/i.test(a.name) && a.value.trim()) inline.push(a.value);
+    }));
+    const js = stripJs(all(doc, 'script').map(s => s.textContent).join('\n')) + '\n' + inline.join('\n');
+    const navs = all(doc, 'nav');
+    return {
+      header: all(doc, 'header').length,
+      footer: all(doc, 'footer').length,
+      navLinks: navs.length ? Math.max(...navs.map(n => all(n, 'a').length)) : 0,
+      sections: all(doc, 'section').length,
+      imgAlt: all(doc, 'img').some(i => String(i.getAttribute('alt') || '').trim() !== ''),
+      list: all(doc, 'ul, ol').some(l => all(l, 'li').length > 0) || all(doc, 'table').some(t => all(t, 'td, th').length > 0),
+      form: all(doc, 'form').some(f => {
+        const inputs = all(f, 'input');
+        const field = all(f, 'textarea, select').length > 0 ||
+          inputs.some(i => !['submit', 'button', 'reset', 'hidden', 'image'].includes(typeOf(i)));
+        const button = all(f, 'button').length > 0 || inputs.some(i => ['submit', 'button'].includes(typeOf(i)));
+        return field && button;
+      }),
+      layout: /display\s*:\s*(inline-)?(flex|grid)\b/i.test(css),
+      hover: /:hover\b[^{}]*\{/i.test(css),
+      handler: HANDLER_RE.test(js) || inline.length > 0,
+      changes: CHANGE_RE.test(js),
+      anim: (/@keyframes\b/i.test(css) && /animation(-name)?\s*:/i.test(css)) || /transition\s*:/i.test(css),
+      media: /@media\b[^{]*\(\s*(max|min)-width/i.test(css),
+      toggle: /classList\.toggle\s*\(/.test(js)
+    };
+  }
+
+  const RULES = [
+    { id: 'header', ok: f => f.header > 0 },
+    { id: 'nav', ok: f => f.navLinks >= 3, n: f => f.navLinks },
+    { id: 'sections', ok: f => f.sections >= 3, n: f => f.sections },
+    { id: 'img', ok: f => f.imgAlt },
+    { id: 'list', ok: f => f.list },
+    { id: 'form', ok: f => f.form },
+    { id: 'footer', ok: f => f.footer > 0 },
+    { id: 'layout', ok: f => f.layout },
+    { id: 'hover', ok: f => f.hover },
+    { id: 'event', ok: f => f.handler && f.changes }
+  ];
+  const BONUS = [
+    { id: 'anim', ok: f => f.anim },
+    { id: 'media', ok: f => f.media },
+    { id: 'toggle', ok: f => f.toggle }
+  ];
+
+  function run(code, parse) {
+    const f = facts(parse(String(code || '')));
+    const items = RULES.map(r => ({ id: r.id, ok: !!r.ok(f), n: r.n ? r.n(f) : null }));
+    const bonus = BONUS.map(b => ({ id: b.id, ok: !!b.ok(f) }));
+    const passed = items.filter(i => i.ok).length;
+    return { items, bonus, passed, total: items.length, allPassed: passed === items.length };
+  }
+
+  return { run, facts, RULES, BONUS };
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const T = (ru, uz) => i18n.pick(ru, uz);
+  const UZ = i18n.lang === 'uz';
+  const GUEST_KEY = 'wa_fp_guest_draft';   // a guest's draft stays in this browser only
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const c = s => `<code>${esc(s)}</code>`;
+
+  // ── Texts of the checklist (title, hint), [ru, uz] ──
+  const TEXTS = {
+    header:   [['Шапка сайта', 'Sayt sarlavhasi'],
+               [`Оберни верх страницы в ${c('<header>')}: имя и меню.`, `Sahifaning yuqori qismini ${c('<header>')} ichiga ol: ism va menyu.`]],
+    nav:      [['Меню из 3+ ссылок', '3+ havolali menyu'],
+               [`В ${c('<nav>')} нужно минимум 3 ссылки ${c('<a>')}.`, `${c('<nav>')} ichida kamida 3 ta ${c('<a>')} havola bo'lsin.`]],
+    sections: [['3 раздела', "3 ta bo'lim"],
+               [`Раздели страницу на 3+ блока ${c('<section>')}: обо мне, хобби, контакты.`, `Sahifani 3+ ${c('<section>')} blokka bo'l: men haqimda, qiziqishlar, aloqa.`]],
+    img:      [['Картинка с описанием', 'Tavsifli rasm'],
+               [`Добавь ${c('<img>')} и опиши её в атрибуте ${c('alt="…"')}.`, `${c('<img>')} qo'sh va uni ${c('alt="…"')} atributida tasvirla.`]],
+    list:     [['Список или таблица', "Ro'yxat yoki jadval"],
+               [`Список ${c('<ul>')}/${c('<ol>')} с пунктами ${c('<li>')} (например, хобби) или таблица ${c('<table>')}.`, `${c('<li>')} bandlari bor ${c('<ul>')}/${c('<ol>')} ro'yxat (masalan, qiziqishlaring) yoki ${c('<table>')} jadval.`]],
+    form:     [['Форма связи', 'Aloqa formasi'],
+               [`${c('<form>')} с полем ${c('<input>')} (или ${c('<textarea>')}) и кнопкой ${c('<button>')}.`, `${c('<input>')} (yoki ${c('<textarea>')}) maydoni va ${c('<button>')} tugmasi bor ${c('<form>')}.`]],
+    footer:   [['Подвал сайта', 'Sayt pastki qismi'],
+               [`Добавь ${c('<footer>')} в конце страницы, например © и год.`, `Sahifa oxiriga ${c('<footer>')} qo'sh, masalan © va yil.`]],
+    layout:   [['Flexbox или Grid', 'Flexbox yoki Grid'],
+               [`В CSS используй ${c('display: flex')} или ${c('display: grid')}, например для меню.`, `CSS'da ${c('display: flex')} yoki ${c('display: grid')} ishlat, masalan menyu uchun.`]],
+    hover:    [['Эффект при наведении', 'Sichqoncha olib borilgandagi effekt'],
+               [`Добавь CSS-правило с ${c(':hover')}, например ${c('a:hover { color: … }')}.`, `${c(':hover')} bilan CSS qoidasi qo'sh, masalan ${c('a:hover { color: … }')}.`]],
+    event:    [['Интерактив на JavaScript', 'JavaScript bilan interaktiv'],
+               [`Обработчик (${c('addEventListener')} или ${c('onclick')}), который меняет страницу: текст, цвет или класс.`, `Sahifani o'zgartiradigan ishlovchi (${c('addEventListener')} yoki ${c('onclick')}): matn, rang yoki klass.`]],
+    anim:     [['Анимация', 'Animatsiya'],
+               [`Добавь ${c('transition')} или анимацию ${c('@keyframes')}.`, `${c('transition')} yoki ${c('@keyframes')} animatsiyasini qo'sh.`]],
+    media:    [['Сайт для телефона', 'Telefon uchun sayt'],
+               [`Добавь ${c('@media (max-width: 600px) { … }')}, чтобы сайт был удобен на телефоне.`, `Sayt telefonda ham qulay bo'lishi uchun ${c('@media (max-width: 600px) { … }')} qo'sh.`]],
+    toggle:   [['Тёмная тема', 'Tungi mavzu'],
+               [`Кнопка, которая переключает тему через ${c("classList.toggle('dark')")}.`, `Mavzuni ${c("classList.toggle('dark')")} orqali almashtiradigan tugma.`]]
+  };
+  const tx = (id, i) => T(TEXTS[id][i][0], TEXTS[id][i][1]);
+  const NOW_COUNT = { nav: ['сейчас', 'hozir'], sections: ['сейчас', 'hozir'] };
+
+  // ── Starter template, comments in the student's language ──
+  function starter() {
+    const year = new Date().getFullYear();
+    const L = UZ ? {
+      lang: 'uz', title: 'Mening saytim', css: '🎨 CSS: saytning ko\'rinishi',
+      todoFlex: 'Vazifa: menyuni display: flex yordamida bir qatorga joyla',
+      todoHover: 'Vazifa: sichqoncha olib borilganda effekt qo\'sh — :hover qoidasi',
+      hello: 'Salom! Mening ismim ...', todoNav: 'Vazifa: kamida 3 ta havolali menyu <nav> yasa',
+      about: 'Men haqimda', aboutText: "Bu yerga o'zing haqingda bir-ikki gap yoz.",
+      todoImg: 'Vazifa: alt atributida tavsifi bor <img> rasm qo\'sh',
+      todoHobby: 'Vazifa: <ul> ro\'yxati bilan «Qiziqishlarim» bo\'limini qo\'sh',
+      todoContact: 'Vazifa: <form> formasi bilan «Aloqa» bo\'limini qo\'sh',
+      footer: 'Mening saytim', js: '⚡ JavaScript: sahifani jonlantir',
+      todoJs1: "Vazifa: tugmani top va unga addEventListener('click', ...) qo'sh,",
+      todoJs2: "u sahifadagi matn yoki rangni o'zgartirsin"
+    } : {
+      lang: 'ru', title: 'Мой сайт', css: '🎨 CSS: оформление сайта',
+      todoFlex: 'Задание: выстрой меню в ряд с помощью display: flex',
+      todoHover: 'Задание: добавь эффект при наведении — правило с :hover',
+      hello: 'Привет! Меня зовут ...', todoNav: 'Задание: сделай меню <nav> минимум с 3 ссылками',
+      about: 'Обо мне', aboutText: 'Напиши здесь пару предложений о себе.',
+      todoImg: 'Задание: добавь картинку <img> с описанием в атрибуте alt',
+      todoHobby: 'Задание: добавь раздел «Мои хобби» со списком <ul>',
+      todoContact: 'Задание: добавь раздел «Контакты» с формой <form>',
+      footer: 'Мой сайт', js: '⚡ JavaScript: оживи страницу',
+      todoJs1: "Задание: найди кнопку и добавь addEventListener('click', ...),",
+      todoJs2: 'который меняет текст или цвет на странице'
+    };
+    return `<!DOCTYPE html>
+<html lang="${L.lang}">
+<head>
+  <meta charset="UTF-8">
+  <title>${L.title}</title>
+  <style>
+    /* ${L.css} */
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #f5f4f9;
+      color: #14142d;
+    }
+    header {
+      background: #5c34ed;
+      color: white;
+      padding: 24px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 8px;
+    }
+    section {
+      padding: 20px 24px;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: #53566d;
+    }
+    /* ${L.todoFlex} */
+    /* ${L.todoHover} */
+  </style>
+</head>
+<body>
+  <header>
+    <h1>${L.hello}</h1>
+    <!-- ${L.todoNav} -->
+    <nav>
+      <a href="#about">${L.about}</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>${L.about}</h2>
+    <p>${L.aboutText}</p>
+    <!-- ${L.todoImg} -->
+  </section>
+
+  <!-- ${L.todoHobby} -->
+  <!-- ${L.todoContact} -->
+
+  <footer>
+    <p>© ${year} ${L.footer}</p>
+  </footer>
+
+  <script>
+    // ${L.js}
+    // ${L.todoJs1}
+    // ${L.todoJs2}
+  <\/script>
+</body>
+</html>
+`;
+  }
+
+  // ── Elements and state ──
+  const ta = $('fp-code');
+  const frame = $('fp-preview');
+  const parse = code => new DOMParser().parseFromString(code, 'text/html');
+  let result = null;
+  let dirty = false;
+
+  function loadCode() {
+    const user = WA.getCurrentUser();
+    const draft = user ? WA.getFinalProjectDraft(user) : null;
+    if (draft && typeof draft.code === 'string') return draft.code;
+    const guest = localStorage.getItem(GUEST_KEY);
+    return guest !== null ? guest : starter();
+  }
+
+  // ── Checklist ──
+  function renderChecks() {
+    result = FinalProjectCheck.run(ta.value, parse);
+    $('fp-checklist').innerHTML = result.items.map(it => {
+      const now = NOW_COUNT[it.id] && !it.ok ? ` (${T(NOW_COUNT[it.id][0], NOW_COUNT[it.id][1])}: ${it.n})` : '';
+      return `<li class="fp-check${it.ok ? ' ok' : ''}">
+        <span class="fp-check-icon">${it.ok ? '✅' : '❌'}</span>
+        <div><div class="fp-check-title">${tx(it.id, 0)}${now}</div><div class="fp-check-hint">${tx(it.id, 1)}</div></div>
+      </li>`;
+    }).join('');
+    $('fp-bonus').innerHTML = result.bonus.map(b => `<li class="fp-check${b.ok ? ' ok' : ''}">
+        <span class="fp-check-icon">${b.ok ? '⭐' : '☆'}</span>
+        <div><div class="fp-check-title">${tx(b.id, 0)}</div><div class="fp-check-hint">${tx(b.id, 1)}</div></div>
+      </li>`).join('');
+    const score = $('fp-score');
+    score.textContent = `${result.passed}/${result.total}`;
+    score.classList.toggle('all', result.allPassed);
+    $('fp-score-bar').style.width = Math.round(result.passed / result.total * 100) + '%';
+  }
+
+  function renderPreview() { frame.srcdoc = ta.value; }
+
+  function save() {
+    if (!dirty) return;
+    dirty = false;
+    const state = $('fp-save-state');
+    if (WA.getCurrentUser()) {
+      const ok = WA.saveFinalProjectDraft(ta.value, result ? result.passed : 0, result ? result.total : 10);
+      state.textContent = ok ? T('💾 Черновик сохранён', '💾 Qoralama saqlandi') : T('⚠️ Не удалось сохранить: код слишком большой', "⚠️ Saqlab bo'lmadi: kod juda katta");
+    } else {
+      try { localStorage.setItem(GUEST_KEY, ta.value); state.textContent = T('💾 Сохранено в этом браузере', '💾 Shu brauzerda saqlandi'); }
+      catch (e) { state.textContent = T('⚠️ Не удалось сохранить', "⚠️ Saqlab bo'lmadi"); }
+    }
+  }
+
+  // ── Status: login, lessons, project accepted ──
+  function plural(n, one, few, many) {
+    const m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return one;
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+    return many;
+  }
+
+  function renderStatus() {
+    const user = WA.getCurrentUser();
+    const st = WA.getCertificateStatus('main', user);
+    const box = $('fp-status');
+    const note = $('fp-submit-note');
+    const btn = $('fp-submit');
+    const lessonsOk = !!user && st.done === st.total;
+    const accepted = !!user && st.projectDone;
+    const left = result ? result.total - result.passed : 10;
+
+    if (!user) {
+      box.className = 'fp-status warn';
+      box.innerHTML = `<div class="fp-status-title">🔑 ${T('Чтобы сдать проект, войди в аккаунт', 'Loyihani topshirish uchun akkauntingga kir')}</div>
+        <p>${T('Тренироваться можно и без входа: черновик сохранится в этом браузере.', "Kirmasdan ham mashq qilsa bo'ladi: qoralama shu brauzerda saqlanadi.")}</p>
+        <div class="fp-status-actions"><a class="btn btn-sm btn-primary" href="login.html">${T('🔑 Войти', '🔑 Kirish')}</a>
+        <a class="btn btn-sm btn-secondary" href="register.html">${T('🚀 Регистрация', "🚀 Ro'yxatdan o'tish")}</a></div>`;
+    } else if (accepted) {
+      const date = WA.formatDate(user.progress[WA.FINAL_PROJECT_ID].completedAt);
+      box.className = 'fp-status done';
+      box.innerHTML = `<div class="fp-status-title">🏆 ${T(`Проект принят ${date}!`, `Loyiha qabul qilindi: ${date}!`)}</div>
+        <p>${T('Главный сертификат «Frontend-разработчик» уже ждёт тебя. Сайт можно и дальше улучшать: черновик сохраняется.', "«Frontend-dasturchi» asosiy sertifikati seni kutmoqda. Saytni bundan keyin ham yaxshilashing mumkin: qoralama saqlanadi.")}</p>
+        <div class="fp-status-actions"><a class="btn btn-sm btn-gold" href="certificate.html?type=main">${T('🏆 Открыть сертификат', '🏆 Sertifikatni ochish')}</a></div>`;
+    } else if (!lessonsOk) {
+      box.className = 'fp-status warn';
+      box.innerHTML = `<div class="fp-status-title">📚 ${T(`Сдать проект можно после всех 25 уроков. Пройдено: ${st.done} из ${st.total}.`, `Loyihani barcha 25 ta darsdan keyin topshirish mumkin. O'tilgan: ${st.total} tadan ${st.done} ta.`)}</div>
+        <p>${T('Пока можно тренироваться — черновик сохраняется сам. Осталось пройти:', "Hozircha mashq qilaver — qoralama o'zi saqlanadi. O'tish kerak bo'lgan darslar:")}</p>
+        ${WA.missingLessonsHtml(st.missing)}`;
+    } else {
+      box.className = 'fp-status ok';
+      box.innerHTML = `<div class="fp-status-title">✅ ${T('Все 25 уроков пройдены!', "Barcha 25 ta dars o'tildi!")}</div>
+        <p>${T('Выполни все требования из списка ниже и нажми «Сдать проект».', "Quyidagi ro'yxatdagi barcha talablarni bajar va «Loyihani topshirish» tugmasini bos.")}</p>`;
+    }
+
+    if (accepted) {
+      note.textContent = T('✅ Проект уже принят.', '✅ Loyiha allaqachon qabul qilingan.');
+      btn.textContent = T('✅ Проект принят', '✅ Loyiha qabul qilindi');
+    } else if (!user) {
+      note.textContent = T('🔑 Войди в аккаунт, чтобы сдать проект.', '🔑 Loyihani topshirish uchun akkauntingga kir.');
+    } else if (!lessonsOk) {
+      note.textContent = T(`📚 Сначала пройди все 25 уроков (пройдено: ${st.done}).`, `📚 Avval barcha 25 ta darsni o'ta (o'tilgan: ${st.done}).`);
+    } else if (left > 0) {
+      note.textContent = T(`Выполни ещё ${left} ${plural(left, 'требование', 'требования', 'требований')} из ${result.total}.`, `Yana ${result.total} tadan ${left} ta talabni bajar.`);
+    } else {
+      note.textContent = T('🎉 Всё готово! Нажми кнопку, чтобы сдать проект.', '🎉 Hammasi tayyor! Loyihani topshirish uchun tugmani bos.');
+    }
+    btn.disabled = accepted || !lessonsOk || left > 0;
+  }
+
+  // ── Events ──
+  let timer = null;
+  function onEdit() {
+    dirty = true;
+    $('fp-save-state').textContent = T('✏️ Есть изменения…', "✏️ O'zgarishlar bor…");
+    clearTimeout(timer);
+    timer = setTimeout(() => { renderChecks(); renderPreview(); save(); renderStatus(); }, 500);
+  }
+  function flush() { if (dirty) { clearTimeout(timer); renderChecks(); save(); } }
+
+  ta.addEventListener('input', onEdit);
+
+  // Tab writes two spaces; after Esc, Tab moves focus as usual (so the keyboard never gets stuck)
+  let escaped = false;
+  ta.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { escaped = true; return; }
+    if (e.key === 'Tab' && !e.shiftKey && !escaped && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      if (!document.execCommand || !document.execCommand('insertText', false, '  ')) {
+        ta.setRangeText('  ', ta.selectionStart, ta.selectionEnd, 'end');
+        onEdit();
+      }
+    }
+    if (e.key !== 'Shift') escaped = false;
+  });
+
+  $('fp-reset').addEventListener('click', () => {
+    if (!confirm(T('Вернуть стартовый шаблон? Код в редакторе будет заменён.', "Boshlang'ich shablonga qaytarilsinmi? Muharrirdagi kod almashtiriladi."))) return;
+    ta.value = starter();
+    dirty = true;
+    clearTimeout(timer);
+    renderChecks(); renderPreview(); save(); renderStatus();
+  });
+
+  $('fp-refresh').addEventListener('click', renderPreview);
+
+  $('fp-submit').addEventListener('click', () => {
+    flush();
+    const res = WA.submitFinalProject(result.allPassed);
+    const out = $('fp-submit-result');
+    if (res.ok) {
+      out.innerHTML = `<div class="fp-success">🎉 ${T('Ура! Проект принят. Ты — Frontend-разработчик!', 'Yashasin! Loyiha qabul qilindi. Sen endi Frontend-dasturchisan!')}
+        <br><a href="certificate.html?type=main">${T('🏆 Открыть сертификат →', '🏆 Sertifikatni ochish →')}</a></div>`;
+    } else {
+      const why = {
+        login: T('Сначала войди в аккаунт.', 'Avval akkauntingga kir.'),
+        lessons: T('Сначала пройди все 25 уроков.', "Avval barcha 25 ta darsni o'ta."),
+        checks: T('Выполнены ещё не все требования.', 'Hali hamma talablar bajarilmagan.'),
+        save: T('Не удалось сохранить. Попробуй ещё раз.', "Saqlab bo'lmadi. Yana urinib ko'r.")
+      };
+      out.innerHTML = `<p class="fp-submit-note">⚠️ ${why[res.reason] || why.save}</p>`;
+    }
+    renderStatus();
+  });
+
+  window.addEventListener('pagehide', flush);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+
+  // ── Start ──
+  ta.value = loadCode();
+  renderChecks();
+  renderPreview();
+  renderStatus();
+});
+</script>
+<script src="assets/js/ai-mentor.js"></script>
+</body>
+</html>

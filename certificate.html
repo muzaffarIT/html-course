@@ -7,10 +7,16 @@
   <title>Сертификат — WebAcademy | Музаффар Хаётов</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <style>
+    /* Print: one A4 landscape page with the certificate only, in colour. */
+    @page { size: A4 landscape; margin: 0; }
     @media print {
-      .no-print { display: none !important; }
-      body { background: white; }
-      .certificate { border-radius: 0; }
+      html, body { width: 297mm; height: 210mm; margin: 0 !important; padding: 0 !important; background: #fff !important; overflow: hidden; }
+      .no-print, .navbar, .nav-mobile-drawer, #lang-toggle, .nav-hamburger, #ai-mentor-widget { display: none !important; }
+      .cp-page { padding: 0 !important; min-height: 0 !important; background: #fff !important; }
+      .cp-wrap { max-width: none !important; margin: 0 !important; }
+      .cp-stage { height: auto !important; margin: 0 !important; }
+      .cp-stage .nw-sheet { position: static !important; transform: none !important; box-shadow: none !important; border-radius: 0 !important; break-inside: avoid; page-break-inside: avoid; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     }
   </style>
 </head>
@@ -18,6 +24,7 @@
 <nav class="navbar no-print">
   <a href="index.html" class="nav-logo"><span class="logo-icon">🚀</span><span>WebAcademy</span></a>
   <div class="nav-links">
+    <a href="final-project.html" class="btn btn-sm btn-secondary">🎯 Итоговый проект</a>
     <a href="dashboard.html" class="btn btn-sm btn-secondary">← Кабинет</a>
   </div>
   <button id="lang-toggle" onclick="i18n.setLang(i18n.lang==='ru'?'uz':'ru')" title="Til / Язык"><span class="lang-flag">🇺🇿</span> UZ</button>
@@ -32,91 +39,235 @@
     <div class="nav-drawer-divider"></div>
     <a href="index.html">🏠 Главная</a>
     <a href="dashboard.html">👤 Кабинет</a>
+    <a href="final-project.html">🎯 Итоговый проект</a>
   </div>
 </div>
 
-<div class="cert-page">
-  <div class="cert-container">
-    <div class="no-print" style="text-align:center;margin-bottom:2rem">
-      <div class="section-label" style="margin-bottom:1rem">🏆 Сертификат об окончании</div>
-      <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;margin-bottom:0.8rem">Твой именной сертификат</h1>
-      <p style="color:var(--text2)">Пройди 15 уроков, чтобы получить сертификат. Затем распечатай или сохрани его!</p>
-      <div id="progress-warn" style="margin-top:1rem;padding:1rem;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);border-radius:12px;color:#FCD34D;display:none">
-        <span data-i18n-html="cert.warn">⚠️ Ты прошёл <strong id="done-count">0</strong> из 15 нужных уроков. Продолжай учиться!</span>
+<main class="cp-page">
+  <div class="cp-wrap">
+    <header class="cp-head no-print">
+      <div class="section-label">🏆 Сертификаты</div>
+      <h1 class="cp-title">Твои сертификаты</h1>
+      <p class="cp-sub">За каждый курс (HTML, CSS, JavaScript) — свой сертификат: пройди все его уроки. Главный сертификат «Frontend-разработчик» — за все 25 уроков и сданный итоговый проект.</p>
+    </header>
+
+    <nav class="cp-tabs no-print" id="cp-tabs" aria-label="Выбор сертификата"></nav>
+
+    <section class="cp-locked no-print" id="cp-locked" hidden></section>
+
+    <section id="cp-issued" hidden>
+      <div class="cp-stage" id="cp-stage">
+        <article class="nw-sheet" id="nw-sheet">
+          <aside class="nw-band">
+            <svg class="nw-band-n" viewBox="-4 -4 268 308" aria-hidden="true"><path d="M0 300V0h70l120 190V0h70v300h-70L70 110v190z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M22 278V22h30l130 206V22h30v256h-30L52 72v206z" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" opacity=".6"/></svg>
+            <img class="nw-band-logo" src="assets/img/brand/newton-logo-white.png" alt="Newton">
+            <div class="nw-band-mid">
+              <div class="nw-band-kicker">Курс</div>
+              <div class="nw-track-pill" id="nw-track">HTML</div>
+              <div class="nw-band-stat">
+                <span class="nw-band-num" id="nw-num">9</span>
+                <svg class="nw-band-star" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50.0 0.0 L57.8 21.0 L75.0 6.7 L71.2 28.8 L93.3 25.0 L79.0 42.2 L100.0 50.0 L79.0 57.8 L93.3 75.0 L71.2 71.2 L75.0 93.3 L57.8 79.0 L50.0 100.0 L42.2 79.0 L25.0 93.3 L28.8 71.2 L6.7 75.0 L21.0 57.8 L0.0 50.0 L21.0 42.2 L6.7 25.0 L28.8 28.8 L25.0 6.7 L42.2 21.0Z"/></svg>
+              </div>
+              <div class="nw-band-stat-label" id="nw-num-label"></div>
+            </div>
+            <div class="nw-slogan"><span>Знания.</span><span>Опыт.</span><span>Результат.</span></div>
+          </aside>
+
+          <div class="nw-main">
+            <div class="nw-deco" aria-hidden="true"></div>
+            <svg class="nw-deco-star" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50.0 0.0 L57.8 21.0 L75.0 6.7 L71.2 28.8 L93.3 25.0 L79.0 42.2 L100.0 50.0 L79.0 57.8 L93.3 75.0 L71.2 71.2 L75.0 93.3 L57.8 79.0 L50.0 100.0 L42.2 79.0 L25.0 93.3 L28.8 71.2 L6.7 75.0 L21.0 57.8 L0.0 50.0 L21.0 42.2 L6.7 25.0 L28.8 28.8 L25.0 6.7 L42.2 21.0Z"/></svg>
+            <div class="nw-top">
+              <span class="nw-org">Образовательный центр Newton · WebAcademy</span>
+              <div class="nw-no-box">
+                <div class="nw-no-label">Номер сертификата</div>
+                <span class="nw-no" id="nw-no">—</span>
+              </div>
+            </div>
+
+            <h2 class="nw-title">СЕРТИФИКАТ</h2>
+            <div class="nw-title-bar"></div>
+            <div class="nw-confirms">подтверждает, что</div>
+            <div class="nw-name" id="nw-name-box"><span id="nw-name"></span></div>
+            <p class="nw-course" id="nw-course"></p>
+
+            <div class="nw-learned-label">Изученные темы</div>
+            <ul class="nw-learned" id="nw-learned"></ul>
+
+            <div class="nw-bottom">
+              <div class="nw-sig">
+                <div class="nw-sig-space" id="nw-date">—</div>
+                <div class="nw-sig-role">Дата выдачи</div>
+              </div>
+              <div class="nw-sig">
+                <div class="nw-sig-space"></div>
+                <div class="nw-sig-role">Директор</div>
+                <div class="nw-sig-name">Солихова Камила</div>
+              </div>
+              <div class="nw-sig">
+                <div class="nw-sig-space"></div>
+                <div class="nw-sig-role">Преподаватель</div>
+                <div class="nw-sig-name">Музаффар Хаётов</div>
+              </div>
+              <div class="nw-seal" aria-hidden="true">
+                <svg viewBox="0 0 100 100"><path fill="currentColor" d="M50.0 0.0 L57.8 10.8 L69.1 3.8 L72.2 16.7 L85.4 14.6 L83.3 27.8 L96.2 30.9 L89.2 42.2 L100.0 50.0 L89.2 57.8 L96.2 69.1 L83.3 72.2 L85.4 85.4 L72.2 83.3 L69.1 96.2 L57.8 89.2 L50.0 100.0 L42.2 89.2 L30.9 96.2 L27.8 83.3 L14.6 85.4 L16.7 72.2 L3.8 69.1 L10.8 57.8 L0.0 50.0 L10.8 42.2 L3.8 30.9 L16.7 27.8 L14.6 14.6 L27.8 16.7 L30.9 3.8 L42.2 10.8Z"/></svg>
+                <img src="assets/img/brand/newton-mark.png" alt="">
+              </div>
+            </div>
+
+            <div class="nw-foot">
+              <span>muzaffarit.github.io/html-course</span>
+              <span>WebAcademy · <strong>Newton</strong></span>
+            </div>
+          </div>
+        </article>
       </div>
-    </div>
 
-    <div class="certificate" id="certificate">
-      <div class="cert-decoration cert-decoration-1"></div>
-      <div class="cert-decoration cert-decoration-2"></div>
-
-      <span class="cert-badge">🏆</span>
-      <div class="cert-title">WebAcademy — Образовательный центр</div>
-      <div class="cert-heading">СЕРТИФИКАТ</div>
-      <div style="color:rgba(255,255,255,0.6);font-size:0.9rem;margin-bottom:0.5rem">об успешном окончании курса</div>
-      <div class="cert-stars">★ ★ ★ ★ ★</div>
-
-      <div style="color:rgba(255,255,255,0.7);font-size:0.9rem">Настоящим подтверждается, что</div>
-      <div class="cert-name" id="cert-student-name">Имя Фамилия</div>
-
-      <div class="cert-text" data-i18n-html="cert.text">
-        успешно прошёл(а) курс по основам <strong style="color:#fff">веб-разработки</strong><br>
-        на платформе WebAcademy, включающий уроки по<br>
-        <strong style="color:#A78BFA">HTML</strong>, <strong style="color:#93C5FD">CSS</strong> и <strong style="color:#FCD34D">JavaScript</strong>.<br><br>
-        Дата выдачи: <strong style="color:#fff" id="cert-date">—</strong>
+      <div class="cp-actions no-print">
+        <button type="button" class="btn btn-gold btn-lg" onclick="window.print()">🖨️ Скачать PDF / Печать</button>
+        <a href="dashboard.html" class="btn btn-secondary btn-lg">← Вернуться</a>
       </div>
-
-      <div style="display:flex;justify-content:center;gap:3rem;margin-top:1.5rem;flex-wrap:wrap">
-        <div style="text-align:center">
-          <div style="width:120px;border-top:1px solid rgba(245,158,11,0.5);margin:0 auto 0.4rem"></div>
-          <div style="color:rgba(255,255,255,0.6);font-size:0.8rem">Подпись автора</div>
-          <div style="color:var(--secondary);font-weight:700;font-size:0.9rem">Музаффар Хаётов</div>
-        </div>
-        <div style="text-align:center">
-          <div style="font-size:2.5rem;line-height:1">🎓</div>
-          <div style="color:rgba(255,255,255,0.6);font-size:0.8rem">WebAcademy</div>
-          <div style="color:var(--secondary);font-weight:700;font-size:0.9rem">Печать</div>
-        </div>
-      </div>
-
-      <div class="cert-author">
-        Сертификат выдан платформой<br>
-        <strong>WebAcademy by Музаффар Хаётов</strong><br>
-        <span style="font-size:0.8rem;opacity:0.6">muzaffarit.github.io/html-course</span>
-      </div>
-    </div>
-
-    <div class="no-print" style="text-align:center;margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
-      <button onclick="window.print()" class="btn btn-gold btn-lg">🖨️ Распечатать сертификат</button>
-      <a href="dashboard.html" class="btn btn-secondary btn-lg">← Вернуться</a>
-    </div>
+      <p class="cp-print-hint no-print">В окне печати выбери «Сохранить как PDF» и альбомную ориентацию.</p>
+    </section>
   </div>
-</div>
+</main>
 
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/main.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+  const T = (ru, uz) => i18n.pick(ru, uz);
+
+  // What each certificate says, in both languages: [ru, uz].
+  const CERTS = {
+    html: {
+      icon: '🌐', tab: 'HTML', pill: 'HTML', title: ['HTML-разработчик', 'HTML-dasturchi'],
+      stat: ['уроков пройдено', "ta dars o'tildi"],
+      course: ['успешно завершил(а) курс <strong>«HTML-разработчик»</strong> на платформе WebAcademy: 9 уроков с практикой и тестами.',
+               "WebAcademy platformasida <strong>«HTML-dasturchi»</strong> kursini muvaffaqiyatli tamomladi: amaliyot va testlar bilan 9 ta dars."],
+      learned: [['Структура страницы и теги', 'Sahifa tuzilishi va teglar'], ['Текст, ссылки и картинки', 'Matn, havolalar va rasmlar'],
+                ['Списки, таблицы и формы', "Ro'yxatlar, jadvallar va formalar"], ['Семантика и HTML5-медиа', 'Semantika va HTML5 media']]
+    },
+    css: {
+      icon: '🎨', tab: 'CSS', pill: 'CSS', title: ['CSS-разработчик', 'CSS-dasturchi'],
+      stat: ['уроков пройдено', "ta dars o'tildi"],
+      course: ['успешно завершил(а) курс <strong>«CSS-разработчик»</strong> на платформе WebAcademy: 9 уроков с практикой и тестами.',
+               "WebAcademy platformasida <strong>«CSS-dasturchi»</strong> kursini muvaffaqiyatli tamomladi: amaliyot va testlar bilan 9 ta dars."],
+      learned: [['Цвета, фоны и шрифты', 'Ranglar, fonlar va shriftlar'], ['Блочная модель и позиционирование', 'Blok modeli va pozitsiyalash'],
+                ['Flexbox и CSS Grid', 'Flexbox va CSS Grid'], ['Hover-эффекты и анимации', 'Hover effektlari va animatsiyalar']]
+    },
+    js: {
+      icon: '⚡', tab: 'JavaScript', pill: 'JavaScript', title: ['JavaScript-разработчик', 'JavaScript-dasturchi'],
+      stat: ['уроков пройдено', "ta dars o'tildi"],
+      course: ['успешно завершил(а) курс <strong>«JavaScript-разработчик»</strong> на платформе WebAcademy: 7 уроков с практикой и тестами.',
+               "WebAcademy platformasida <strong>«JavaScript-dasturchi»</strong> kursini muvaffaqiyatli tamomladi: amaliyot va testlar bilan 7 ta dars."],
+      learned: [['Переменные, условия и циклы', "O'zgaruvchilar, shartlar va sikllar"], ['Функции', 'Funksiyalar'],
+                ['DOM и события', 'DOM va hodisalar'], ['Массивы и объекты', 'Massivlar va obyektlar']]
+    },
+    main: {
+      icon: '🎓', tab: 'Frontend', pill: 'Frontend', title: ['Frontend-разработчик', 'Frontend-dasturchi'],
+      stat: ['уроков и итоговый проект', 'ta dars va yakuniy loyiha'],
+      course: ['успешно завершил(а) полный курс <strong>«Frontend-разработчик»</strong> на платформе WebAcademy: 25 уроков по HTML, CSS и JavaScript и итоговый проект.',
+               "WebAcademy platformasida <strong>«Frontend-dasturchi»</strong> to'liq kursini muvaffaqiyatli tamomladi: HTML, CSS va JavaScript bo'yicha 25 ta dars va yakuniy loyiha."],
+      learned: [['HTML: структура и семантика', 'HTML: tuzilish va semantika'], ['CSS: Flexbox, Grid, анимации', 'CSS: Flexbox, Grid, animatsiyalar'],
+                ['JavaScript: DOM и события', 'JavaScript: DOM va hodisalar'], ['Итоговый проект: личный сайт', 'Yakuniy loyiha: shaxsiy sayt']]
+    }
+  };
+
+  const params = new URLSearchParams(location.search);
   const user = WA.getCurrentUser();
-  const done = user ? WA.getTotalCompleted() : 0;
-  const name = user ? user.name : i18n.pick('Ученик', "O'quvchi");
+  // ?type=html|css|js|main; without it: the main one if earned, else the latest earned track
+  let type = CERTS[params.get('type')] ? params.get('type') : 'main';
+  if (!params.has('type') && !WA.getCertificateStatus('main', user).complete) {
+    const earned = ['html', 'css', 'js'].filter(t => WA.getCertificateStatus(t, user).complete);
+    if (earned.length) type = earned[earned.length - 1];
+  }
+  const cert = CERTS[type];
+  const status = WA.getCertificateStatus(type, user);
 
-  document.getElementById('cert-student-name').textContent = name;
-  // browsers format Uzbek dates poorly ("2026 M12 13"), so build it by hand
-  const now = new Date();
-  const UZ_MONTHS = ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
-  document.getElementById('cert-date').textContent = i18n.lang === 'uz'
-    ? `${now.getDate()}-${UZ_MONTHS[now.getMonth()]}, ${now.getFullYear()}-yil`
-    : now.toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' });
+  // ── Chooser ──
+  document.getElementById('cp-tabs').innerHTML = WA.CERT_TYPES.map(t => {
+    const st = WA.getCertificateStatus(t, user);
+    const c = CERTS[t];
+    const state = st.complete ? '✅' : `🔒 ${st.done}/${st.total}`;
+    return `<a class="cp-tab${t === type ? ' active' : ''}${st.complete ? ' is-open' : ''}" href="certificate.html?type=${t}"${t === type ? ' aria-current="page"' : ''}>
+      <span>${c.icon}</span><span>${c.tab}</span><span class="cp-tab-state">${state}</span></a>`;
+  }).join('');
 
-  if (!user || done < 15) {
-    const warn = document.getElementById('progress-warn');
-    warn.style.display = 'block';
-    document.getElementById('done-count').textContent = done;
-    document.querySelector('.certificate').style.filter = 'blur(4px)';
-    document.querySelector('.certificate').style.opacity = '0.5';
+  if (status.complete) renderCertificate(); else renderLocked();
+
+  // ── Locked: what is missing, with links ──
+  function renderLocked() {
+    const box = document.getElementById('cp-locked');
+    const title = T(`Сертификат «${cert.title[0]}» пока закрыт`, `«${cert.title[1]}» sertifikati hali yopiq`);
+    const pct = Math.round(status.done / status.total * 100);
+    let html = `<div class="cp-locked-icon">🔒</div><h2>${title}</h2>`;
+    html += type === 'main'
+      ? `<p>${T('Нужно пройти все 25 уроков (HTML, CSS, JavaScript) и сдать итоговый проект.', "Barcha 25 ta darsni (HTML, CSS, JavaScript) o'tish va yakuniy loyihani topshirish kerak.")}</p>`
+      : `<p>${T(`Нужно пройти все ${status.total} уроков курса ${cert.tab}.`, `${cert.tab} kursining barcha ${status.total} ta darsini o'tish kerak.`)}</p>`;
+    if (!user) {
+      html += `<p style="margin-top:0.8rem">${T('Войди в аккаунт — так мы увидим, какие уроки ты уже прошёл.', "Akkauntingga kir — shunda qaysi darslarni o'tganingni ko'ramiz.")}</p>
+        <div class="cp-locked-actions">
+          <a class="btn btn-primary" href="login.html">${T('🔑 Войти', '🔑 Kirish')}</a>
+          <a class="btn btn-secondary" href="register.html">${T('🚀 Регистрация', "🚀 Ro'yxatdan o'tish")}</a>
+        </div>`;
+    } else {
+      html += `<p style="margin-top:0.8rem"><strong>${T(`Пройдено ${status.done} из ${status.total} уроков`, `${status.total} ta darsdan ${status.done} tasi o'tildi`)}</strong></p>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>`;
+    }
+    if (status.missing.length) {
+      html += `<h3>${T('Осталось пройти:', "O'tish kerak bo'lgan darslar:")}</h3>${WA.missingLessonsHtml(status.missing)}`;
+    }
+    if (status.needsProject) {
+      html += status.projectDone
+        ? `<div class="cp-project-row done">✅ ${T('Итоговый проект сдан', 'Yakuniy loyiha topshirildi')}</div>`
+        : `<div class="cp-project-row"><span>🎯 ${T('Итоговый проект ещё не сдан', 'Yakuniy loyiha hali topshirilmagan')}</span>
+             <a class="lesson-chip" href="final-project.html">${T('Открыть проект →', 'Loyihani ochish →')}</a></div>`;
+    }
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+
+  // ── Issued certificate ──
+  function displayName(u) {
+    const raw = String(u.name || '').replace(/\s+/g, ' ').trim();
+    const base = raw || String(u.email || '').split('@')[0].trim() || T('Ученик', "O'quvchi");
+    // «алишер каримов» → «Алишер Каримов»; names typed with capitals stay as they are
+    return base.split(' ').map(w => (w === w.toLowerCase() ? w.charAt(0).toUpperCase() + w.slice(1) : w)).join(' ');
+  }
+
+  function renderCertificate() {
+    const name = displayName(user);
+    document.getElementById('nw-name').textContent = name;
+    const nameBox = document.getElementById('nw-name-box');
+    nameBox.classList.toggle('long', name.length > 22 && name.length <= 32);
+    nameBox.classList.toggle('xlong', name.length > 32);
+
+    document.getElementById('nw-track').textContent = cert.pill;
+    document.getElementById('nw-num').textContent = status.total;
+    document.getElementById('nw-num-label').textContent = T(cert.stat[0], cert.stat[1]);
+    document.getElementById('nw-course').innerHTML = T(cert.course[0], cert.course[1]);
+    document.getElementById('nw-learned').innerHTML = cert.learned.map(([ru, uz]) => `<li>${T(ru, uz)}</li>`).join('');
+    document.getElementById('nw-date').textContent = WA.formatDate(status.issuedAt);
+    document.getElementById('nw-no').textContent = WA.getCertificateNumber(type, user, status.issuedAt);
+    document.title = `${T('Сертификат', 'Sertifikat')} «${T(cert.title[0], cert.title[1])}» — ${name}`;
+
+    document.getElementById('cp-issued').hidden = false;
+    fitSheet();
+    window.addEventListener('resize', fitSheet);
+    window.addEventListener('load', fitSheet);
+  }
+
+  // On phones the A4 sheet is scaled down to the screen width.
+  function fitSheet() {
+    const stage = document.getElementById('cp-stage');
+    const sheet = document.getElementById('nw-sheet');
+    if (!stage.clientWidth) return;
+    const k = Math.min(1, stage.clientWidth / sheet.offsetWidth);
+    sheet.style.transform = `translateX(-50%) scale(${k})`;
+    stage.style.height = Math.ceil(sheet.offsetHeight * k) + 'px';
   }
 });
 </script>
+<script src="assets/js/ai-mentor.js"></script>
 </body>
 </html>

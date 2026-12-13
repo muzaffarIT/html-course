@@ -69,31 +69,174 @@ const WA = {
   },
 
   // ─── Progress ───
-  completeLesson(lessonId, score) {
+  // Writes one entry into the logged-in user's progress (in wa_users and in
+  // the session copy). Returns false when nobody is logged in.
+  saveProgressEntry(key, entry) {
     const user = this.getCurrentUser();
-    if (!user) return;
+    if (!user) return false;
     const users = this.getUsers();
     const idx = users.findIndex(u => u.id === user.id);
-    if (idx === -1) return;
-    users[idx].progress[lessonId] = { completed: true, score, completedAt: new Date().toISOString() };
+    if (idx === -1) return false;
+    users[idx].progress = users[idx].progress || {};
+    users[idx].progress[key] = entry;
     this.saveUsers(users);
     this.setCurrentUser(users[idx]);
+    return true;
+  },
+
+  completeLesson(lessonId, score) {
+    this.saveProgressEntry(lessonId, { completed: true, score, completedAt: new Date().toISOString() });
   },
 
   getLessonProgress(lessonId) {
     const user = this.getCurrentUser();
     if (!user) return null;
-    return user.progress[lessonId] || null;
+    return (user.progress || {})[lessonId] || null;
   },
 
+  // Lessons of the course only: the final project and its draft live in
+  // progress too, but they are not lessons.
   getTotalCompleted() {
     const user = this.getCurrentUser();
     if (!user) return 0;
-    return Object.values(user.progress).filter(p => p.completed).length;
+    const p = user.progress || {};
+    return this.courses.reduce((s, c) => s + c.lessons.filter(l => p[l.id]?.completed).length, 0);
   },
 
-  canGetCertificate() {
-    return this.getTotalCompleted() >= 15;
+  // ─── Certificates ───
+  // html / css / js: every lesson of that track.
+  // main («Frontend-разработчик»): all 25 lessons + the accepted final project.
+  FINAL_PROJECT_ID: 'final-project',
+  FINAL_DRAFT_ID: 'final-project-draft',
+  CERT_TYPES: ['html', 'css', 'js', 'main'],
+  CERT_CODES: { html: 'HTML', css: 'CSS', js: 'JS', main: 'FE' },
+
+  // Latest valid ISO date of a list, or null.
+  _latestDate(dates) {
+    let best = null;
+    for (const d of dates) {
+      const t = d ? Date.parse(d) : NaN;
+      if (!isNaN(t) && (best === null || t > best)) best = t;
+    }
+    return best === null ? null : new Date(best).toISOString();
+  },
+
+  getTrackStatus(track, user = this.getCurrentUser()) {
+    const course = this.courses.find(c => c.id === track);
+    if (!course) return null;
+    const p = (user && user.progress) || {};
+    const done = course.lessons.filter(l => p[l.id]?.completed);
+    const missing = course.lessons.filter(l => !p[l.id]?.completed);
+    const complete = !!user && missing.length === 0;
+    return {
+      track, done: done.length, total: course.lessons.length, complete,
+      completedAt: complete ? this._latestDate(done.map(l => p[l.id].completedAt)) : null,
+      missing
+    };
+  },
+
+  isFinalProjectDone(user = this.getCurrentUser()) {
+    return !!(user && user.progress && user.progress[this.FINAL_PROJECT_ID]?.completed);
+  },
+
+  // { type, done, total, complete, issuedAt, missing: [lessons], needsProject, projectDone }
+  // issuedAt = the moment the last requirement was met (not today).
+  getCertificateStatus(type = 'main', user = this.getCurrentUser()) {
+    if (type !== 'main') {
+      const t = this.getTrackStatus(type, user);
+      if (!t) return null;
+      return { type, done: t.done, total: t.total, complete: t.complete, issuedAt: t.completedAt,
+               missing: t.missing, needsProject: false, projectDone: false };
+    }
+    const p = (user && user.progress) || {};
+    const tracks = this.courses.map(c => this.getTrackStatus(c.id, user));
+    const done = tracks.reduce((s, t) => s + t.done, 0);
+    const total = tracks.reduce((s, t) => s + t.total, 0);
+    const projectDone = this.isFinalProjectDone(user);
+    const complete = !!user && done === total && projectDone;
+    const dates = complete
+      ? this.courses.flatMap(c => c.lessons.map(l => p[l.id].completedAt)).concat(p[this.FINAL_PROJECT_ID].completedAt)
+      : [];
+    return { type: 'main', done, total, complete, issuedAt: complete ? this._latestDate(dates) : null,
+             missing: tracks.flatMap(t => t.missing), needsProject: true, projectDone };
+  },
+
+  // Kept for old callers: now means the main certificate (or the given type).
+  canGetCertificate(type = 'main') {
+    return !!this.getCertificateStatus(type)?.complete;
+  },
+
+  // Deterministic number, e.g. NW-2026-HTML-7F3A2C: FNV-1a of user id + type + issue day.
+  getCertificateNumber(type, user, issuedAt) {
+    const day = String(issuedAt || '').slice(0, 10);
+    const src = `${user && user.id}|${type}|${day}`;
+    let h = 0x811c9dc5;
+    for (let i = 0; i < src.length; i++) { h ^= src.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    const year = day.slice(0, 4) || String(new Date().getFullYear());
+    return `NW-${year}-${this.CERT_CODES[type] || 'FE'}-${(h >>> 8).toString(16).toUpperCase().padStart(6, '0')}`;
+  },
+
+  // ─── Final project ───
+  getFinalProjectDraft(user = this.getCurrentUser()) {
+    return (user && user.progress && user.progress[this.FINAL_DRAFT_ID]) || null;
+  },
+
+  // The draft has no `completed` flag, so it never counts as a lesson.
+  saveFinalProjectDraft(code, passed, total) {
+    try {
+      return this.saveProgressEntry(this.FINAL_DRAFT_ID, { code, passed, total, savedAt: new Date().toISOString() });
+    } catch (e) {
+      return false; // storage full (a huge pasted picture, for example)
+    }
+  },
+
+  // allChecksPassed comes from the page's checker. Needs login + all 25 lessons.
+  submitFinalProject(allChecksPassed) {
+    const user = this.getCurrentUser();
+    if (!user) return { ok: false, reason: 'login' };
+    const st = this.getCertificateStatus('main', user);
+    if (st.done < st.total) return { ok: false, reason: 'lessons' };
+    if (!allChecksPassed) return { ok: false, reason: 'checks' };
+    if (st.projectDone) return { ok: true, already: true };
+    const ok = this.saveProgressEntry(this.FINAL_PROJECT_ID, { completed: true, completedAt: new Date().toISOString(), score: 100 });
+    return ok ? { ok: true } : { ok: false, reason: 'save' };
+  },
+
+  // ─── Helpers for pages ───
+  isUz() { return typeof i18n !== 'undefined' && i18n.lang === 'uz'; },
+
+  // Lesson link in the current language (every lesson has a .uz.html twin).
+  lessonUrl(lesson, prefix = '') {
+    const file = this.isUz() ? lesson.file.replace(/\.html$/, '.uz.html') : lesson.file;
+    return prefix + file;
+  },
+
+  // Lesson title in the current language (titles live in PHRASES_UZ).
+  lessonTitle(lesson) {
+    if (this.isUz() && typeof PHRASES_UZ !== 'undefined' && PHRASES_UZ[lesson.title]) return PHRASES_UZ[lesson.title];
+    return lesson.title;
+  },
+
+  // Lessons still to do, grouped by track, each a link to the lesson.
+  missingLessonsHtml(lessons) {
+    return this.courses.map(c => {
+      const list = c.lessons.filter(l => lessons.includes(l));
+      if (!list.length) return '';
+      const chips = list.map(l =>
+        `<a class="lesson-chip" href="${this.lessonUrl(l)}"><span class="lesson-chip-num">${c.lessons.indexOf(l) + 1}</span>${this.lessonTitle(l)}</a>`
+      ).join('');
+      return `<div class="lesson-chips-group"><span class="lesson-chips-track">${c.icon} ${c.label}</span><div class="lesson-chips">${chips}</div></div>`;
+    }).join('');
+  },
+
+  // «13 декабря 2026 г.» / «13-dekabr, 2026-yil» (browsers format Uzbek dates poorly).
+  formatDate(iso, uz = this.isUz()) {
+    const d = new Date(iso);
+    if (!iso || isNaN(d)) return '—';
+    const UZ_MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+    return uz
+      ? `${d.getDate()}-${UZ_MONTHS[d.getMonth()]}, ${d.getFullYear()}-yil`
+      : d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
   },
 
   // ─── Courses definition ───

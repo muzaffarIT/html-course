@@ -1,0 +1,282 @@
+/* ==============================
+   WebAcademy — AI Mentor widget styles
+   Loaded by assets/js/ai-mentor.js. Everything inside the widget uses the
+   wam- prefix; the root keeps id="ai-mentor-widget" (i18n.js skips it).
+   Colours are written out (no CSS variables) so the widget looks the same
+   on every page, whatever stylesheet the page has.
+   ============================== */
+
+/* id + class beats the old `#ai-mentor-widget { … }` rule in style.css */
+#ai-mentor-widget.wam-root {
+  position: fixed;
+  top: auto; left: auto;
+  right: 20px;
+  bottom: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 990; /* under the lesson's «урок завершён» toast (999) */
+  width: auto; height: auto;
+  margin: 0; padding: 0;
+  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #E2E8F0;
+  text-align: left;
+  -webkit-text-size-adjust: 100%;
+}
+#ai-mentor-widget.wam-root *,
+#ai-mentor-widget.wam-root *::before,
+#ai-mentor-widget.wam-root *::after { box-sizing: border-box; }
+
+.wam-root button,
+.wam-root input { font-family: inherit; margin: 0; }
+
+/* ─── Toggle button ─── */
+.wam-root .wam-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 52px; padding: 0 20px 0 16px;
+  border: 0; border-radius: 999px;
+  background: linear-gradient(135deg, #7C3AED, #5B21B6);
+  color: #fff;
+  font-size: 15px; font-weight: 800; line-height: 1;
+  box-shadow: 0 8px 28px rgba(124, 58, 237, 0.45);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.wam-root .wam-toggle:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(124, 58, 237, 0.6); }
+.wam-root .wam-toggle:focus-visible { outline: 3px solid #A78BFA; outline-offset: 3px; }
+.wam-root .wam-toggle-icon { font-size: 22px; line-height: 1; }
+.wam-root.wam-open .wam-toggle { background: linear-gradient(135deg, #5B21B6, #4C1D95); }
+
+/* lesson pages: icon only, so it doesn't cover the lesson's buttons */
+.wam-root.wam-compact .wam-toggle { width: 52px; padding: 0; }
+.wam-root.wam-compact .wam-toggle-label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ─── Panel ─── */
+.wam-root .wam-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 84px;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  width: 380px;
+  max-width: calc(100vw - 40px);
+  height: min(600px, calc(100vh - 110px));
+  height: min(600px, calc(100dvh - 110px));
+  display: flex; flex-direction: column;
+  background: #0D0D1A;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(124, 58, 237, 0.18);
+  overflow: hidden;
+  animation: wam-in 0.18s ease-out;
+}
+.wam-root .wam-panel[hidden] { display: none; }
+@keyframes wam-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* header */
+.wam-root .wam-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 12px 12px 14px;
+  background: #1A1A38;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+.wam-root .wam-head-avatar {
+  width: 40px; height: 40px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; border-radius: 50%;
+  background: linear-gradient(135deg, #7C3AED, #A78BFA);
+}
+.wam-root .wam-head-info { flex: 1; min-width: 0; }
+.wam-root .wam-head-title { font-size: 16px; font-weight: 800; color: #fff; line-height: 1.25; }
+.wam-root .wam-head-status {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; color: #94A3B8; line-height: 1.35;
+}
+.wam-root .wam-dot { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: #10B981; }
+.wam-root .wam-icon-btn {
+  width: 34px; height: 34px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 10px;
+  background: transparent; color: #94A3B8;
+  font-size: 17px; font-weight: 700; line-height: 1;
+  cursor: pointer; transition: background 0.15s, color 0.15s;
+}
+.wam-root .wam-icon-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.wam-root .wam-icon-btn:focus-visible { outline: 2px solid #A78BFA; outline-offset: 1px; }
+
+/* messages */
+.wam-root .wam-msgs {
+  position: relative; /* offsetTop of messages is measured from here */
+  flex: 1; min-height: 0;
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 14px 12px;
+  display: flex; flex-direction: column; gap: 12px;
+  scrollbar-width: thin; scrollbar-color: rgba(167, 139, 250, 0.35) transparent;
+}
+.wam-root .wam-msg { display: flex; gap: 8px; align-items: flex-start; }
+.wam-root .wam-msg-user { justify-content: flex-end; }
+.wam-root .wam-avatar {
+  width: 28px; height: 28px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; border-radius: 50%;
+  background: #1A1A38; border: 1px solid rgba(167, 139, 250, 0.3);
+}
+.wam-root .wam-body { flex: 1; min-width: 0; }
+.wam-root .wam-bubble {
+  padding: 10px 12px;
+  font-size: 14.5px; line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.wam-root .wam-msg-bot .wam-bubble {
+  background: #1A1A38;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 4px 14px 14px 14px;
+  color: #E2E8F0;
+}
+.wam-root .wam-msg-user .wam-bubble {
+  max-width: 85%;
+  background: linear-gradient(135deg, #7C3AED, #6D28D9);
+  border-radius: 14px 14px 4px 14px;
+  color: #fff; font-weight: 600;
+  white-space: pre-wrap;
+}
+.wam-root .wam-bubble strong { color: #fff; font-weight: 800; }
+.wam-root .wam-ic {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  padding: 1px 5px; border-radius: 5px;
+  background: rgba(124, 58, 237, 0.2); color: #C4B5FD;
+}
+
+/* code blocks */
+.wam-root .wam-code {
+  margin-top: 10px;
+  background: #0A0A16;
+  border: 1px solid rgba(167, 139, 250, 0.18);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.wam-root .wam-copy {
+  display: block; margin: 6px 6px 0 auto;
+  padding: 3px 9px;
+  border: 1px solid rgba(167, 139, 250, 0.3); border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04); color: #A78BFA;
+  font-size: 11.5px; font-weight: 700; line-height: 1.4;
+  cursor: pointer;
+}
+.wam-root .wam-copy:hover { background: rgba(124, 58, 237, 0.25); color: #fff; }
+.wam-root .wam-copy:focus-visible { outline: 2px solid #A78BFA; outline-offset: 1px; }
+.wam-root .wam-pre {
+  margin: 0; padding: 8px 12px 12px;
+  overflow-x: auto;
+  background: transparent; border: 0;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; line-height: 1.55; color: #E2E8F0;
+  white-space: pre; tab-size: 2;
+}
+.wam-root .wam-pre code { font: inherit; color: inherit; background: none; padding: 0; }
+
+/* links under an answer */
+.wam-root .wam-more {
+  display: block; margin-top: 10px;
+  color: #A78BFA; font-size: 13.5px; font-weight: 700;
+  text-decoration: none;
+}
+.wam-root .wam-more:hover { color: #C4B5FD; text-decoration: underline; }
+.wam-root .wam-more:focus-visible { outline: 2px solid #A78BFA; outline-offset: 2px; border-radius: 4px; }
+.wam-root .wam-page {
+  display: inline-block;
+  padding: 6px 12px; border-radius: 10px;
+  background: rgba(124, 58, 237, 0.16); border: 1px solid rgba(167, 139, 250, 0.3);
+}
+.wam-root .wam-page:hover { text-decoration: none; background: rgba(124, 58, 237, 0.3); color: #fff; }
+
+/* chips */
+.wam-root .wam-note { margin: 10px 0 6px; font-size: 12.5px; font-weight: 700; color: #94A3B8; }
+.wam-root .wam-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.wam-root .wam-chip {
+  padding: 6px 12px;
+  border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 999px;
+  background: rgba(124, 58, 237, 0.1); color: #E2E8F0;
+  font-size: 13px; font-weight: 700; line-height: 1.35; text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.wam-root .wam-chip-q { border-radius: 12px; }
+.wam-root .wam-chip:hover { background: rgba(124, 58, 237, 0.28); border-color: #A78BFA; color: #fff; }
+.wam-root .wam-chip:focus-visible { outline: 2px solid #A78BFA; outline-offset: 2px; }
+
+/* topics bar */
+.wam-root .wam-topics {
+  display: flex; gap: 6px;
+  padding: 8px 12px;
+  overflow-x: auto; scrollbar-width: none;
+  background: #13132B;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+.wam-root .wam-topics::-webkit-scrollbar { display: none; }
+.wam-root .wam-topics .wam-chip { white-space: nowrap; flex-shrink: 0; }
+
+/* input */
+.wam-root .wam-form {
+  display: flex; gap: 8px;
+  padding: 4px 12px 12px;
+  background: #13132B;
+  flex-shrink: 0;
+}
+.wam-root .wam-input {
+  flex: 1; min-width: 0; height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px;
+  background: #0D0D1A; color: #E2E8F0;
+  font-size: 16px; /* 16px keeps iOS from zooming in on focus */
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.wam-root .wam-input::placeholder { color: #64748B; opacity: 1; }
+.wam-root .wam-input:focus { border-color: #7C3AED; box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25); }
+.wam-root .wam-send {
+  width: 44px; height: 44px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 12px;
+  background: linear-gradient(135deg, #7C3AED, #5B21B6); color: #fff;
+  font-size: 17px; line-height: 1;
+  cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+}
+.wam-root .wam-send:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(124, 58, 237, 0.45); }
+.wam-root .wam-send:focus-visible { outline: 2px solid #A78BFA; outline-offset: 2px; }
+
+/* ─── Phones: full-width bottom sheet ─── */
+@media (max-width: 480px) {
+  #ai-mentor-widget.wam-root {
+    right: 14px;
+    bottom: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  .wam-root .wam-toggle { height: 48px; padding: 0 16px 0 13px; font-size: 14px; }
+  .wam-root.wam-compact .wam-toggle { width: 48px; padding: 0; }
+  .wam-root.wam-open .wam-toggle { display: none; }
+  .wam-root .wam-panel {
+    left: 0; right: 0; bottom: 0;
+    width: 100%; max-width: none;
+    height: 85vh;
+    height: 85dvh;
+    border-radius: 18px 18px 0 0;
+    border-bottom: 0;
+  }
+  .wam-root .wam-form { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wam-root .wam-panel { animation: none; }
+  .wam-root .wam-toggle, .wam-root .wam-send, .wam-root .wam-chip { transition: none; }
+}
+
+@media print {
+  #ai-mentor-widget { display: none !important; }
+}
