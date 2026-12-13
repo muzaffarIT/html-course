@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Урок 6: Массивы и объекты JS — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Кабинет</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:81%"></div></div>
+  <span class="lesson-progress-label">17 / 21</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge js" style="background:rgba(245,158,11,0.2);color:#FCD34D">⚡ JavaScript</div>
+    <h1>Урок 6: Массивы и объекты</h1>
+    <div class="lesson-meta">
+      <span>⏱ 40–45 минут</span><span>📝 10 вопросов</span><span>🔢 Урок 6 из 7</span>
+    </div>
+    <div class="lang-uz" style="display:none;background:rgba(245,158,11,0.1);border-left:3px solid #f59e0b;padding:1rem;border-radius:8px;margin-top:1rem">
+      <strong>🇺🇿:</strong> Bu darsda JavaScript massivlari (arrays) va ob'ektlari (objects) haqida o'rganamiz — ma'lumotlarni saqlash va boshqarishning asosiy usullari.
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📦 Массивы (Arrays)</h2>
+    <p><strong>Массив</strong> — это упорядоченный список значений. Как список покупок или список учеников в классе.</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📦 Массивы</span><button class="copy-btn">📋 Копировать</button></div>
+      <pre><code>// Создание массива
+let fruits = ['яблоко', 'банан', 'апельсин'];
+let numbers = [1, 2, 3, 4, 5];
+let mixed = ['привет', 42, true, null];
+
+// Доступ по индексу (начиная с 0!)
+console.log(fruits[0]);  // 'яблоко'
+console.log(fruits[1]);  // 'банан'
+console.log(fruits[2]);  // 'апельсин'
+
+// Длина массива
+console.log(fruits.length);  // 3
+
+// Добавление элементов
+fruits.push('манго');        // В конец
+fruits.unshift('клубника');  // В начало
+
+// Удаление
+fruits.pop();    // Удалить последний
+fruits.shift();  // Удалить первый
+
+// Цикл по массиву
+fruits.forEach(function(fruit) {
+  console.log('Фрукт: ' + fruit);
+});</code></pre>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🗂️ Объекты (Objects)</h2>
+    <p><strong>Объект</strong> — это набор пар "ключ: значение". Как анкета с полями имя, возраст, город.</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🗂️ Объекты</span><button class="copy-btn">📋 Копировать</button></div>
+      <pre><code>// Создание объекта
+let student = {
+  name: 'Алишер',
+  age: 12,
+  grade: '6 класс',
+  city: 'Ташкент',
+  isActive: true
+};
+
+// Доступ к свойствам
+console.log(student.name);      // 'Алишер'
+console.log(student['age']);    // 12 (другой способ)
+
+// Изменение свойств
+student.age = 13;
+student.city = 'Самарканд';
+
+// Добавление нового свойства
+student.email = 'alisher@mail.com';
+
+// Перебор всех свойств
+for (let key in student) {
+  console.log(key + ': ' + student[key]);
+}
+
+// Методы объекта
+let person = {
+  name: 'Алишер',
+  greet() {
+    return 'Привет, я ' + this.name + '!';
+  }
+};
+console.log(person.greet());  // 'Привет, я Алишер!'</code></pre>
+    </div>
+    <div class="info-box">💡 <code>this</code> внутри метода объекта указывает на сам объект. Это позволяет обращаться к другим свойствам!</div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header">
+      <h3>🚀 Попробуй массивы и объекты!</h3>
+      <button class="run-btn">▶ Запустить</button>
+    </div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  body { background:#0f172a; color:#e2e8f0; font-family:Arial; padding:20px; }
+  h1 { color:#fcd34d; }
+  .card { background:#1e293b; border-radius:10px; padding:15px; margin:15px 0; }
+  h2 { color:#f59e0b; margin-bottom:10px; }
+  .student-card { border:2px solid #f59e0b; }
+  .info { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .field { background:#0f172a; padding:10px; border-radius:6px; }
+  .label { color:#94a3b8; font-size:.8rem; }
+  .value { color:white; font-weight:bold; }
+  .list { list-style:none; padding:0; }
+  .list li { background:#0f172a; padding:8px 12px; border-radius:6px; margin:5px 0; display:flex; align-items:center; gap:10px; }
+  .list li::before { content:'✅'; }
+  button { background:#f59e0b; color:#0f172a; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; font-weight:bold; margin:5px; }
+  button:hover { background:#fcd34d; }
+  #output { background:#0f172a; padding:10px; border-radius:6px; min-height:40px; color:#10b981; font-family:monospace; }
+</style></head>
+<body>
+  <h1>📚 Список класса</h1>
+
+  <!-- Объект студента -->
+  <div class="card student-card">
+    <h2>👤 Профиль студента</h2>
+    <div class="info" id="studentInfo"></div>
+  </div>
+
+  <!-- Массив навыков -->
+  <div class="card">
+    <h2>🚀 Мои навыки</h2>
+    <ul class="list" id="skillsList"></ul>
+    <button onclick="addSkill()">➕ Добавить навык</button>
+    <button onclick="removeSkill()">➖ Удалить последний</button>
+  </div>
+
+  <div id="output">Нажми кнопки выше...</div>
+
+  <script>
+    // Объект
+    const student = {
+      name: 'Алишер Каримов',
+      age: 12,
+      grade: '6 класс',
+      city: 'Ташкент',
+      email: 'alisher@mail.com'
+    };
+
+    // Отображаем объект
+    const info = document.getElementById('studentInfo');
+    for (let key in student) {
+      info.innerHTML += `<div class="field"><div class="label">${key}</div><div class="value">${student[key]}</div></div>`;
+    }
+
+    // Массив навыков
+    let skills = ['HTML', 'CSS', 'JavaScript', 'Git'];
+
+    function renderSkills() {
+      const list = document.getElementById('skillsList');
+      list.innerHTML = skills.map(s => `<li>${s}</li>`).join('');
+    }
+    renderSkills();
+
+    function addSkill() {
+      const newSkill = prompt('Новый навык:');
+      if (newSkill) {
+        skills.push(newSkill);
+        renderSkills();
+        document.getElementById('output').textContent = `✅ Добавлено: ${newSkill}. Всего: ${skills.length}`;
+      }
+    }
+
+    function removeSkill() {
+      const removed = skills.pop();
+      renderSkills();
+      document.getElementById('output').textContent = `❌ Удалено: ${removed}. Осталось: ${skills.length}`;
+    }
+  </script>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Добавляй и удаляй навыки, исследуй массивы и объекты!</div>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 Тест по уроку</h2>
+    <p class="quiz-subtitle">Минимум 60% для прохождения.</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. Как создать массив в JavaScript?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a"><input type="radio" name="q1">let arr = {1, 2, 3}</label>
+      <label class="quiz-option" data-q="q1" data-v="b"><input type="radio" name="q1">let arr = [1, 2, 3]</label>
+      <label class="quiz-option" data-q="q1" data-v="c"><input type="radio" name="q1">let arr = (1, 2, 3)</label>
+      <label class="quiz-option" data-q="q1" data-v="d"><input type="radio" name="q1">let arr = array(1, 2, 3)</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. Какой индекс у первого элемента массива?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a"><input type="radio" name="q2">1</label>
+      <label class="quiz-option" data-q="q2" data-v="b"><input type="radio" name="q2">0</label>
+      <label class="quiz-option" data-q="q2" data-v="c"><input type="radio" name="q2">-1</label>
+      <label class="quiz-option" data-q="q2" data-v="d"><input type="radio" name="q2">first</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. Метод push() добавляет элемент...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a"><input type="radio" name="q3">В начало массива</label>
+      <label class="quiz-option" data-q="q3" data-v="b"><input type="radio" name="q3">В конец массива</label>
+      <label class="quiz-option" data-q="q3" data-v="c"><input type="radio" name="q3">В середину</label>
+      <label class="quiz-option" data-q="q3" data-v="d"><input type="radio" name="q3">Удаляет элемент</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. Как создать объект в JavaScript?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a"><input type="radio" name="q4">let obj = [name: 'Ali']</label>
+      <label class="quiz-option" data-q="q4" data-v="b"><input type="radio" name="q4">let obj = {name: 'Ali'}</label>
+      <label class="quiz-option" data-q="q4" data-v="c"><input type="radio" name="q4">let obj = (name: 'Ali')</label>
+      <label class="quiz-option" data-q="q4" data-v="d"><input type="radio" name="q4">let obj = new Object['Ali']</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. Как получить свойство name объекта student?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a"><input type="radio" name="q5">student(name)</label>
+      <label class="quiz-option" data-q="q5" data-v="b"><input type="radio" name="q5">student.name или student['name']</label>
+      <label class="quiz-option" data-q="q5" data-v="c"><input type="radio" name="q5">get(student.name)</label>
+      <label class="quiz-option" data-q="q5" data-v="d"><input type="radio" name="q5">student[name]</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. Метод pop() в массиве...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a"><input type="radio" name="q6">Добавляет в конец</label>
+      <label class="quiz-option" data-q="q6" data-v="b"><input type="radio" name="q6">Удаляет первый элемент</label>
+      <label class="quiz-option" data-q="q6" data-v="c"><input type="radio" name="q6">Удаляет последний элемент</label>
+      <label class="quiz-option" data-q="q6" data-v="d"><input type="radio" name="q6">Очищает массив</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. forEach() перебирает...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a"><input type="radio" name="q7">Только числа</label>
+      <label class="quiz-option" data-q="q7" data-v="b"><input type="radio" name="q7">Каждый элемент массива</label>
+      <label class="quiz-option" data-q="q7" data-v="c"><input type="radio" name="q7">Только строки</label>
+      <label class="quiz-option" data-q="q7" data-v="d"><input type="radio" name="q7">Свойства объекта</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. Что такое this внутри метода объекта?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a"><input type="radio" name="q8">Глобальная переменная</label>
+      <label class="quiz-option" data-q="q8" data-v="b"><input type="radio" name="q8">Ссылка на сам объект</label>
+      <label class="quiz-option" data-q="q8" data-v="c"><input type="radio" name="q8">Массив</label>
+      <label class="quiz-option" data-q="q8" data-v="d"><input type="radio" name="q8">Функция</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. arr.length возвращает...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a"><input type="radio" name="q9">Последний элемент</label>
+      <label class="quiz-option" data-q="q9" data-v="b"><input type="radio" name="q9">Количество элементов</label>
+      <label class="quiz-option" data-q="q9" data-v="c"><input type="radio" name="q9">Первый элемент</label>
+      <label class="quiz-option" data-q="q9" data-v="d"><input type="radio" name="q9">Индекс</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. for...in перебирает...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a"><input type="radio" name="q10">Элементы массива</label>
+      <label class="quiz-option" data-q="q10" data-v="b"><input type="radio" name="q10">Ключи объекта</label>
+      <label class="quiz-option" data-q="q10" data-v="c"><input type="radio" name="q10">Числа от 0 до N</label>
+      <label class="quiz-option" data-q="q10" data-v="d"><input type="radio" name="q10">Только строки</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Проверить ответы</button>
+    <div class="quiz-result"><div class="quiz-score" id="score"></div><div class="quiz-feedback" id="feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <a href="5-practice-calc.html" class="lesson-back-btn">← Предыдущий</a>
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Завершить урок</button>
+    <a href="7-js-project.html" class="lesson-next-btn">Следующий →</a>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script src="../../assets/js/i18n.js"></script>
+<script>
+  initLessonProgress(17, 21);
+  initQuiz({ q1:'b', q2:'b', q3:'b', q4:'b', q5:'b', q6:'c', q7:'b', q8:'b', q9:'b', q10:'b' });
+  initCompleteButton('js-6', '7-js-project.html');
+  document.addEventListener('DOMContentLoaded', () => {
+    function updateLangBlocks() {
+      const lang = localStorage.getItem('wa_lang') || 'ru';
+      document.querySelectorAll('.lang-uz').forEach(el => { el.style.display = lang === 'uz' ? 'block' : 'none'; });
+    }
+    updateLangBlocks();
+  });
+</script>
+</body>
+</html>

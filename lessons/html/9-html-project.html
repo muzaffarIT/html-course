@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Урок 9: Финальный проект HTML — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+</head>
+<body class="lesson-page">
+
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Кабинет</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:45%"></div></div>
+  <span class="lesson-progress-label">9 / 21</span>
+</div>
+
+<div class="lesson-content">
+
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge html">🌐 HTML</div>
+    <h1>Урок 9: Финальный проект — Личный сайт на HTML</h1>
+    <div class="lesson-meta">
+      <span>⏱ 50–60 минут</span>
+      <span>📝 10 вопросов</span>
+      <span>🔢 Урок 9 из 9</span>
+    </div>
+    <div class="lang-uz" style="display:none;background:rgba(99,102,241,0.1);border-left:3px solid #6366f1;padding:1rem;border-radius:8px;margin-top:1rem">
+      <strong>🇺🇿 O'zbek tilida:</strong> Bu oxirgi HTML darsi! Biz to'liq shaxsiy veb-sayt quramiz — sarlavha, rasm, jadval va formalar bilan.
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="theory-block">
+    <h2>🎯 Что мы построим?</h2>
+    <p>В этом финальном уроке мы создадим <strong>полноценный личный сайт</strong>, используя всё, что изучили в курсе HTML:</p>
+    <ul>
+      <li>✅ Структура страницы (DOCTYPE, html, head, body)</li>
+      <li>✅ Заголовки и текст (h1-h6, p, strong, em)</li>
+      <li>✅ Ссылки и изображения (a, img)</li>
+      <li>✅ Списки и таблицы (ul, ol, table)</li>
+      <li>✅ Формы (form, input, button)</li>
+      <li>✅ Семантическая разметка (header, main, footer, nav)</li>
+      <li>✅ Медиа (audio/video, iframe)</li>
+    </ul>
+    <div class="success-box">🏆 <strong>Поздравляем!</strong> После этого урока ты получишь сертификат HTML-разработчика!</div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="theory-block">
+    <h2>🗺️ Структура нашего сайта</h2>
+    <p>Наш личный сайт будет состоять из нескольких секций:</p>
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="code-block-title">📋 Структура страницы</span>
+        <button class="copy-btn">📋 Копировать</button>
+      </div>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Мой личный сайт&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- 1. Шапка с навигацией --&gt;
+  &lt;header&gt;
+    &lt;nav&gt;
+      &lt;a href="#about"&gt;Обо мне&lt;/a&gt;
+      &lt;a href="#skills"&gt;Навыки&lt;/a&gt;
+      &lt;a href="#contact"&gt;Контакты&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  
+  &lt;!-- 2. Главный контент --&gt;
+  &lt;main&gt;
+    &lt;section id="about"&gt;...&lt;/section&gt;
+    &lt;section id="skills"&gt;...&lt;/section&gt;
+    &lt;section id="contact"&gt;...&lt;/section&gt;
+  &lt;/main&gt;
+  
+  &lt;!-- 3. Подвал --&gt;
+  &lt;footer&gt;
+    &lt;p&gt;© 2025 Мой сайт&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="theory-block">
+    <h2>💡 Секция "Обо мне"</h2>
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="code-block-title">👤 Секция обо мне</span>
+        <button class="copy-btn">📋 Копировать</button>
+      </div>
+      <pre><code>&lt;section id="about"&gt;
+  &lt;h1&gt;Привет! Меня зовут Алишер 👋&lt;/h1&gt;
+  &lt;img src="photo.jpg" alt="Моё фото" width="150"&gt;
+  &lt;p&gt;Я учусь в &lt;strong&gt;5 классе&lt;/strong&gt; школы №15 в Ташкенте.&lt;/p&gt;
+  &lt;p&gt;Мои интересы: &lt;em&gt;программирование&lt;/em&gt;, роботы и математика.&lt;/p&gt;
+  
+  &lt;h2&gt;Мои любимые предметы:&lt;/h2&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Математика&lt;/li&gt;
+    &lt;li&gt;Информатика&lt;/li&gt;
+    &lt;li&gt;Физика&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/section&gt;</code></pre>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="theory-block">
+    <h2>📊 Таблица навыков</h2>
+    <div class="code-block">
+      <div class="code-block-header">
+        <span class="code-block-title">📊 Таблица навыков</span>
+        <button class="copy-btn">📋 Копировать</button>
+      </div>
+      <pre><code>&lt;section id="skills"&gt;
+  &lt;h2&gt;🚀 Мои навыки&lt;/h2&gt;
+  &lt;table border="1" style="border-collapse:collapse; width:100%"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th&gt;Навык&lt;/th&gt;
+        &lt;th&gt;Уровень&lt;/th&gt;
+        &lt;th&gt;Статус&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;HTML&lt;/td&gt;
+        &lt;td&gt;⭐⭐⭐⭐⭐&lt;/td&gt;
+        &lt;td&gt;✅ Завершено&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;CSS&lt;/td&gt;
+        &lt;td&gt;⭐⭐⭐⭐&lt;/td&gt;
+        &lt;td&gt;📚 Изучаю&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;td&gt;JavaScript&lt;/td&gt;
+        &lt;td&gt;⭐⭐⭐&lt;/td&gt;
+        &lt;td&gt;🔜 Скоро&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/section&gt;</code></pre>
+    </div>
+  </div>
+
+  <!-- LIVE EDITOR -->
+  <div class="editor-section">
+    <div class="editor-header">
+      <h3>🚀 Создай свой личный сайт!</h3>
+      <button class="run-btn">▶ Запустить</button>
+    </div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мой личный сайт</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; }
+    header { background: #1e293b; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+    header h2 { color: #a78bfa; font-size: 1.2rem; }
+    nav a { color: #94a3b8; text-decoration: none; margin-left: 15px; }
+    nav a:hover { color: #a78bfa; }
+    main { padding: 30px 20px; max-width: 600px; margin: 0 auto; }
+    h1 { font-size: 2rem; color: #a78bfa; margin-bottom: 15px; }
+    .avatar { width: 80px; height: 80px; background: linear-gradient(135deg,#a78bfa,#f59e0b); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 15px; }
+    p { color: #94a3b8; margin-bottom: 10px; line-height: 1.6; }
+    h2 { color: #60a5fa; margin: 20px 0 10px; }
+    ul, ol { padding-left: 20px; color: #94a3b8; }
+    li { margin: 5px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th { background: #1e293b; color: #a78bfa; padding: 8px; text-align: left; }
+    td { padding: 8px; border-bottom: 1px solid #1e293b; }
+    .contact-form { background: #1e293b; padding: 20px; border-radius: 10px; margin-top: 20px; }
+    input, textarea { width: 100%; background: #0f172a; border: 1px solid #334155; color: white; padding: 10px; border-radius: 6px; margin: 5px 0 10px; }
+    button { background: #a78bfa; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; width: 100%; }
+    footer { background: #1e293b; text-align: center; padding: 15px; color: #64748b; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>🚀 Мой сайт</h2>
+    <nav>
+      <a href="#about">Обо мне</a>
+      <a href="#skills">Навыки</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="avatar">😊</div>
+      <h1>Привет! Меня зовут Алишер 👋</h1>
+      <p>Я учусь в <strong>5 классе</strong> и мечтаю стать программистом!</p>
+      <p>Мои интересы: <em>программирование</em>, роботы и математика.</p>
+
+      <h2>📚 Любимые предметы:</h2>
+      <ol>
+        <li>Математика</li>
+        <li>Информатика</li>
+        <li>Физика</li>
+      </ol>
+    </section>
+
+    <section id="skills">
+      <h2>🚀 Мои навыки</h2>
+      <table>
+        <tr><th>Навык</th><th>Уровень</th><th>Статус</th></tr>
+        <tr><td>HTML</td><td>⭐⭐⭐⭐⭐</td><td>✅</td></tr>
+        <tr><td>CSS</td><td>⭐⭐⭐</td><td>📚</td></tr>
+        <tr><td>JavaScript</td><td>⭐⭐</td><td>🔜</td></tr>
+      </table>
+    </section>
+
+    <section id="contact">
+      <h2>📬 Связаться со мной</h2>
+      <div class="contact-form">
+        <input type="text" placeholder="Твоё имя">
+        <input type="email" placeholder="Email">
+        <textarea rows="3" placeholder="Твоё сообщение..."></textarea>
+        <button>📨 Отправить</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Алишер | Создано на WebAcademy 🚀</p>
+  </footer>
+</body>
+</html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Замени имя и данные на свои. Создай полноценный личный сайт!</div>
+  </div>
+
+  <!-- EXERCISE -->
+  <div class="exercise-section">
+    <h2>📝 Финальное задание</h2>
+    <p>Создай свой полноценный личный сайт, используя всё что изучил:</p>
+    <ul class="exercise-tasks">
+      <li><span class="task-num">1</span>Добавь header с навигацией и footer</li>
+      <li><span class="task-num">2</span>Напиши секцию "Обо мне" с реальной информацией о себе</li>
+      <li><span class="task-num">3</span>Создай таблицу навыков или достижений</li>
+      <li><span class="task-num">4</span>Добавь форму обратной связи</li>
+      <li><span class="task-num">5</span>Используй семантические теги: &lt;header&gt;, &lt;main&gt;, &lt;section&gt;, &lt;footer&gt;</li>
+    </ul>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-section">
+    <h2>🧠 Финальный тест по HTML</h2>
+    <p class="quiz-subtitle">Проверка всех знаний HTML. Нужно набрать минимум 60%.</p>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">1. Какой тег является основным контейнером всего контента страницы?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q1" data-v="a"><input type="radio" name="q1">&lt;html&gt;</label>
+        <label class="quiz-option" data-q="q1" data-v="b"><input type="radio" name="q1">&lt;main&gt;</label>
+        <label class="quiz-option" data-q="q1" data-v="c"><input type="radio" name="q1">&lt;body&gt;</label>
+        <label class="quiz-option" data-q="q1" data-v="d"><input type="radio" name="q1">&lt;content&gt;</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">2. Какой тег создаёт нумерованный список?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q2" data-v="a"><input type="radio" name="q2">&lt;ul&gt;</label>
+        <label class="quiz-option" data-q="q2" data-v="b"><input type="radio" name="q2">&lt;nl&gt;</label>
+        <label class="quiz-option" data-q="q2" data-v="c"><input type="radio" name="q2">&lt;ol&gt;</label>
+        <label class="quiz-option" data-q="q2" data-v="d"><input type="radio" name="q2">&lt;list&gt;</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">3. Как добавить картинку в HTML?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q3" data-v="a"><input type="radio" name="q3">&lt;picture src="img.jpg"&gt;</label>
+        <label class="quiz-option" data-q="q3" data-v="b"><input type="radio" name="q3">&lt;img src="img.jpg" alt="..."&gt;</label>
+        <label class="quiz-option" data-q="q3" data-v="c"><input type="radio" name="q3">&lt;image href="img.jpg"&gt;</label>
+        <label class="quiz-option" data-q="q3" data-v="d"><input type="radio" name="q3">&lt;photo src="img.jpg"&gt;</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">4. Какой тег используется для шапки сайта?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q4" data-v="a"><input type="radio" name="q4">&lt;top&gt;</label>
+        <label class="quiz-option" data-q="q4" data-v="b"><input type="radio" name="q4">&lt;head&gt;</label>
+        <label class="quiz-option" data-q="q4" data-v="c"><input type="radio" name="q4">&lt;header&gt;</label>
+        <label class="quiz-option" data-q="q4" data-v="d"><input type="radio" name="q4">&lt;banner&gt;</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">5. Тег &lt;a href="..."&gt; создаёт...</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q5" data-v="a"><input type="radio" name="q5">Картинку</label>
+        <label class="quiz-option" data-q="q5" data-v="b"><input type="radio" name="q5">Ссылку</label>
+        <label class="quiz-option" data-q="q5" data-v="c"><input type="radio" name="q5">Кнопку</label>
+        <label class="quiz-option" data-q="q5" data-v="d"><input type="radio" name="q5">Форму</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">6. Какой атрибут обязателен для тега &lt;img&gt;?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q6" data-v="a"><input type="radio" name="q6">width</label>
+        <label class="quiz-option" data-q="q6" data-v="b"><input type="radio" name="q6">alt</label>
+        <label class="quiz-option" data-q="q6" data-v="c"><input type="radio" name="q6">title</label>
+        <label class="quiz-option" data-q="q6" data-v="d"><input type="radio" name="q6">border</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">7. Какой тег обозначает навигационное меню?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q7" data-v="a"><input type="radio" name="q7">&lt;menu&gt;</label>
+        <label class="quiz-option" data-q="q7" data-v="b"><input type="radio" name="q7">&lt;navbar&gt;</label>
+        <label class="quiz-option" data-q="q7" data-v="c"><input type="radio" name="q7">&lt;nav&gt;</label>
+        <label class="quiz-option" data-q="q7" data-v="d"><input type="radio" name="q7">&lt;navigation&gt;</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">8. Тег &lt;table&gt; используется для...</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q8" data-v="a"><input type="radio" name="q8">Создания таблиц данных</label>
+        <label class="quiz-option" data-q="q8" data-v="b"><input type="radio" name="q8">Вставки изображений</label>
+        <label class="quiz-option" data-q="q8" data-v="c"><input type="radio" name="q8">Создания форм</label>
+        <label class="quiz-option" data-q="q8" data-v="d"><input type="radio" name="q8">Добавления видео</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">9. Что такое DOCTYPE?</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q9" data-v="a"><input type="radio" name="q9">Название документа</label>
+        <label class="quiz-option" data-q="q9" data-v="b"><input type="radio" name="q9">Объявление типа документа для браузера</label>
+        <label class="quiz-option" data-q="q9" data-v="c"><input type="radio" name="q9">Язык страницы</label>
+        <label class="quiz-option" data-q="q9" data-v="d"><input type="radio" name="q9">Кодировка страницы</label>
+      </div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-q-text">10. Тег &lt;footer&gt; используется для...</div>
+      <div class="quiz-options">
+        <label class="quiz-option" data-q="q10" data-v="a"><input type="radio" name="q10">Шапки страницы</label>
+        <label class="quiz-option" data-q="q10" data-v="b"><input type="radio" name="q10">Основного контента</label>
+        <label class="quiz-option" data-q="q10" data-v="c"><input type="radio" name="q10">Подвала страницы</label>
+        <label class="quiz-option" data-q="q10" data-v="d"><input type="radio" name="q10">Навигации</label>
+      </div>
+    </div>
+
+    <button class="quiz-submit-btn">✅ Проверить ответы</button>
+    <div class="quiz-result">
+      <div class="quiz-score" id="score"></div>
+      <div class="quiz-feedback" id="feedback"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER NAV -->
+  <div class="lesson-footer-nav">
+    <a href="8-html5-media.html" class="lesson-back-btn">← Предыдущий урок</a>
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Завершить HTML курс 🏆</button>
+    <a href="../../lessons/css/1-intro.html" class="lesson-next-btn">Перейти к CSS →</a>
+  </div>
+
+</div>
+
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script src="../../assets/js/i18n.js"></script>
+<script>
+  initLessonProgress(9, 21);
+  initQuiz({ q1:'c', q2:'c', q3:'b', q4:'c', q5:'b', q6:'b', q7:'c', q8:'a', q9:'b', q10:'c' });
+  initCompleteButton('html-9', '../../lessons/css/1-intro.html');
+
+  document.addEventListener('DOMContentLoaded', () => {
+    function updateLangBlocks() {
+      const lang = localStorage.getItem('wa_lang') || 'ru';
+      document.querySelectorAll('.lang-uz').forEach(el => {
+        el.style.display = lang === 'uz' ? 'block' : 'none';
+      });
+    }
+    updateLangBlocks();
+    const origSetLang = i18n.setLang.bind(i18n);
+    i18n.setLang = function(lang) { origSetLang(lang); updateLangBlocks(); };
+  });
+</script>
+</body>
+</html>

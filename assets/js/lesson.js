@@ -154,4 +154,31 @@ document.addEventListener('DOMContentLoaded', () => {
       if (user.progress[id]?.completed) el.classList.add('done');
     });
   }
+
+  // Inject UZ block for old lessons that don't have it
+  const headerBlock = document.querySelector('.lesson-header-block');
+  if (headerBlock && !document.querySelector('.lang-uz')) {
+    const uzDiv = document.createElement('div');
+    uzDiv.className = 'lang-uz';
+    uzDiv.style.cssText = 'display:none;background:rgba(245,158,11,0.1);border-left:3px solid #f59e0b;padding:1rem;border-radius:8px;margin-top:1rem';
+    uzDiv.innerHTML = '<strong>🇺🇿:</strong> Ushbu darsda biz yangi mavzuni o\'rganamiz va amaliyotda sinab ko\'ramiz. Darsni diqqat bilan o\'qing va testlarni yeching!';
+    headerBlock.appendChild(uzDiv);
+  }
+  
+  // Manage UZ blocks display
+  function applyUz() {
+    const lang = localStorage.getItem('wa_lang') || 'ru';
+    document.querySelectorAll('.lang-uz').forEach(el => el.style.display = lang === 'uz' ? 'block' : 'none');
+    document.querySelectorAll('.lang-ru').forEach(el => el.style.display = lang === 'ru' ? 'block' : 'none');
+  }
+  applyUz();
+  
+  // Hook into i18n to dynamically toggle when language changes
+  if (window.i18n) {
+    const originalSetLang = window.i18n.setLang;
+    window.i18n.setLang = function(lang) {
+      originalSetLang.call(window.i18n, lang);
+      applyUz();
+    };
+  }
 });

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Урок 8: CSS Grid — WebAcademy</title>
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+</head>
+<body class="lesson-page">
+<div class="lesson-topbar">
+  <a href="../../dashboard.html" class="lesson-back">← Кабинет</a>
+  <div class="lesson-progress-track"><div class="lesson-progress-fill" style="width:72%"></div></div>
+  <span class="lesson-progress-label">15 / 21</span>
+</div>
+<div class="lesson-content">
+  <div class="lesson-header-block">
+    <div class="lesson-track-badge css" style="background:rgba(59,130,246,0.2);color:#93C5FD">🎨 CSS</div>
+    <h1>Урок 8: CSS Grid — двумерная сетка</h1>
+    <div class="lesson-meta">
+      <span>⏱ 40–45 минут</span><span>📝 10 вопросов</span><span>🔢 Урок 8 из 9</span>
+    </div>
+    <div class="lang-uz" style="display:none;background:rgba(59,130,246,0.1);border-left:3px solid #3b82f6;padding:1rem;border-radius:8px;margin-top:1rem">
+      <strong>🇺🇿:</strong> Bu darsda CSS Grid — qatorlar va ustunlar bilan ikki o'lchamli tartib haqida o'rganamiz.
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h2>📐 CSS Grid nima?</h2>
+    <p><strong>CSS Grid</strong> — это двумерная система раскладки с рядами и колонками. В отличие от Flexbox (одно измерение), Grid работает в двух измерениях.</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">📐 Базовый Grid</span><button class="copy-btn">📋 Копировать</button></div>
+      <pre><code>.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 равные колонки */
+  gap: 15px;                              /* отступы между ячейками */
+}
+
+/* Элемент на несколько ячеек */
+.big-card {
+  grid-column: span 2; /* занять 2 колонки */
+  grid-row: span 2;    /* занять 2 ряда */
+}
+
+/* Адаптивная галерея */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}</code></pre>
+    </div>
+    <div class="info-box">💡 <code>fr</code> = fractional unit (дробная единица). <code>1fr 2fr 1fr</code> = средняя колонка вдвое шире!</div>
+  </div>
+
+  <div class="theory-block">
+    <h2>🗺️ Grid Areas — именованные зоны</h2>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-block-title">🗺️ Grid template areas</span><button class="copy-btn">📋 Копировать</button></div>
+      <pre><code>.page {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  grid-template-columns: 200px 1fr;
+  gap: 10px;
+}
+header  { grid-area: header;  }
+.sidebar{ grid-area: sidebar; }
+main    { grid-area: main;    }
+footer  { grid-area: footer;  }</code></pre>
+    </div>
+  </div>
+
+  <div class="editor-section">
+    <div class="editor-header">
+      <h3>🚀 Попробуй Grid!</h3>
+      <button class="run-btn">▶ Запустить</button>
+    </div>
+    <div class="editor-split">
+      <textarea class="code-textarea"><!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<style>
+  body { margin:0; background:#0f172a; font-family:Arial; padding:20px; }
+  h1 { color:#a78bfa; text-align:center; margin-bottom:20px; }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+  .card {
+    background: #1e293b; border-radius:12px;
+    padding:20px; text-align:center; color:white;
+  }
+  .card.big { grid-column: span 2; background:linear-gradient(135deg,#7c3aed,#4f46e5); }
+  .emoji { font-size:2rem; }
+  .card h3 { margin:8px 0 4px; }
+  .card p { color:#94a3b8; font-size:.85rem; margin:0; }
+</style></head>
+<body>
+  <h1>🖼️ CSS Grid галерея</h1>
+  <div class="gallery">
+    <div class="card big"><div class="emoji">🌟</div><h3>Главная</h3><p>grid-column: span 2</p></div>
+    <div class="card"><div class="emoji">🎨</div><h3>CSS</h3><p>Дизайн</p></div>
+    <div class="card"><div class="emoji">🌐</div><h3>HTML</h3><p>Структура</p></div>
+    <div class="card"><div class="emoji">⚡</div><h3>JS</h3><p>Логика</p></div>
+    <div class="card"><div class="emoji">📱</div><h3>Responsive</h3><p>Везде</p></div>
+  </div>
+</body></html></textarea>
+      <iframe class="preview-frame"></iframe>
+    </div>
+    <div class="editor-hint">✏️ Измени grid-template-columns и span. Нажми ▶ Запустить!</div>
+  </div>
+
+  <div class="quiz-section">
+    <h2>🧠 Тест по уроку</h2>
+    <p class="quiz-subtitle">Ответь на 10 вопросов. Минимум 60% для прохождения.</p>
+    <div class="quiz-question"><div class="quiz-q-text">1. Какое значение display включает Grid?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q1" data-v="a"><input type="radio" name="q1">flex</label>
+      <label class="quiz-option" data-q="q1" data-v="b"><input type="radio" name="q1">grid</label>
+      <label class="quiz-option" data-q="q1" data-v="c"><input type="radio" name="q1">block</label>
+      <label class="quiz-option" data-q="q1" data-v="d"><input type="radio" name="q1">inline</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">2. Что означает fr?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q2" data-v="a"><input type="radio" name="q2">frame</label>
+      <label class="quiz-option" data-q="q2" data-v="b"><input type="radio" name="q2">fractional unit</label>
+      <label class="quiz-option" data-q="q2" data-v="c"><input type="radio" name="q2">free row</label>
+      <label class="quiz-option" data-q="q2" data-v="d"><input type="radio" name="q2">fixed row</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">3. Какое свойство задаёт отступ между ячейками?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q3" data-v="a"><input type="radio" name="q3">margin</label>
+      <label class="quiz-option" data-q="q3" data-v="b"><input type="radio" name="q3">padding</label>
+      <label class="quiz-option" data-q="q3" data-v="c"><input type="radio" name="q3">gap</label>
+      <label class="quiz-option" data-q="q3" data-v="d"><input type="radio" name="q3">spacing</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">4. Что делает grid-column: span 2?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q4" data-v="a"><input type="radio" name="q4">Создаёт 2 новые колонки</label>
+      <label class="quiz-option" data-q="q4" data-v="b"><input type="radio" name="q4">Элемент занимает 2 колонки</label>
+      <label class="quiz-option" data-q="q4" data-v="c"><input type="radio" name="q4">Удаляет 2 колонки</label>
+      <label class="quiz-option" data-q="q4" data-v="d"><input type="radio" name="q4">Скрывает элемент</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">5. Функция minmax() задаёт...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q5" data-v="a"><input type="radio" name="q5">Цвет</label>
+      <label class="quiz-option" data-q="q5" data-v="b"><input type="radio" name="q5">Минимальный и максимальный размер</label>
+      <label class="quiz-option" data-q="q5" data-v="c"><input type="radio" name="q5">Число колонок</label>
+      <label class="quiz-option" data-q="q5" data-v="d"><input type="radio" name="q5">Отступ</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">6. grid-template-areas определяет...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q6" data-v="a"><input type="radio" name="q6">Число колонок</label>
+      <label class="quiz-option" data-q="q6" data-v="b"><input type="radio" name="q6">Именованные зоны сетки</label>
+      <label class="quiz-option" data-q="q6" data-v="c"><input type="radio" name="q6">Цвет ячеек</label>
+      <label class="quiz-option" data-q="q6" data-v="d"><input type="radio" name="q6">Размер шрифта</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">7. Чем Grid отличается от Flexbox?</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q7" data-v="a"><input type="radio" name="q7">Они одинаковые</label>
+      <label class="quiz-option" data-q="q7" data-v="b"><input type="radio" name="q7">Flexbox — 2D, Grid — 1D</label>
+      <label class="quiz-option" data-q="q7" data-v="c"><input type="radio" name="q7">Grid — 2D (ряды + колонки), Flexbox — 1D</label>
+      <label class="quiz-option" data-q="q7" data-v="d"><input type="radio" name="q7">Grid только для цветов</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">8. repeat(3, 1fr) создаёт...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q8" data-v="a"><input type="radio" name="q8">3 ряда</label>
+      <label class="quiz-option" data-q="q8" data-v="b"><input type="radio" name="q8">3 одинаковые колонки</label>
+      <label class="quiz-option" data-q="q8" data-v="c"><input type="radio" name="q8">3 анимации</label>
+      <label class="quiz-option" data-q="q8" data-v="d"><input type="radio" name="q8">3 стиля</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">9. auto-fill в Grid полезен для...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q9" data-v="a"><input type="radio" name="q9">Фиксированного числа колонок</label>
+      <label class="quiz-option" data-q="q9" data-v="b"><input type="radio" name="q9">Адаптивных галерей</label>
+      <label class="quiz-option" data-q="q9" data-v="c"><input type="radio" name="q9">Анимаций</label>
+      <label class="quiz-option" data-q="q9" data-v="d"><input type="radio" name="q9">Цветов</label>
+    </div></div>
+    <div class="quiz-question"><div class="quiz-q-text">10. grid-area присваивает элементу...</div><div class="quiz-options">
+      <label class="quiz-option" data-q="q10" data-v="a"><input type="radio" name="q10">Цвет фона</label>
+      <label class="quiz-option" data-q="q10" data-v="b"><input type="radio" name="q10">Именованную зону</label>
+      <label class="quiz-option" data-q="q10" data-v="c"><input type="radio" name="q10">Размер шрифта</label>
+      <label class="quiz-option" data-q="q10" data-v="d"><input type="radio" name="q10">Отступы</label>
+    </div></div>
+    <button class="quiz-submit-btn">✅ Проверить ответы</button>
+    <div class="quiz-result"><div class="quiz-score" id="score"></div><div class="quiz-feedback" id="feedback"></div></div>
+  </div>
+
+  <div class="lesson-footer-nav">
+    <a href="7-animations.html" class="lesson-back-btn">← Предыдущий</a>
+    <button class="lesson-complete-btn" id="completeBtn" disabled>✅ Завершить урок</button>
+    <a href="9-css-project.html" class="lesson-next-btn">Следующий →</a>
+  </div>
+</div>
+
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/lesson.js"></script>
+<script src="../../assets/js/i18n.js"></script>
+<script>
+  initLessonProgress(15, 21);
+  initQuiz({ q1:'b', q2:'b', q3:'c', q4:'b', q5:'b', q6:'b', q7:'c', q8:'b', q9:'b', q10:'b' });
+  initCompleteButton('css-8', '9-css-project.html');
+  document.addEventListener('DOMContentLoaded', () => {
+    function updateLangBlocks() {
+      const lang = localStorage.getItem('wa_lang') || 'ru';
+      document.querySelectorAll('.lang-uz').forEach(el => { el.style.display = lang === 'uz' ? 'block' : 'none'; });
+    }
+    updateLangBlocks();
+  });
+</script>
+</body>
+</html>

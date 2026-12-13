@@ -18,22 +18,16 @@
     <div class="form-error" id="reg-error"></div>
 
     <form id="reg-form">
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">Имя *</label>
-          <input class="form-input" id="reg-first" type="text" placeholder="Алишер" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Фамилия *</label>
-          <input class="form-input" id="reg-last" type="text" placeholder="Каримов" required>
-        </div>
+      <div class="form-group">
+        <label class="form-label">Как тебя зовут? *</label>
+        <input class="form-input" id="reg-first" type="text" placeholder="Например, Алишер" required>
       </div>
       <div class="form-group">
-        <label class="form-label">Email *</label>
-        <input class="form-input" id="reg-email" type="email" placeholder="alisher@mail.com" required>
+        <label class="form-label">Email или логин *</label>
+        <input class="form-input" id="reg-email" type="text" placeholder="alisher123" required>
       </div>
       <div class="form-group">
-        <label class="form-label">Класс</label>
+        <label class="form-label">Какой у тебя класс?</label>
         <select class="form-input" id="reg-grade">
           <option value="">— Выбери класс —</option>
           <option>1 класс</option><option>2 класс</option><option>3 класс</option>
@@ -43,14 +37,10 @@
         </select>
       </div>
       <div class="form-group">
-        <label class="form-label">Пароль *</label>
+        <label class="form-label">Придумай пароль *</label>
         <input class="form-input" id="reg-pass" type="password" placeholder="Минимум 6 символов" required minlength="6">
       </div>
-      <div class="form-group">
-        <label class="form-label">Повтори пароль *</label>
-        <input class="form-input" id="reg-pass2" type="password" placeholder="Повтори пароль" required>
-      </div>
-      <button type="submit" class="btn btn-primary btn-full btn-lg">🚀 Зарегистрироваться</button>
+      <button type="submit" class="btn btn-primary btn-full btn-lg">🚀 Начать учиться!</button>
     </form>
 
     <p class="auth-switch">Уже есть аккаунт? <a href="login.html">Войти</a></p>
@@ -64,17 +54,14 @@ document.getElementById('reg-form').addEventListener('submit', function(e) {
   e.preventDefault();
   hideError('reg-error');
   const first = document.getElementById('reg-first').value.trim();
-  const last = document.getElementById('reg-last').value.trim();
   const email = document.getElementById('reg-email').value.trim();
   const grade = document.getElementById('reg-grade').value;
   const pass = document.getElementById('reg-pass').value;
-  const pass2 = document.getElementById('reg-pass2').value;
 
-  if (!first || !last) return showError('reg-error', 'Введи имя и фамилию');
-  if (pass !== pass2) return showError('reg-error', 'Пароли не совпадают');
+  if (!first) return showError('reg-error', 'Введи своё имя');
   if (pass.length < 6) return showError('reg-error', 'Пароль должен быть минимум 6 символов');
 
-  const result = WA.register(first + ' ' + last, email, pass, grade);
+  const result = WA.register(first, email, pass, grade);
   if (!result.ok) return showError('reg-error', result.msg);
   window.location.href = 'dashboard.html';
 });

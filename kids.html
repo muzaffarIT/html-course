@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WebAcademy Kids — платформы для детей 1-2 класса. Scratch, Code.org, Blockly и другие инструменты для начинающих программистов.">
+  <title>Для малышей (1-2 класс) — WebAcademy Kids</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* ── Kids Page Specific Styles ── */
+    .kids-hero {
+      background: linear-gradient(135deg, #1a0a2e 0%, #0a1628 50%, #0d2847 100%);
+      padding: 80px 20px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .kids-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(167,139,250,0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 30%, rgba(245,158,11,0.12) 0%, transparent 60%);
+    }
+    .kids-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(167,139,250,0.15);
+      border: 1px solid rgba(167,139,250,0.3);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      color: #C4B5FD;
+      margin-bottom: 24px;
+    }
+    .kids-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: white;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .kids-hero p {
+      font-size: 1.15rem;
+      color: #94A3B8;
+      max-width: 600px;
+      margin: 0 auto 36px;
+      position: relative;
+    }
+    .age-badges {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .age-badge {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 8px 20px;
+      border-radius: 30px;
+      color: white;
+      font-size: 0.95rem;
+    }
+    .age-badge.active {
+      background: linear-gradient(135deg, #7C3AED, #4F46E5);
+      border-color: transparent;
+    }
+
+    /* ── Platform Cards ── */
+    .platforms-section {
+      padding: 70px 20px;
+      background: var(--bg1);
+    }
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .platform-card {
+      background: var(--bg2);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+    .platform-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .platform-card-top {
+      padding: 28px 24px 20px;
+      position: relative;
+    }
+    .platform-logo {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .platform-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 6px;
+    }
+    .platform-age {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .age-primary { background: rgba(167,139,250,0.2); color: #C4B5FD; }
+    .age-beginner { background: rgba(16,185,129,0.2); color: #6EE7B7; }
+    .age-all { background: rgba(245,158,11,0.2); color: #FCD34D; }
+    .platform-desc {
+      color: #94A3B8;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .platform-features {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+    .platform-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #CBD5E1;
+      margin-bottom: 6px;
+    }
+    .platform-features li::before {
+      content: '✓';
+      color: #10B981;
+      font-weight: 700;
+    }
+    .platform-card-footer {
+      padding: 16px 24px 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      gap: 10px;
+    }
+    .platform-link {
+      flex: 1;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .platform-link-primary {
+      background: linear-gradient(135deg, #7C3AED, #4F46E5);
+      color: white;
+    }
+    .platform-link-primary:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+    }
+    .platform-link-secondary {
+      background: rgba(255,255,255,0.06);
+      color: #94A3B8;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .platform-link-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+    .platform-card .ribbon {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #0F172A;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* ── Tips Section ── */
+    .tips-section {
+      padding: 60px 20px;
+      background: var(--bg2);
+    }
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .tip-card {
+      background: var(--bg1);
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .tip-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+    .tip-card h3 { color: white; margin-bottom: 8px; font-size: 1.05rem; }
+    .tip-card p { color: #94A3B8; font-size: 0.9rem; line-height: 1.5; }
+
+    /* ── Uzbek content ── */
+    .lang-uz { display: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <span class="logo-icon">🚀</span>
+    <span>WebAcademy</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html#courses" class="hide-mobile" data-i18n="nav.courses">Курсы</a>
+    <a href="kids.html" class="hide-mobile" style="color:var(--primary)">👶 Малышам</a>
+    <a href="login.html" id="nav-login" class="hide-mobile" data-i18n="nav.login">Войти</a>
+    <a href="dashboard.html" id="nav-dash" style="display:none" class="btn btn-sm btn-secondary" data-i18n="nav.cabinet">Личный кабинет</a>
+    <a href="register.html" class="btn btn-sm btn-primary hide-mobile" data-i18n="nav.register">Начать бесплатно</a>
+  </div>
+  <button id="lang-toggle" onclick="i18n.setLang(i18n.lang==='ru'?'uz':'ru')" title="Switch language">
+    <span class="lang-flag">🇺🇿</span> UZ
+  </button>
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="nav-mobile-drawer" id="nav-mobile-drawer">
+  <div class="nav-drawer-inner">
+    <a href="index.html#courses">📚 Курсы</a>
+    <a href="kids.html" style="color:var(--primary)">👶 Малышам</a>
+    <div class="nav-drawer-divider"></div>
+    <button class="nav-drawer-lang" onclick="i18n.setLang(i18n.lang==='ru'?'uz':'ru')" id="drawer-lang">
+      <span class="lang-flag">🇺🇿</span>&nbsp;Переключить язык
+    </button>
+    <div class="nav-drawer-divider"></div>
+    <a href="login.html">🔑 Войти</a>
+    <a href="register.html" class="btn-primary">🚀 Начать бесплатно</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="kids-hero">
+  <div class="kids-hero-badge">🌈 Специально для маленьких гениев</div>
+  <h1>👶 Программирование<br>для <span class="gradient-text">малышей 1–2 класса</span></h1>
+  <p class="lang-ru">Блочное программирование, игры, анимации — начни с удовольствием! Никаких сложных текстов — только кубики, мышка и фантазия.</p>
+  <p class="lang-uz" style="display:none">Bloklardan dasturlash, o'yinlar, animatsiyalar — zavq bilan boshlang! Murakkab matnlar yo'q — faqat kubiklar, sichqon va fantaziya.</p>
+  <div class="age-badges">
+    <div class="age-badge">🎒 1–2 класс</div>
+    <div class="age-badge active">🖱️ Без набора текста</div>
+    <div class="age-badge">🎮 Игровой формат</div>
+    <div class="age-badge">🆓 Бесплатно</div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="platforms-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">🌟 Лучшие платформы</div>
+      <h2 class="section-title">Выбери свою первую платформу</h2>
+      <p class="section-subtitle">Все платформы проверены, бесплатны и подходят для детей 6–8 лет</p>
+    </div>
+
+    <div class="platforms-grid">
+
+      <!-- SCRATCH -->
+      <div class="platform-card">
+        <div class="ribbon">⭐ Лучший выбор</div>
+        <div class="platform-card-top" style="background:linear-gradient(135deg,rgba(255,99,61,0.1),transparent)">
+          <span class="platform-logo">🐱</span>
+          <div class="platform-name">Scratch</div>
+          <span class="platform-age age-beginner">👶 1–4 класс</span>
+          <p class="platform-desc lang-ru">Самая популярная платформа в мире для детского программирования. Создавай игры, анимации и истории, перетаскивая блоки кода!</p>
+          <p class="platform-desc lang-uz" style="display:none">Dunyodagi eng mashhur bolalar dasturlash platformasi. Kod bloklarini sudrab-tashlab, o'yinlar, animatsiyalar va hikoyalar yarating!</p>
+          <ul class="platform-features">
+            <li>Блочное программирование (drag & drop)</li>
+            <li>Создание игр и анимаций</li>
+            <li>На русском и узбекском языке</li>
+            <li>Более 100 млн проектов для вдохновения</li>
+            <li>Сообщество детей со всего мира</li>
+          </ul>
+        </div>
+        <div class="platform-card-footer">
+          <a href="https://scratch.mit.edu" target="_blank" rel="noopener" class="platform-link platform-link-primary">🚀 Открыть Scratch</a>
+          <a href="https://scratch.mit.edu/projects/editor" target="_blank" rel="noopener" class="platform-link platform-link-secondary">▶ Попробовать</a>
+        </div>
+      </div>
+
+      <!-- CODE.ORG -->
+      <div class="platform-card">
+        <div class="platform-card-top" style="background:linear-gradient(135deg,rgba(59,130,246,0.1),transparent)">
+          <span class="platform-logo">💻</span>
+          <div class="platform-name">Code.org</div>
+          <span class="platform-age age-beginner">👶 1–3 класс</span>
+          <p class="platform-desc lang-ru">Уроки от создателей курса "Час кода". Обучение через популярных персонажей — Minecraft, Star Wars, Frozen и другие!</p>
+          <p class="platform-desc lang-uz" style="display:none">"Kod soati" kursining yaratuvchilaridan darslar. Mashhur qahramonlar orqali o'qitish — Minecraft, Star Wars, Frozen va boshqalar!</p>
+          <ul class="platform-features">
+            <li>Визуальное программирование</li>
+            <li>Персонажи из любимых мультфильмов</li>
+            <li>Бесплатные видеоуроки</li>
+            <li>Поддержка учителей</li>
+            <li>Сертификаты за прохождение</li>
+          </ul>
+        </div>
+        <div class="platform-card-footer">
+          <a href="https://code.org/student/elementary" target="_blank" rel="noopener" class="platform-link platform-link-primary">🌐 Открыть Code.org</a>
+          <a href="https://studio.code.org/hoc/1" target="_blank" rel="noopener" class="platform-link platform-link-secondary">▶ Час кода</a>
+        </div>
+      </div>
+
+      <!-- SCRATCH JR -->
+      <div class="platform-card">
+        <div class="platform-card-top" style="background:linear-gradient(135deg,rgba(16,185,129,0.1),transparent)">
+          <span class="platform-logo">🐣</span>
+          <div class="platform-name">ScratchJr</div>
+          <span class="platform-age age-beginner">👶 1–2 класс</span>
+          <p class="platform-desc lang-ru">Специально для самых маленьких (5–7 лет)! Версия Scratch без букв — только картинки и кнопки. Идеально для первого знакомства с программированием.</p>
+          <p class="platform-desc lang-uz" style="display:none">Eng kichkintoylar uchun (5-7 yosh)! Harfsiz Scratch versiyasi — faqat rasmlar va tugmalar. Dasturlash bilan birinchi tanishish uchun ideal.</p>
+          <ul class="platform-features">
+            <li>Без чтения — только иконки</li>
+            <li>Планшет и телефон</li>
+            <li>Персонажи и истории</li>
+            <li>Простейшее управление</li>
+            <li>Родительский контроль</li>
+          </ul>
+        </div>
+        <div class="platform-card-footer">
+          <a href="https://www.scratchjr.org" target="_blank" rel="noopener" class="platform-link platform-link-primary">📱 ScratchJr</a>
+          <a href="https://play.google.com/store/apps/details?id=org.scratchjr.android" target="_blank" rel="noopener" class="platform-link platform-link-secondary">📲 Google Play</a>
+        </div>
+      </div>
+
+      <!-- LIGHTBOT -->
+      <div class="platform-card">
+        <div class="platform-card-top" style="background:linear-gradient(135deg,rgba(245,158,11,0.1),transparent)">
+          <span class="platform-logo">🤖</span>
+          <div class="platform-name">Lightbot</div>
+          <span class="platform-age age-all">🎮 Все возрасты</span>
+          <p class="platform-desc lang-ru">Игра-головоломка где нужно запрограммировать робота, чтобы он зажигал лампочки. Учит логике и алгоритмам без слов!</p>
+          <p class="platform-desc lang-uz" style="none">O'yincha-boshqotirma, unda robotni lampochkalarni yoqishi uchun dasturlash kerak. So'zsiz mantiq va algoritmlarni o'rgatadi!</p>
+          <ul class="platform-features">
+            <li>Алгоритмическое мышление</li>
+            <li>60+ уровней</li>
+            <li>Циклы и процедуры</li>
+            <li>Без интернета (оффлайн)</li>
+            <li>iOS и Android</li>
+          </ul>
+        </div>
+        <div class="platform-card-footer">
+          <a href="https://lightbot.com" target="_blank" rel="noopener" class="platform-link platform-link-primary">🤖 Lightbot</a>
+          <a href="https://lightbot.com/hour-of-code.html" target="_blank" rel="noopener" class="platform-link platform-link-secondary">▶ Бесплатно</a>
+        </div>
+      </div>
+
+      <!-- CODAKID -->
+      <div class="platform-card">
+        <div class="platform-card-top" style="background:linear-gradient(135deg,rgba(236,72,153,0.1),transparent)">
+          <span class="platform-logo">🎨</span>
+          <div class="platform-name">Tynker</div>
+          <span class="platform-age age-primary">🧒 2–5 класс</span>
+          <p class="platform-desc lang-ru">Платформа для создания игр, приложений и управления роботами. Особенно нравится детям которые любят Minecraft!</p>
+          <p class="platform-desc lang-uz" style="display:none">O'yinlar, ilovalar yaratish va robotlarni boshqarish platformasi. Ayniqsa Minecraft'ni sevadigan bolalarga yoqadi!</p>
+          <ul class="platform-features">
+            <li>Блочный и текстовый код</li>
+            <li>Minecraft-программирование</li>
+            <li>Создание собственных игр</li>
+            <li>Более 3000 курсов</li>
+            <li>Управление дронами и роботами</li>
+          </ul>
+        </div>
+        <div class="platform-card-footer">
+          <a href="https://www.tynker.com" target="_blank" rel="noopener" class="platform-link platform-link-primary">🎮 Tynker</a>
+          <a href="https://www.tynker.com/hour-of-code/" target="_blank" rel="noopener" class="platform-link platform-link-secondary">▶ Бесплатно</a>
+        </div>
+      </div>
+
+      <!-- CSEDWEEK -->
+      <div class="platform-card">
+        <div class="platform-card-top" style="background:linear-gradient(135deg,rgba(99,102,241,0.1),transparent)">
+          <span class="platform-logo">🎵</span>
+          <div class="platform-name">Blockly Games</div>
+          <span class="platform-age age-beginner">👶 1–3 класс</span>
+          <p class="platform-desc lang-ru">Серия игр от Google для обучения блочному программированию. Maze (лабиринт), Bird, Turtle — веселые головоломки!</p>
+          <p class="platform-desc lang-uz" style="display:none">Google'ning blok dasturlashni o'rgatish uchun o'yinlar seriyasi. Maze (labirint), Bird, Turtle — qiziqarli boshqotirmalar!</p>
+          <ul class="platform-features">
+            <li>От Google — надёжно и безопасно</li>
+            <li>7 разных мини-игр</li>
+            <li>Переход к текстовому коду</li>
+            <li>Бесплатно навсегда</li>
+            <li>Работает в браузере</li>
+          </ul>
+        </div>
+        <div class="platform-card-footer">
+          <a href="https://blockly.games" target="_blank" rel="noopener" class="platform-link platform-link-primary">🎮 Blockly Games</a>
+          <a href="https://blockly.games/maze" target="_blank" rel="noopener" class="platform-link platform-link-secondary">▶ Лабиринт</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TIPS FOR PARENTS -->
+<section class="tips-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">👨‍👩‍👧 Советы родителям</div>
+      <h2 class="section-title">Как помочь ребёнку начать?</h2>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <span class="tip-icon">⏰</span>
+        <h3>Начните с 15–20 минут</h3>
+        <p>Малышам 1–2 класса достаточно 15–20 минут в день. Главное — регулярность, а не длительность.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🎮</span>
+        <h3>Пусть играет, а не учится</h3>
+        <p>Scratch и Lightbot выглядят как игры. Не говорите "учись программированию" — скажите "поиграем в игру про роботов"!</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🙌</span>
+        <h3>Хвалите каждый шаг</h3>
+        <p>Первый созданный персонаж в Scratch — это достижение! Фотографируйте экран и делитесь с родственниками.</p>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🤝</span>
+        <h3>Занимайтесь вместе</h3>
+        <p>Первые несколько занятий — вместе. Потом ребёнок сам начнёт экспериментировать и удивлять вас!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-label" style="margin-bottom:1rem">🚀 Следующий шаг</div>
+  <h2>Готов к HTML и CSS?</h2>
+  <p>Когда освоишь Scratch — переходи к настоящему веб-программированию!</p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+    <a href="register.html" class="btn btn-gold btn-lg">🚀 Зарегистрироваться</a>
+    <a href="index.html#courses" class="btn btn-secondary btn-lg">📚 Посмотреть курсы</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">🚀 <span style="background:linear-gradient(135deg,#A78BFA,#F59E0B);-webkit-background-clip:text;-webkit-text-fill-color:transparent">WebAcademy</span></div>
+  <p>Платформа веб-разработки для детей от <strong>Музаффара Хаётова</strong></p>
+  <div class="footer-links">
+    <a href="index.html">Главная</a>
+    <a href="kids.html">Малышам</a>
+    <a href="register.html">Регистрация</a>
+    <a href="login.html">Войти</a>
+  </div>
+  <p class="footer-copy">© 2025 WebAcademy by Музаффар Хаётов. Все права защищены.</p>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // UZ/RU toggle for .lang-uz and .lang-ru
+  document.addEventListener('DOMContentLoaded', () => {
+    function updateKidsLang() {
+      const lang = localStorage.getItem('wa_lang') || 'ru';
+      document.querySelectorAll('.lang-uz').forEach(el => el.style.display = lang === 'uz' ? 'block' : 'none');
+      document.querySelectorAll('.lang-ru').forEach(el => el.style.display = lang === 'ru' ? 'block' : 'none');
+    }
+    updateKidsLang();
+    const origSetLang = i18n.setLang.bind(i18n);
+    i18n.setLang = function(lang) { origSetLang(lang); updateKidsLang(); };
+  });
+</script>
+</body>
+</html>
