@@ -105,14 +105,14 @@
       id: 'progress-saved', cat: 'platform',
       q: { ru: 'Где сохраняется мой прогресс?', uz: 'Natijalarim qayerda saqlanadi?' },
       a: {
-        ru: L('💾 Пока аккаунт и прогресс хранятся **только в этом браузере** (в его памяти, localStorage).',
-              'На другом компьютере, телефоне или в другом браузере твоих уроков не будет.',
-              '⚠️ Если очистить данные сайта или историю браузера, прогресс пропадёт.',
-              '💡 Учись на одном устройстве и в одном браузере, тогда всё сохранится.'),
-        uz: L("💾 Hozircha akkaunt va natijalar **faqat shu brauzerda** saqlanadi (uning xotirasida, localStorage).",
-              "Boshqa kompyuter, telefon yoki boshqa brauzerda darslaring ko'rinmaydi.",
-              "⚠️ Sayt ma'lumotlari yoki brauzer tarixini tozalasang, natijalar o'chib ketadi.",
-              "💡 Bitta qurilma va bitta brauzerda o'qi, shunda hammasi saqlanib qoladi.")
+        ru: L('💾 Аккаунт и прогресс хранятся **на сервере WebAcademy**.',
+              'Войди со своим логином и паролем на любом компьютере или телефоне, и пройденные уроки будут там.',
+              '📶 Нет интернета? Урок сохранится в браузере и отправится на сервер, когда связь вернётся.',
+              '💡 Если ты учился здесь раньше, при первом входе твой старый прогресс сам перенесётся на сервер.'),
+        uz: L("💾 Akkaunt va natijalar **WebAcademy serverida** saqlanadi.",
+              "Istalgan kompyuter yoki telefonda login va parolingni kiritsang, o'tgan darslaring o'sha yerda bo'ladi.",
+              "📶 Internet yo'qmi? Dars brauzerda saqlanadi va aloqa tiklanganda serverga yuboriladi.",
+              "💡 Avval shu yerda o'qigan bo'lsang, birinchi kirishingda eski natijalaring serverga o'zi ko'chadi.")
       },
       kw: ['прогресс', 'сохраня', 'сохранен', 'пропал', 'исчез', 'другом компьютер', 'другой компьютер', 'телефон', 'устройств', 'другом браузер', 'другой браузер',
            'natija', 'saqlan', 'yo\'qol', 'o\'chib', 'boshqa brauzer', 'boshqa kompyuter', 'qurilma',
@@ -176,13 +176,13 @@
       q: { ru: 'Я забыл пароль. Что делать?', uz: 'Parolni unutdim. Nima qilay?' },
       a: {
         ru: L('😔 Честно: восстановления пароля пока **нет**.',
-              'Аккаунты хранятся только в этом браузере, а письмо для сброса пароля сайт отправить не может.',
+              'Сайт пока не умеет отправлять письмо для сброса пароля.',
               '🔍 Сначала проверь: не включён ли **Caps Lock**, та ли раскладка (рус/англ), тот ли email.',
-              'Не помогло? Зарегистрируйся заново с **другим email**. Старый прогресс останется на старом аккаунте.'),
+              'Не помогло? Попроси учителя помочь или зарегистрируйся заново с **другим логином**. Старый прогресс останется на старом аккаунте.'),
         uz: L("😔 Rostini aytsam: parolni tiklash hozircha **yo'q**.",
-              "Akkauntlar faqat shu brauzerda saqlanadi, sayt parolni tiklash uchun xat yubora olmaydi.",
+              "Sayt hozircha parolni tiklash uchun xat yubora olmaydi.",
               "🔍 Avval tekshir: **Caps Lock** yoqilmaganmi, klaviatura tili to'g'rimi (rus/ingliz), email to'g'rimi.",
-              "Yordam bermadimi? **Boshqa email** bilan qaytadan ro'yxatdan o't. Eski natijalar eski akkauntda qoladi.")
+              "Yordam bermadimi? O'qituvchingdan yordam so'ra yoki **boshqa login** bilan qaytadan ro'yxatdan o't. Eski natijalar eski akkauntda qoladi.")
       },
       kw: ['парол', 'забыл', 'не могу войти', 'не пускает', 'войти', 'логин', 'восстанов',
            'parol', 'unutdim', 'unutib', 'kira olmay', 'kirolmay', 'tikla',

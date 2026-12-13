@@ -384,7 +384,7 @@ function hideError(id) {
 }
 
 /* ─── Server accounts (webacademy-api) ───────────────────────────────── */
-window.WA_API_BASE = window.WA_API_BASE || ''; // e.g. 'https://webacademy-api-production.up.railway.app'; '' = local-only
+window.WA_API_BASE = window.WA_API_BASE || 'https://webacademy-api-production.up.railway.app'; // '' = local-only
 
 Object.assign(WA, {
   // Originals, still used as the offline fallback.
