@@ -131,9 +131,9 @@ const WA = {
       lessons: [
         { id: 'js-1', title: 'Переменные и типы', file: 'lessons/js/1-intro-vars.html', duration: '40 мин' },
         { id: 'js-2', title: 'Условия и циклы', file: 'lessons/js/2-conditions.html', duration: '45 мин' },
-        { id: 'js-3', title: 'События', file: 'lessons/js/3-events.html', duration: '40 мин' },
+        { id: 'js-3', title: 'Функции', file: 'lessons/js/3-functions.html', duration: '40 мин' },
         { id: 'js-4', title: 'DOM — управление страницей', file: 'lessons/js/4-dom.html', duration: '45 мин' },
-        { id: 'js-5', title: 'Проект: Калькулятор', file: 'lessons/js/5-practice-calc.html', duration: '50 мин' },
+        { id: 'js-5', title: 'Проект: мини-сайт', file: 'lessons/js/5-project.html', duration: '50 мин' },
         { id: 'js-6', title: 'Массивы и объекты', file: 'lessons/js/6-arrays-objects.html', duration: '45 мин' },
         { id: 'js-7', title: 'Финальный проект', file: 'lessons/js/7-js-project.html', duration: '60 мин' },
       ]
