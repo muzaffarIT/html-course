@@ -23,6 +23,7 @@
   <div class="theory-block">
     <h2>🎨 Что такое CSS?</h2>
     <p><strong>CSS</strong> (Cascading Style Sheets — Каскадные таблицы стилей) — это язык, который описывает <em>как выглядит</em> HTML-страница. HTML создаёт структуру, CSS — делает её красивой!</p>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/css-before-after.ru.svg" alt="Одна и та же страница без CSS (чёрный текст на белом) и с CSS (цвета, скругления, красивая кнопка)" width="720" height="310" loading="lazy"><figcaption>HTML один и тот же — меняется только CSS. Слева страница без стилей, справа — со стилями.</figcaption></figure>
     <p>Без CSS все сайты выглядели бы как скучные текстовые документы — чёрный текст на белом фоне. CSS отвечает за цвета, шрифты, размеры, расположение элементов, анимации и многое другое.</p>
     <div class="info-box">💡 CSS расшифровывается как <strong>Cascading</strong> (каскадный) — потому что стили «каскадируются» (наследуются) от родительских элементов к дочерним.</div>
   </div>
@@ -51,6 +52,7 @@
   <div class="theory-block">
     <h2>🎯 Синтаксис CSS — Селекторы и свойства</h2>
     <p>CSS правило состоит из <strong>селектора</strong> и <strong>блока объявлений</strong>:</p>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/css-rule-anatomy.ru.svg" alt="Устройство CSS-правила: селектор h1, свойства color и font-size, их значения" width="720" height="300" loading="lazy"><figcaption>Селектор выбирает, кого стилизуем. Внутри { } — объявления «свойство: значение;».</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">🎯 Синтаксис CSS</span><button class="copy-btn">📋 Копировать</button></div>
       <pre><code>селектор {
@@ -309,6 +311,7 @@ border-radius: 10px;     /* скруглённые углы */</code></pre>
     <a href="2-colors-bg.html" class="lesson-next-btn">Следующий урок →</a>
   </div>
 </div>
+<script src="../../assets/js/api-client.js"></script>
 <script src="../../assets/js/main.js"></script>
 <script src="../../assets/js/lesson.js"></script>
 <script>
@@ -316,5 +319,6 @@ border-radius: 10px;     /* скруглённые углы */</code></pre>
   initQuiz({ q1:'b', q2:'c', q3:'b', q4:'b', q5:'c', q6:'b', q7:'b', q8:'c', q9:'b', q10:'c' });
   initCompleteButton('css-1', '2-colors-bg.html');
 </script>
+<script src="../../assets/js/ai-mentor.js"></script>
 </body>
 </html>

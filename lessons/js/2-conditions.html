@@ -23,6 +23,7 @@
   <div class="theory-block">
     <h2>🔀 if / else — условный оператор</h2>
     <p>Условный оператор позволяет программе <strong>принимать решения</strong> — выполнять разный код в зависимости от условия.</p>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/js-if-else.ru.svg" alt="Блок-схема if / else if / else: при score = 85 первое условие ложно, второе истинно — выводится «Хорошо!»" width="720" height="460" loading="lazy"><figcaption>Условия проверяются сверху вниз. Выполняется первая ветка, где условие <code>true</code>, остальные пропускаются.</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">🔀 if / else if / else</span><button class="copy-btn">📋 Копировать</button></div>
       <pre><code>let score = 85;
@@ -81,6 +82,7 @@ switch (day) {
 
   <div class="theory-block">
     <h2>🔁 Циклы: for и while</h2>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/js-for-loop.ru.svg" alt="Цикл for: 1 — let i = 1, 2 — проверка i &lt;= 5, 3 — тело цикла, 4 — i++, и снова проверка; когда условие ложно, цикл заканчивается" width="720" height="400" loading="lazy"><figcaption>Шаг 1 выполняется один раз. Дальше по кругу: проверка → тело → <code>i++</code> → проверка… пока условие не станет <code>false</code>.</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">🔁 Циклы</span><button class="copy-btn">📋 Копировать</button></div>
       <pre><code>// for — когда знаем количество повторений
@@ -286,6 +288,7 @@ fruits.forEach((fruit, index) => {
     <a href="3-functions.html" class="lesson-next-btn">Следующий урок →</a>
   </div>
 </div>
+<script src="../../assets/js/api-client.js"></script>
 <script src="../../assets/js/main.js"></script>
 <script src="../../assets/js/lesson.js"></script>
 <script>
@@ -293,5 +296,6 @@ fruits.forEach((fruit, index) => {
   initQuiz({ q1:'b', q2:'b', q3:'b', q4:'c', q5:'b', q6:'b', q7:'b', q8:'b', q9:'b', q10:'c' });
   initCompleteButton('js-2', '3-functions.html');
 </script>
+<script src="../../assets/js/ai-mentor.js"></script>
 </body>
 </html>

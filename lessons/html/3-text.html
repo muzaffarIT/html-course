@@ -23,6 +23,7 @@
   <div class="theory-block">
     <h2>📝 Работа с текстом в HTML</h2>
     <p>Текст — основа любого сайта. HTML предлагает множество способов оформить и структурировать текст. Главное правило: <strong>каждый текст должен находиться внутри какого-либо тега</strong>.</p>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/html-headings.ru.svg" alt="Заголовки от h1 до h6: чем больше номер, тем меньше текст" width="720" height="300" loading="lazy"><figcaption>Шесть уровней заголовков. <code>&lt;h1&gt;</code> — самый главный и крупный, <code>&lt;h6&gt;</code> — самый маленький. Справа — размер в браузере по умолчанию.</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">📝 Полный пример текстовых тегов</span><button class="copy-btn">📋 Копировать</button></div>
       <pre><code>&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;/head&gt;
@@ -49,6 +50,7 @@
   <div class="theory-block">
     <h2>🔤 Специальные символы</h2>
     <p>Некоторые символы нельзя писать прямо в HTML — например, угловые скобки <code>&lt;</code> и <code>&gt;</code> воспринимаются как теги. Для них используют <strong>HTML-сущности</strong>:</p>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/html-entities.svg" alt="HTML-сущности: &amp;lt; превращается в &lt;, &amp;amp; в &amp;, &amp;copy; в © и так далее" width="720" height="300" loading="lazy"><figcaption>В коде пишешь сущность, а браузер показывает символ. Так можно вывести &lt; и &gt; и они не станут тегами.</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">🔤 HTML-сущности</span><button class="copy-btn">📋 Копировать</button></div>
       <pre><code>&amp;lt;   → &lt;   (меньше)
@@ -198,6 +200,7 @@
     <a href="4-links-images.html" class="lesson-next-btn">Следующий урок →</a>
   </div>
 </div>
+<script src="../../assets/js/api-client.js"></script>
 <script src="../../assets/js/main.js"></script>
 <script src="../../assets/js/lesson.js"></script>
 <script>
@@ -205,5 +208,6 @@
   initQuiz({ q1:'b', q2:'b', q3:'a', q4:'b', q5:'b', q6:'c', q7:'b', q8:'c', q9:'b', q10:'c' });
   initCompleteButton('html-3', '4-links-images.html');
 </script>
+<script src="../../assets/js/ai-mentor.js"></script>
 </body>
 </html>

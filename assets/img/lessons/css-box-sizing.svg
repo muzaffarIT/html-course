@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img"><title>box-sizing: content-box vs border-box</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="300" fill="#13132B"/>
+<text x="24" y="28" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#7DD3FC">box-sizing: </tspan><tspan fill="#6EE7B7">content-box</tspan><tspan fill="#94A3B8">; width: </tspan><tspan fill="#FCD34D">200px</tspan></text>
+<rect x="66" y="46" width="5" height="56" fill="#7C3AED" fill-opacity="0.85"/>
+<rect x="71" y="46" width="48" height="56" fill="#10B981" fill-opacity="0.4"/>
+<text x="95" y="80" class="m" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">20</text>
+<rect x="119" y="46" width="480" height="56" fill="#3B82F6" fill-opacity="0.4"/>
+<text x="359" y="80" class="m" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">200px</text>
+<rect x="599" y="46" width="48" height="56" fill="#10B981" fill-opacity="0.4"/>
+<text x="623" y="80" class="m" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">20</text>
+<rect x="647" y="46" width="5" height="56" fill="#7C3AED" fill-opacity="0.85"/>
+<line x1="71.4" y1="126" x2="646.6" y2="126" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round"/>
+<path d="M652,126 L643.9,129.9 L643.9,122.1 Z" fill="#FCA5A5"/>
+<path d="M66,126 L74.1,122.1 L74.1,129.9 Z" fill="#FCA5A5"/>
+<rect x="309" y="114" width="100" height="24" rx="4" fill="#13132B"/>
+<text x="359" y="132" class="m" font-size="17" fill="#FCA5A5" text-anchor="middle" font-weight="700">244px</text>
+<text x="24" y="168" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#7DD3FC">box-sizing: </tspan><tspan fill="#6EE7B7">border-box</tspan><tspan fill="#94A3B8">; width: </tspan><tspan fill="#FCD34D">200px</tspan></text>
+<rect x="66" y="186" width="5" height="56" fill="#7C3AED" fill-opacity="0.85"/>
+<rect x="71" y="186" width="48" height="56" fill="#10B981" fill-opacity="0.4"/>
+<text x="95" y="220" class="m" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">20</text>
+<rect x="119" y="186" width="374.4" height="56" fill="#3B82F6" fill-opacity="0.4"/>
+<text x="306.2" y="220" class="m" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">156px</text>
+<rect x="493.4" y="186" width="48" height="56" fill="#10B981" fill-opacity="0.4"/>
+<text x="517.4" y="220" class="m" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">20</text>
+<rect x="541.4" y="186" width="5" height="56" fill="#7C3AED" fill-opacity="0.85"/>
+<line x1="71.4" y1="266" x2="541" y2="266" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round"/>
+<path d="M546.4,266 L538.3,269.9 L538.3,262.1 Z" fill="#6EE7B7"/>
+<path d="M66,266 L74.1,262.1 L74.1,269.9 Z" fill="#6EE7B7"/>
+<rect x="256.2" y="254" width="100" height="24" rx="4" fill="#13132B"/>
+<text x="306.2" y="272" class="m" font-size="17" fill="#6EE7B7" text-anchor="middle" font-weight="700">200px</text>
+<line x1="546" y1="36" x2="546" y2="290" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+</svg>

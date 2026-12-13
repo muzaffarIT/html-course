@@ -32,6 +32,7 @@
   <div class="theory-block">
     <h2>🎬 HTML5 и мультимедиа</h2>
     <p>Начиная с HTML5 (2014) браузеры умеют сами воспроизводить <strong>видео</strong>, <strong>аудио</strong> и другие медиафайлы — никаких дополнительных программ не нужно!</p>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/html-media-tags.svg" alt="Три тега HTML5: video — видеоплеер, audio — аудиоплеер, iframe — другой сайт внутри страницы" width="720" height="262" loading="lazy"><figcaption><code>&lt;video&gt;</code> и <code>&lt;audio&gt;</code> — встроенные плееры браузера, а <code>&lt;iframe&gt;</code> — окно, в котором открыт другой сайт (YouTube, карта).</figcaption></figure>
     <p>Раньше для видео нужен был Flash-плагин. Теперь достаточно тега <code>&lt;video&gt;</code>. Браузеры Chrome, Firefox, Safari — все поддерживают HTML5 медиа.</p>
     <div class="info-box">💡 <strong>Интересный факт:</strong> YouTube перешёл с Flash на HTML5 видео в 2015 году. С тех пор видео работает быстрее и надёжнее!</div>
   </div>
@@ -60,6 +61,7 @@
       <li><code>poster="image.jpg"</code> — картинка-заглушка до начала воспроизведения</li>
       <li><code>width</code> и <code>height</code> — размер видео в пикселях</li>
     </ul>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/html-video-attrs.svg" alt="Видеоплеер с подписями атрибутов: width, height, poster, controls, autoplay, muted, loop" width="720" height="380" loading="lazy"><figcaption>Каждый атрибут <code>&lt;video&gt;</code> отвечает за свою часть плеера: размер, картинку-заглушку, кнопки, звук и повтор.</figcaption></figure>
     <div class="success-box">✅ <strong>Совет:</strong> Всегда добавляй атрибут <code>controls</code>, иначе пользователь не сможет управлять видео!</div>
   </div>
 
@@ -310,6 +312,7 @@
 
 </div>
 
+<script src="../../assets/js/api-client.js"></script>
 <script src="../../assets/js/main.js"></script>
 <script src="../../assets/js/lesson.js"></script>
 <script src="../../assets/js/i18n.js"></script>
@@ -318,5 +321,6 @@
   initQuiz({ q1:'b', q2:'c', q3:'c', q4:'b', q5:'b', q6:'b', q7:'c', q8:'a', q9:'c', q10:'b' });
   initCompleteButton('html-8', '9-html-project.html');
 </script>
+<script src="../../assets/js/ai-mentor.js"></script>
 </body>
 </html>

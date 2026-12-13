@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="270" viewBox="0 0 720 270" role="img"><title>transition: the button changes smoothly on :hover</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="270" fill="#13132B"/>
+<text x="360" y="38" class="m" font-size="17" fill="#E2E8F0" text-anchor="middle"><tspan fill="#C4B5FD">.btn </tspan><tspan fill="#94A3B8">{ transition: </tspan><tspan fill="#FCD34D">all 0.3s ease</tspan><tspan fill="#94A3B8">; }</tspan></text>
+<defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<rect x="60" y="112" width="140" height="48" rx="24" fill="#7C3AED"/>
+<text x="130" y="143" font-size="18" fill="#FFFFFF" text-anchor="middle" font-weight="700">OK</text>
+<ellipse cx="360" cy="162" rx="66" ry="9" fill="#A78BFA" fill-opacity="0.4" filter="url(#blur)"/>
+<rect x="290" y="106" width="140" height="48" rx="24" fill="#6A2DD4"/>
+<text x="360" y="137" font-size="18" fill="#FFFFFF" text-anchor="middle" font-weight="700">OK</text>
+<ellipse cx="590" cy="162" rx="72" ry="12" fill="#A78BFA" fill-opacity="0.55" filter="url(#blur)"/>
+<rect x="520" y="102" width="140" height="48" rx="24" fill="#5B21B6"/>
+<text x="590" y="133" font-size="18" fill="#FFFFFF" text-anchor="middle" font-weight="700">OK</text>
+<path d="M156,126 L156,148 L162,143 L166,152 L170,150 L166,141 L173,141 Z" fill="#FFFFFF" stroke="#13132B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="130" y="92" class="m" font-size="15" fill="#94A3B8" text-anchor="middle">.btn</text>
+<text x="590" y="82" class="m" font-size="15" fill="#FCD34D" text-anchor="middle" font-weight="700">.btn:hover</text>
+<text x="590" y="202" class="m" font-size="14" fill="#94A3B8" text-anchor="middle">translateY(-3px)</text>
+<line x1="80" y1="226" x2="650" y2="226" stroke="#2E2E5A" stroke-width="3" stroke-linecap="round"/>
+<circle cx="130" cy="226" r="7" fill="#64748B"/>
+<text x="130" y="254" class="m" font-size="15" fill="#E2E8F0" text-anchor="middle" font-weight="700">0s</text>
+<circle cx="360" cy="226" r="7" fill="#A78BFA"/>
+<text x="360" y="254" class="m" font-size="15" fill="#E2E8F0" text-anchor="middle" font-weight="700">0.15s</text>
+<circle cx="590" cy="226" r="7" fill="#F59E0B"/>
+<text x="590" y="254" class="m" font-size="15" fill="#E2E8F0" text-anchor="middle" font-weight="700">0.3s</text>
+<line x1="160" y1="226" x2="324" y2="226" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M330,226 L321,230.3 L321,221.7 Z" fill="#A78BFA"/>
+<line x1="390" y1="226" x2="554" y2="226" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M560,226 L551,230.3 L551,221.7 Z" fill="#A78BFA"/>
+</svg>

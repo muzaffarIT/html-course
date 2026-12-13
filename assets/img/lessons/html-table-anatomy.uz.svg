@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="290" viewBox="0 0 720 290" role="img"><title>Jadval nimadan iborat</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="290" fill="#13132B"/>
+<rect x="110" y="60" width="420" height="132" fill="#1E1E40"/>
+<rect x="110" y="60" width="420" height="44" fill="#7C3AED" fill-opacity="0.35"/>
+<rect x="110" y="148" width="420" height="44" fill="#1A1A38"/>
+<line x1="240" y1="60" x2="240" y2="192" stroke="#2E2E5A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="390" y1="60" x2="390" y2="192" stroke="#2E2E5A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="110" y1="104" x2="530" y2="104" stroke="#2E2E5A" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="110" y1="148" x2="530" y2="148" stroke="#2E2E5A" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="110" y="60" width="420" height="132" fill="none" stroke="#A78BFA" stroke-width="2.5"/>
+<text x="175" y="88" font-size="16" fill="#E2E8F0" text-anchor="middle" font-weight="700">Til</text>
+<text x="175" y="132" font-size="16" fill="#E2E8F0" text-anchor="middle">HTML</text>
+<text x="175" y="176" font-size="16" fill="#E2E8F0" text-anchor="middle">CSS</text>
+<text x="315" y="88" font-size="16" fill="#E2E8F0" text-anchor="middle" font-weight="700">Vazifa</text>
+<text x="315" y="132" font-size="16" fill="#94A3B8" text-anchor="middle">tuzilma</text>
+<text x="315" y="176" font-size="16" fill="#94A3B8" text-anchor="middle">bezash</text>
+<text x="460" y="88" font-size="16" fill="#E2E8F0" text-anchor="middle" font-weight="700">Daraja</text>
+<text x="460" y="132" font-size="16" fill="#94A3B8" text-anchor="middle">oson</text>
+<text x="460" y="176" font-size="16" fill="#94A3B8" text-anchor="middle">o'rta</text>
+<text x="110" y="48" class="m" font-size="15" fill="#C4B5FD" font-weight="700">&lt;table&gt;</text>
+<rect x="242" y="62" width="146" height="40" rx="4" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+<line x1="315" y1="62" x2="315" y2="40" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+<text x="315" y="34" class="m" font-size="15" fill="#FCD34D" text-anchor="middle" font-weight="700">&lt;th&gt;</text>
+<rect x="106" y="106" width="428" height="40" rx="6" fill="none" stroke="#EC4899" stroke-width="2.5" stroke-dasharray="7 4"/>
+<line x1="64" y1="126" x2="94" y2="126" stroke="#EC4899" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M100,126 L91,130.3 L91,121.7 Z" fill="#EC4899"/>
+<text x="24" y="131" class="m" font-size="15" fill="#F9A8D4" font-weight="700">&lt;tr&gt;</text>
+<rect x="392" y="150" width="136" height="40" rx="4" fill="none" stroke="#10B981" stroke-width="2.5"/>
+<line x1="460" y1="190" x2="460" y2="210" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+<text x="460" y="228" class="m" font-size="15" fill="#6EE7B7" text-anchor="middle" font-weight="700">&lt;td&gt;</text>
+<path d="M542,62 H550 V102 H542" fill="none" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="562" y="80" class="m" font-size="15" fill="#93C5FD" font-weight="700">&lt;thead&gt;</text>
+<text x="562" y="99" font-size="14" fill="#94A3B8">sarlavha</text>
+<path d="M542,106 H550 V190 H542" fill="none" stroke="#6EE7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="562" y="146" class="m" font-size="15" fill="#6EE7B7" font-weight="700">&lt;tbody&gt;</text>
+<text x="562" y="165" font-size="14" fill="#94A3B8">asosiy qism</text>
+<text x="40" y="268" class="m" font-size="15" fill="#F9A8D4" font-weight="700">&lt;tr&gt;</text>
+<text x="86" y="268" font-size="15" fill="#94A3B8">— qator</text>
+<text x="181.2" y="268" class="m" font-size="15" fill="#FCD34D" font-weight="700">&lt;th&gt;</text>
+<text x="227.2" y="268" font-size="15" fill="#94A3B8">— sarlavha katagi</text>
+<text x="395.6" y="268" class="m" font-size="15" fill="#6EE7B7" font-weight="700">&lt;td&gt;</text>
+<text x="441.6" y="268" font-size="15" fill="#94A3B8">— katak</text>
+</svg>

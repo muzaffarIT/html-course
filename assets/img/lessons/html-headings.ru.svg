@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img"><title>Размеры заголовков h1–h6</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="300" fill="#13132B"/>
+<rect x="24" y="34" width="70" height="28" rx="8" fill="#7C3AED" fill-opacity="0.22" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="59" y="53" class="m" font-size="15" fill="#C4B5FD" text-anchor="middle">&lt;h1&gt;</text>
+<text x="114" y="62" font-size="40" fill="#C4B5FD" font-weight="700">Заголовок</text>
+<text x="696" y="53" class="m" font-size="15" fill="#94A3B8" text-anchor="end">32px</text>
+<line x1="362.5" y1="48" x2="640" y2="48" stroke="#2E2E5A" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 6"/>
+<rect x="24" y="87.2" width="70" height="28" rx="8" fill="#7C3AED" fill-opacity="0.195" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="59" y="106.2" class="m" font-size="15" fill="#C4B5FD" text-anchor="middle">&lt;h2&gt;</text>
+<text x="114" y="112" font-size="31" fill="#A78BFA" font-weight="700">Заголовок</text>
+<text x="696" y="106.2" class="m" font-size="15" fill="#94A3B8" text-anchor="end">24px</text>
+<line x1="309.8" y1="101.2" x2="640" y2="101.2" stroke="#2E2E5A" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 6"/>
+<rect x="24" y="133.2" width="70" height="28" rx="8" fill="#7C3AED" fill-opacity="0.16999999999999998" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="59" y="152.2" class="m" font-size="15" fill="#C4B5FD" text-anchor="middle">&lt;h3&gt;</text>
+<text x="114" y="156" font-size="25" fill="#B9A6F8" font-weight="700">Заголовок</text>
+<text x="696" y="152.2" class="m" font-size="15" fill="#94A3B8" text-anchor="end">19px</text>
+<line x1="274.6" y1="147.2" x2="640" y2="147.2" stroke="#2E2E5A" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 6"/>
+<rect x="24" y="173.7" width="70" height="28" rx="8" fill="#7C3AED" fill-opacity="0.145" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="59" y="192.7" class="m" font-size="15" fill="#C4B5FD" text-anchor="middle">&lt;h4&gt;</text>
+<text x="114" y="195" font-size="21" fill="#A9B6D6" font-weight="700">Заголовок</text>
+<text x="696" y="192.7" class="m" font-size="15" fill="#94A3B8" text-anchor="end">16px</text>
+<line x1="251.1" y1="187.7" x2="640" y2="187.7" stroke="#2E2E5A" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 6"/>
+<rect x="24" y="209.7" width="70" height="28" rx="8" fill="#7C3AED" fill-opacity="0.12" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="59" y="228.7" class="m" font-size="15" fill="#C4B5FD" text-anchor="middle">&lt;h5&gt;</text>
+<text x="114" y="230" font-size="18" fill="#94A3B8" font-weight="700">Заголовок</text>
+<text x="696" y="228.7" class="m" font-size="15" fill="#94A3B8" text-anchor="end">13px</text>
+<line x1="233.5" y1="223.7" x2="640" y2="223.7" stroke="#2E2E5A" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 6"/>
+<rect x="24" y="242.8" width="70" height="28" rx="8" fill="#7C3AED" fill-opacity="0.095" stroke="#A78BFA" stroke-width="1.2"/>
+<text x="59" y="261.8" class="m" font-size="15" fill="#C4B5FD" text-anchor="middle">&lt;h6&gt;</text>
+<text x="114" y="262" font-size="15" fill="#94A3B8" font-weight="700">Заголовок</text>
+<text x="696" y="261.8" class="m" font-size="15" fill="#94A3B8" text-anchor="end">11px</text>
+<line x1="216" y1="256.8" x2="640" y2="256.8" stroke="#2E2E5A" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 6"/>
+<rect x="376.5" y="26" width="246" height="30" rx="15" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="499.5" y="46" font-size="15" fill="#FCD34D" text-anchor="middle" font-weight="700">главный, один на странице</text>
+</svg>

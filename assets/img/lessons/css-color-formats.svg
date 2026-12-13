@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img"><title>CSS colors: #7C3AED = rgb(124, 58, 237); named, rgba, hsl</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="340" fill="#13132B"/>
+<rect x="24" y="16" width="672" height="166" rx="16" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="64" y="82" class="m" font-size="36" fill="#94A3B8">#</text>
+<text x="85.6" y="82" class="m" font-size="36" fill="#FCA5A5" textLength="43.2" lengthAdjust="spacing">7C</text>
+<text x="128.8" y="82" class="m" font-size="36" fill="#6EE7B7" textLength="43.2" lengthAdjust="spacing">3A</text>
+<text x="172" y="82" class="m" font-size="36" fill="#93C5FD" textLength="43.2" lengthAdjust="spacing">ED</text>
+<text x="44" y="156" class="m" font-size="28" fill="#94A3B8" textLength="67.2" lengthAdjust="spacing">rgb(</text>
+<text x="111.2" y="156" class="m" font-size="28" fill="#FCA5A5" textLength="50.4" lengthAdjust="spacing">124</text>
+<text x="161.6" y="156" class="m" font-size="28" fill="#94A3B8">,</text>
+<text x="195.2" y="156" class="m" font-size="28" fill="#6EE7B7" textLength="33.6" lengthAdjust="spacing">58</text>
+<text x="228.8" y="156" class="m" font-size="28" fill="#94A3B8">,</text>
+<text x="262.4" y="156" class="m" font-size="28" fill="#93C5FD" textLength="50.4" lengthAdjust="spacing">237</text>
+<text x="312.8" y="156" class="m" font-size="28" fill="#94A3B8">)</text>
+<text x="107.2" y="40" font-size="15" fill="#FCA5A5" text-anchor="middle" font-weight="700">R</text>
+<line x1="107.2" y1="92" x2="133" y2="123.8" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round"/>
+<path d="M136.4,128 L128.3,124.2 L134.3,119.2 Z" fill="#FCA5A5"/>
+<text x="150.4" y="40" font-size="15" fill="#6EE7B7" text-anchor="middle" font-weight="700">G</text>
+<line x1="150.4" y1="92" x2="207.3" y2="125.3" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round"/>
+<path d="M212,128 L203,127.3 L207,120.5 Z" fill="#6EE7B7"/>
+<text x="193.6" y="40" font-size="15" fill="#93C5FD" text-anchor="middle" font-weight="700">B</text>
+<line x1="193.6" y1="92" x2="282.6" y2="126.1" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/>
+<path d="M287.6,128 L278.6,128.8 L281.4,121.4 Z" fill="#93C5FD"/>
+<text x="392" y="112" font-size="40" fill="#94A3B8" text-anchor="middle" font-weight="700">=</text>
+<rect x="430" y="32" width="250" height="134" rx="14" fill="#7C3AED"/>
+<text x="555" y="108" class="m" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="700">#7C3AED</text>
+<defs><pattern id="chk" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#E2E8F0"/><rect width="8" height="8" fill="#94A3B8"/><rect x="8" y="8" width="8" height="8" fill="#94A3B8"/></pattern></defs>
+<rect x="24" y="198" width="216" height="126" rx="14" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<rect x="38" y="212" width="188" height="64" rx="10" fill="#FF6347"/>
+<text x="132" y="306" class="m" font-size="15" fill="#E2E8F0" text-anchor="middle">tomato</text>
+<rect x="252" y="198" width="216" height="126" rx="14" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<rect x="266" y="212" width="188" height="64" rx="10" fill="url(#chk)"/>
+<rect x="266" y="212" width="188" height="64" rx="10" fill="#7C3AED" fill-opacity="0.5"/>
+<text x="360" y="306" class="m" font-size="14" fill="#E2E8F0" text-anchor="middle">rgba(124,58,237,0.5)</text>
+<rect x="480" y="198" width="216" height="126" rx="14" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<rect x="494" y="212" width="188" height="64" rx="10" fill="#9449DF"/>
+<text x="588" y="306" class="m" font-size="15" fill="#E2E8F0" text-anchor="middle">hsl(270, 70%, 58%)</text>
+</svg>

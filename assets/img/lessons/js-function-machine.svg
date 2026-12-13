@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img"><title>A function is a machine: add(3, 5) returns 8</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="300" fill="#13132B"/>
+<rect x="24" y="84" width="110" height="44" rx="22" fill="#3B82F6" fill-opacity="0.2" stroke="#3B82F6" stroke-width="2"/>
+<text x="79" y="113" class="m" font-size="18" fill="#93C5FD" text-anchor="middle" font-weight="700">a = 3</text>
+<line x1="138" y1="106" x2="206.3" y2="128.1" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M212,130 L202.1,131.4 L204.8,123.1 Z" fill="#93C5FD"/>
+<rect x="24" y="160" width="110" height="44" rx="22" fill="#3B82F6" fill-opacity="0.2" stroke="#3B82F6" stroke-width="2"/>
+<text x="79" y="189" class="m" font-size="18" fill="#93C5FD" text-anchor="middle" font-weight="700">b = 5</text>
+<line x1="138" y1="182" x2="206.4" y2="154.3" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M212,152 L205.3,159.4 L202,151.4 Z" fill="#93C5FD"/>
+<rect x="220" y="50" width="290" height="180" rx="18" fill="#7C3AED" fill-opacity="0.16" stroke="#A78BFA" stroke-width="2.5"/>
+<path d="M220,96 V68 Q220,50 238,50 H492 Q510,50 510,68 V96 Z" fill="#7C3AED" fill-opacity="0.7"/>
+<text x="365" y="80" class="m" font-size="18" fill="#E2E8F0" text-anchor="middle"><tspan fill="#C4B5FD">function </tspan><tspan fill="#FCD34D">add</tspan><tspan fill="#FFFFFF">(a, b)</tspan></text>
+<text x="365" y="160" class="m" font-size="20" fill="#E2E8F0" text-anchor="middle"><tspan fill="#C4B5FD">return </tspan><tspan fill="#FFFFFF">a + b</tspan><tspan fill="#94A3B8">;</tspan></text>
+<path d="M495,202 L489.9,207.7 L489.4,215.4 L481.7,215.9 L476,221 L470.3,215.9 L462.6,215.4 L462.1,207.7 L457,202 L462.1,196.3 L462.6,188.6 L470.3,188.1 L476,183 L481.7,188.1 L489.4,188.6 L489.9,196.3 Z" fill="#A78BFA" fill-opacity="0.45"/>
+<circle cx="476" cy="202" r="6" fill="#13132B"/>
+<path d="M462,214 L456.7,219 L455,226.1 L448,224 L441,226.1 L439.3,219 L434,214 L439.3,209 L441,201.9 L448,204 L455,201.9 L456.7,209 Z" fill="#A78BFA" fill-opacity="0.45"/>
+<circle cx="448" cy="214" r="4" fill="#13132B"/>
+<line x1="514" y1="140" x2="572.8" y2="140" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+<path d="M580,140 L569.2,145.2 L569.2,134.8 Z" fill="#F59E0B"/>
+<text x="547" y="128" class="m" font-size="14" fill="#FCD34D" text-anchor="middle">return</text>
+<circle cx="630" cy="140" r="44" fill="#F59E0B"/>
+<text x="630" y="153" class="m" font-size="38" fill="#13132B" text-anchor="middle" font-weight="700">8</text>
+<text x="360" y="280" class="m" font-size="18" fill="#E2E8F0" text-anchor="middle"><tspan fill="#FCD34D">add</tspan><tspan fill="#E2E8F0">(3, 5)</tspan><tspan fill="#64748B">   // 8</tspan></text>
+</svg>

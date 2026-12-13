@@ -58,6 +58,27 @@
 .theory-block li { margin-bottom: 0.4rem; }
 .theory-block strong { color: var(--text); }
 
+/* Explanatory pictures (SVG) inside theory blocks */
+.lesson-figure { margin: 1.4rem 0 1.6rem; text-align: center; }
+.lesson-figure img {
+  display: block; max-width: 100%; height: auto; margin: 0 auto;
+  border-radius: 14px; border: 1px solid var(--border);
+  background: var(--bg2); box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+}
+.lesson-figure figcaption {
+  max-width: 640px; margin: 0.7rem auto 0;
+  color: var(--text2); font-size: 0.85rem; line-height: 1.55;
+}
+.lesson-figure figcaption code {
+  font-family: var(--mono); font-size: 0.9em; color: #C4B5FD;
+  background: rgba(124,58,237,0.12); padding: 0.05em 0.3em; border-radius: 4px;
+}
+@media (max-width: 640px) {
+  .lesson-figure { margin: 1rem 0 1.2rem; }
+  .lesson-figure img { border-radius: 10px; }
+  .lesson-figure figcaption { font-size: 0.8rem; }
+}
+
 .info-box {
   background: rgba(59,130,246,0.08); border-left: 3px solid #3B82F6;
   border-radius: 0 10px 10px 0; padding: 1rem 1.2rem; margin: 1rem 0;

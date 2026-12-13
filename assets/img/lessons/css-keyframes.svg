@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350" role="img"><title>@keyframes timeline: fadeIn and rainbow</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="350" fill="#13132B"/>
+<rect x="24" y="12" width="672" height="160" rx="16" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="40" y="40" class="m" font-size="15" fill="#C4B5FD" font-weight="700">@keyframes fadeIn</text>
+<text x="680" y="40" class="m" font-size="14" fill="#94A3B8" text-anchor="end">animation: fadeIn 1s ease</text>
+<line x1="120" y1="126" x2="640" y2="126" stroke="#2E2E5A" stroke-width="3" stroke-linecap="round"/>
+<rect x="100" y="80" width="40" height="40" rx="8" fill="#A78BFA" fill-opacity="0.08" stroke="#A78BFA" stroke-width="1.5"/>
+<path d="M120,117 L129,126 L120,135 L111,126 Z" fill="#F59E0B"/>
+<text x="120" y="154" class="m" font-size="14" fill="#FCD34D" text-anchor="middle" font-weight="700">from (0%)</text>
+<rect x="230" y="71.8" width="40" height="40" rx="8" fill="#A78BFA" fill-opacity="0.41"/>
+<circle cx="250" cy="126" r="4" fill="#64748B"/>
+<text x="250" y="154" class="m" font-size="14" fill="#94A3B8" text-anchor="middle">25%</text>
+<rect x="360" y="64" width="40" height="40" rx="8" fill="#A78BFA" fill-opacity="0.8"/>
+<circle cx="380" cy="126" r="4" fill="#64748B"/>
+<text x="380" y="154" class="m" font-size="14" fill="#94A3B8" text-anchor="middle">50%</text>
+<rect x="490" y="60.8" width="40" height="40" rx="8" fill="#A78BFA" fill-opacity="0.96"/>
+<circle cx="510" cy="126" r="4" fill="#64748B"/>
+<text x="510" y="154" class="m" font-size="14" fill="#94A3B8" text-anchor="middle">75%</text>
+<rect x="620" y="60" width="40" height="40" rx="8" fill="#A78BFA" fill-opacity="1" stroke="#A78BFA" stroke-width="1.5"/>
+<path d="M640,117 L649,126 L640,135 L631,126 Z" fill="#F59E0B"/>
+<text x="640" y="154" class="m" font-size="14" fill="#FCD34D" text-anchor="middle" font-weight="700">to (100%)</text>
+<rect x="24" y="184" width="672" height="152" rx="16" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="40" y="212" class="m" font-size="15" fill="#C4B5FD" font-weight="700">@keyframes rainbow</text>
+<text x="680" y="212" class="m" font-size="14" fill="#94A3B8" text-anchor="end">animation: rainbow 4s infinite</text>
+<defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="0"><stop offset="0.0" stop-color="#F59E0B"/><stop offset="0.25" stop-color="#EC4899"/><stop offset="0.5" stop-color="#7C3AED"/><stop offset="0.75" stop-color="#3B82F6"/><stop offset="1.0" stop-color="#F59E0B"/></linearGradient></defs>
+<rect x="120" y="232" width="520" height="30" rx="8" fill="url(#rb)"/>
+<line x1="120" y1="294" x2="640" y2="294" stroke="#2E2E5A" stroke-width="3" stroke-linecap="round"/>
+<line x1="120" y1="262" x2="120" y2="285" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+<path d="M120.0,284 L130.0,294 L120.0,304 L110.0,294 Z" fill="#F59E0B"/>
+<text x="120" y="322" class="m" font-size="14" fill="#94A3B8" text-anchor="middle">0%</text>
+<line x1="250" y1="262" x2="250" y2="285" stroke="#EC4899" stroke-width="2" stroke-linecap="round"/>
+<path d="M250.0,284 L260.0,294 L250.0,304 L240.0,294 Z" fill="#EC4899"/>
+<text x="250" y="322" class="m" font-size="14" fill="#94A3B8" text-anchor="middle">25%</text>
+<line x1="380" y1="262" x2="380" y2="285" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"/>
+<path d="M380.0,284 L390.0,294 L380.0,304 L370.0,294 Z" fill="#7C3AED"/>
+<text x="380" y="322" class="m" font-size="14" fill="#94A3B8" text-anchor="middle">50%</text>
+<line x1="510" y1="262" x2="510" y2="285" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/>
+<path d="M510.0,284 L520.0,294 L510.0,304 L500.0,294 Z" fill="#3B82F6"/>
+<text x="510" y="322" class="m" font-size="14" fill="#94A3B8" text-anchor="middle">75%</text>
+<line x1="640" y1="262" x2="640" y2="285" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+<path d="M640.0,284 L650.0,294 L640.0,304 L630.0,294 Z" fill="#F59E0B"/>
+<text x="640" y="322" class="m" font-size="14" fill="#94A3B8" text-anchor="middle">100%</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img"><title>Obyekt: kalit va qiymat</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="320" fill="#13132B"/>
+<rect x="24" y="16" width="360" height="288" rx="16" fill="#1A1A38" stroke="#A78BFA" stroke-width="2"/>
+<text x="44" y="46" class="m" font-size="17" fill="#E2E8F0"><tspan fill="#C4B5FD">let </tspan><tspan fill="#E2E8F0">student</tspan><tspan fill="#94A3B8"> = {</tspan></text>
+<text x="108" y="78" font-size="14" fill="#94A3B8" text-anchor="middle" font-weight="700">kalit</text>
+<text x="282" y="78" font-size="14" fill="#94A3B8" text-anchor="middle" font-weight="700">qiymat</text>
+<rect x="44" y="88" width="128" height="36" rx="8" fill="#7DD3FC" fill-opacity="0.14" stroke="#7DD3FC" stroke-width="1.5"/>
+<text x="108" y="112" class="m" font-size="16" fill="#7DD3FC" text-anchor="middle" font-weight="700">name</text>
+<text x="186" y="112" class="m" font-size="17" fill="#94A3B8" text-anchor="middle">:</text>
+<rect x="200" y="88" width="164" height="36" rx="8" fill="#13132B" stroke="#2E2E5A" stroke-width="1.5"/>
+<text x="282" y="112" class="m" font-size="16" fill="#6EE7B7" text-anchor="middle" font-weight="700">'Alisher'</text>
+<rect x="44" y="136" width="128" height="36" rx="8" fill="#7DD3FC" fill-opacity="0.14" stroke="#7DD3FC" stroke-width="1.5"/>
+<text x="108" y="160" class="m" font-size="16" fill="#7DD3FC" text-anchor="middle" font-weight="700">age</text>
+<text x="186" y="160" class="m" font-size="17" fill="#94A3B8" text-anchor="middle">:</text>
+<rect x="200" y="136" width="164" height="36" rx="8" fill="#13132B" stroke="#2E2E5A" stroke-width="1.5"/>
+<text x="282" y="160" class="m" font-size="16" fill="#FB923C" text-anchor="middle" font-weight="700">12</text>
+<rect x="44" y="184" width="128" height="36" rx="8" fill="#7DD3FC" fill-opacity="0.14" stroke="#7DD3FC" stroke-width="1.5"/>
+<text x="108" y="208" class="m" font-size="16" fill="#7DD3FC" text-anchor="middle" font-weight="700">city</text>
+<text x="186" y="208" class="m" font-size="17" fill="#94A3B8" text-anchor="middle">:</text>
+<rect x="200" y="184" width="164" height="36" rx="8" fill="#13132B" stroke="#2E2E5A" stroke-width="1.5"/>
+<text x="282" y="208" class="m" font-size="16" fill="#6EE7B7" text-anchor="middle" font-weight="700">'Toshkent'</text>
+<rect x="44" y="232" width="128" height="36" rx="8" fill="#7DD3FC" fill-opacity="0.14" stroke="#7DD3FC" stroke-width="1.5"/>
+<text x="108" y="256" class="m" font-size="16" fill="#7DD3FC" text-anchor="middle" font-weight="700">isActive</text>
+<text x="186" y="256" class="m" font-size="17" fill="#94A3B8" text-anchor="middle">:</text>
+<rect x="200" y="232" width="164" height="36" rx="8" fill="#13132B" stroke="#2E2E5A" stroke-width="1.5"/>
+<text x="282" y="256" class="m" font-size="16" fill="#C4B5FD" text-anchor="middle" font-weight="700">true</text>
+<text x="44" y="296" class="m" font-size="17" fill="#E2E8F0"><tspan fill="#94A3B8">};</tspan></text>
+<rect x="408" y="16" width="288" height="86" rx="12" fill="#0D1117" stroke="#2E2E5A" stroke-width="2"/>
+<text x="428" y="50" class="m" font-size="17" fill="#E2E8F0"><tspan fill="#E2E8F0">student</tspan><tspan fill="#7DD3FC">.name</tspan></text>
+<text x="428" y="82" class="m" font-size="17" fill="#64748B">→</text>
+<text x="452" y="82" class="m" font-size="17" fill="#6EE7B7" font-weight="700">'Alisher'</text>
+<rect x="408" y="114" width="288" height="86" rx="12" fill="#0D1117" stroke="#2E2E5A" stroke-width="2"/>
+<text x="428" y="148" class="m" font-size="17" fill="#E2E8F0"><tspan fill="#E2E8F0">student</tspan><tspan fill="#7DD3FC">['age']</tspan></text>
+<text x="428" y="180" class="m" font-size="17" fill="#64748B">→</text>
+<text x="452" y="180" class="m" font-size="17" fill="#FB923C" font-weight="700">12</text>
+<rect x="408" y="212" width="288" height="86" rx="12" fill="#0D1117" stroke="#2E2E5A" stroke-width="2"/>
+<text x="428" y="246" class="m" font-size="17" fill="#E2E8F0"><tspan fill="#E2E8F0">student</tspan><tspan fill="#7DD3FC">.age</tspan><tspan fill="#94A3B8"> = </tspan><tspan fill="#FB923C">13</tspan></text>
+<text x="428" y="278" class="m" font-size="17" fill="#64748B">→</text>
+<text x="452" y="278" font-size="15" fill="#94A3B8">12 edi, 13 bo'ldi</text>
+</svg>

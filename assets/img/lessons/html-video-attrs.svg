@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380" role="img"><title>video attributes: width, height, poster, controls, autoplay, muted, loop</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="380" fill="#13132B"/>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C1D95"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs>
+<rect x="150" y="56" width="400" height="226" rx="10" fill="url(#sky)"/>
+<circle cx="470" cy="120" r="22" fill="#FCD34D"/>
+<path d="M150,246 L230,140 L290,196 L350,120 L440,246 Z" fill="#1E1B4B" fill-opacity="0.85"/>
+<path d="M300,246 L420,150 L550,246 Z" fill="#312E81"/>
+<circle cx="350" cy="150" r="30" fill="#13132B" fill-opacity="0.7"/>
+<path d="M340,134 L364,150 L340,166 Z" fill="#FFFFFF"/>
+<rect x="150" y="246" width="400" height="36" fill="#13132B" fill-opacity="0.85"/>
+<path d="M164,256 L178,264 L164,272 Z" fill="#E2E8F0"/>
+<line x1="192" y1="264" x2="380" y2="264" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+<line x1="192" y1="264" x2="270" y2="264" stroke="#A78BFA" stroke-width="4" stroke-linecap="round"/>
+<path d="M412,259 H418 L425,253 V275 L418,269 H412 Z" fill="#E2E8F0"/>
+<line x1="430" y1="257" x2="442" y2="271" stroke="#FCA5A5" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="442" y1="257" x2="430" y2="271" stroke="#FCA5A5" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M472,266 A9,9 0 1 1 481,273" fill="none" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M473,263 L471.1,256.3 L477.1,257.3 Z" fill="#E2E8F0"/>
+<path d="M518,261 V256 H523 M530,256 H535 V261 M535,267 V272 H530 M523,272 H518 V267" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="156" y1="34" x2="544" y2="34" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+<path d="M550,34 L541,38.3 L541,29.7 Z" fill="#94A3B8"/>
+<path d="M150,34 L159,29.7 L159,38.3 Z" fill="#94A3B8"/>
+<rect x="284" y="22" width="132" height="24" rx="6" fill="#13132B"/>
+<text x="350" y="40" class="m" font-size="15" fill="#E2E8F0" text-anchor="middle">width="640"</text>
+<line x1="120" y1="62" x2="120" y2="276" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+<path d="M120,282 L115.7,273 L124.3,273 Z" fill="#94A3B8"/>
+<path d="M120,56 L124.3,65 L115.7,65 Z" fill="#94A3B8"/>
+<rect x="108" y="103" width="24" height="132" rx="6" fill="#13132B"/>
+<text x="125" y="169.0" class="m" font-size="15" fill="#E2E8F0" text-anchor="middle" transform="rotate(-90 125 169.0)">height="360"</text>
+<text x="574" y="96" class="m" font-size="16" fill="#FCD34D" font-weight="700">poster</text>
+<line x1="570" y1="91" x2="496" y2="112" stroke="#FCD34D" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="496" cy="112" r="3.5" fill="#FCD34D"/>
+<text x="574" y="176" class="m" font-size="16" fill="#C4B5FD" font-weight="700">autoplay</text>
+<line x1="570" y1="171" x2="384" y2="152" stroke="#C4B5FD" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="384" cy="152" r="3.5" fill="#C4B5FD"/>
+<line x1="280" y1="284" x2="280" y2="302" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="280" cy="284" r="3.5" fill="#93C5FD"/>
+<text x="280" y="318" class="m" font-size="16" fill="#93C5FD" text-anchor="middle" font-weight="700">controls</text>
+<line x1="418" y1="284" x2="418" y2="328" stroke="#FCA5A5" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="418" cy="284" r="3.5" fill="#FCA5A5"/>
+<text x="418" y="344" class="m" font-size="16" fill="#FCA5A5" text-anchor="middle" font-weight="700">muted</text>
+<line x1="478" y1="284" x2="478" y2="302" stroke="#6EE7B7" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="478" cy="284" r="3.5" fill="#6EE7B7"/>
+<text x="478" y="318" class="m" font-size="16" fill="#6EE7B7" text-anchor="middle" font-weight="700">loop</text>
+</svg>

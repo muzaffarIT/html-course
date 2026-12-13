@@ -23,6 +23,7 @@
   <div class="theory-block">
     <h2>🌳 DOM nima?</h2>
     <p><strong>DOM</strong> (Document Object Model) — bu HTML sahifaning obyektlar daraxti ko'rinishidagi tasviri. JavaScript DOMni o'qiy oladi va o'zgartira oladi, shu tariqa sahifani <em>qayta yuklamasdan</em> o'zgartiradi.</p>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/js-dom-tree.svg" alt="DOM daraxti: document → html → head va body; getElementById h1#title ni, querySelector button.btn ni topadi" width="720" height="410" loading="lazy"><figcaption>Brauzer HTML ni obyektlar daraxtiga aylantiradi. JavaScript undan kerakli tugunni topadi va uni o'zgartira oladi.</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">🌳 Elementlarni topish</span><button class="copy-btn">📋 Nusxa olish</button></div>
       <pre><code>// Bitta elementni topish
@@ -83,6 +84,7 @@ el.parentNode.removeChild(el);</code></pre>
 
   <div class="theory-block">
     <h2>🎯 Hodisalar (Events)</h2>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/js-event-flow.uz.svg" alt="Hodisa qanday ishlaydi: tugmani bosish → click hodisasi → ishlovchi funksiya → sahifada son o'zgaradi" width="720" height="340" loading="lazy"><figcaption><code>addEventListener</code> funksiyani hodisaga «obuna» qiladi. Bosish bo'lmaguncha funksiya kutadi; bosilgach sahifani o'zgartiradi.</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">🎯 addEventListener</span><button class="copy-btn">📋 Nusxa olish</button></div>
       <pre><code>const btn = document.getElementById("myBtn");
@@ -331,6 +333,7 @@ el.removeEventListener("click", handler);</code></pre>
     <a href="5-project.uz.html" class="lesson-next-btn">Yakuniy loyiha →</a>
   </div>
 </div>
+<script src="../../assets/js/api-client.js"></script>
 <script src="../../assets/js/main.js"></script>
 <script src="../../assets/js/lesson.js"></script>
 <script>
@@ -338,5 +341,6 @@ el.removeEventListener("click", handler);</code></pre>
   initQuiz({ q1:'b', q2:'b', q3:'c', q4:'b', q5:'b', q6:'b', q7:'b', q8:'b', q9:'c', q10:'b' });
   initCompleteButton('js-4', '5-project.uz.html');
 </script>
+<script src="../../assets/js/ai-mentor.js"></script>
 </body>
 </html>

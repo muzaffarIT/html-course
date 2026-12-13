@@ -29,6 +29,7 @@
       <li><strong>Padding</strong> (ichki chekinish) — ramka ichidagi bo'sh joy</li>
       <li><strong>Content</strong> (tarkib) — matn yoki rasmning o'zi</li>
     </ol>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/css-box-model.svg" alt="Blok modeli: tashqarida margin, keyin border, ichkarida padding, markazda content" width="720" height="380" loading="lazy"><figcaption>Quti ichkaridan tashqariga: <code>content</code> → <code>padding</code> → <code>border</code> → <code>margin</code>. <code>padding</code> — ramka ichida, <code>margin</code> — tashqarida.</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">📦 Box Model misoli</span><button class="copy-btn">📋 Nusxa olish</button></div>
       <pre><code>.box {
@@ -60,6 +61,7 @@
 
   <div class="theory-block">
     <h2>🔧 box-sizing: border-box</h2>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/css-box-sizing.svg" alt="content-box da 200px kenglikka padding va border qo'shilib 244px bo'ladi, border-box da esa butun quti roppa-rosa 200px" width="720" height="300" loading="lazy"><figcaption><code>content-box</code>: <code>width</code> — faqat kontent, <code>padding</code> va <code>border</code> qo'shiladi. <code>border-box</code>: <code>width</code> — butun quti.</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">🔧 box-sizing</span><button class="copy-btn">📋 Nusxa olish</button></div>
       <pre><code>/* Eng yaxshi usul — har doim CSS boshiga qo'sh */
@@ -281,6 +283,7 @@ outline-offset: 3px;</code></pre>
     <a href="5-display-flex.uz.html" class="lesson-next-btn">Keyingi dars →</a>
   </div>
 </div>
+<script src="../../assets/js/api-client.js"></script>
 <script src="../../assets/js/main.js"></script>
 <script src="../../assets/js/lesson.js"></script>
 <script>
@@ -288,5 +291,6 @@ outline-offset: 3px;</code></pre>
   initQuiz({ q1:'c', q2:'b', q3:'b', q4:'b', q5:'b', q6:'c', q7:'b', q8:'b', q9:'b', q10:'b' });
   initCompleteButton('css-4', '5-display-flex.uz.html');
 </script>
+<script src="../../assets/js/ai-mentor.js"></script>
 </body>
 </html>

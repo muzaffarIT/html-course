@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img"><title>HTML teg tuzilishi</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="300" fill="#13132B"/>
+<rect x="91.2" y="110" width="537.6" height="62" rx="12" fill="#0D1117" stroke="#2E2E5A" stroke-width="2"/>
+<text x="115.2" y="150" class="m" font-size="24" fill="#7DD3FC" textLength="28.8" lengthAdjust="spacing">&lt;p</text>
+<text x="158.4" y="150" class="m" font-size="24" fill="#A5F3FC" textLength="72" lengthAdjust="spacing">class</text>
+<text x="230.4" y="150" class="m" font-size="24" fill="#94A3B8">=</text>
+<text x="244.8" y="150" class="m" font-size="24" fill="#6EE7B7" textLength="100.8" lengthAdjust="spacing">"intro"</text>
+<text x="345.6" y="150" class="m" font-size="24" fill="#7DD3FC">&gt;</text>
+<text x="360" y="150" class="m" font-size="24" fill="#E2E8F0" textLength="187.2" lengthAdjust="spacing">Salom, dunyo!</text>
+<text x="547.2" y="150" class="m" font-size="24" fill="#7DD3FC" textLength="57.6" lengthAdjust="spacing">&lt;/p&gt;</text>
+<line x1="194.4" y1="106" x2="194.4" y2="94" stroke="#A5F3FC" stroke-width="2" stroke-linecap="round"/>
+<text x="194.4" y="88" font-size="16" fill="#A5F3FC" text-anchor="middle" font-weight="700">nom</text>
+<line x1="295.2" y1="106" x2="295.2" y2="94" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round"/>
+<text x="295.2" y="88" font-size="16" fill="#6EE7B7" text-anchor="middle" font-weight="700">qiymat</text>
+<path d="M158.4,68 V58 H345.6 V68" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="252" y="46" font-size="17" fill="#FCD34D" text-anchor="middle" font-weight="700">atribut</text>
+<path d="M117.2,178 V188 H358 V178" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237.6" y="210" font-size="16" fill="#A78BFA" text-anchor="middle" font-weight="700">ochuvchi</text>
+<text x="237.6" y="230" font-size="16" fill="#A78BFA" text-anchor="middle" font-weight="700">teg</text>
+<path d="M362,178 V188 H545.2 V178" fill="none" stroke="#6EE7B7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="453.6" y="210" font-size="16" fill="#6EE7B7" text-anchor="middle" font-weight="700">kontent</text>
+<path d="M549.2,178 V188 H602.8 V178" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600" y="210" font-size="16" fill="#A78BFA" text-anchor="middle" font-weight="700">yopuvchi</text>
+<text x="600" y="230" font-size="16" fill="#A78BFA" text-anchor="middle" font-weight="700">teg</text>
+<path d="M115.2,244 V254 H604.8 V244" fill="none" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="360" y="282" font-size="18" fill="#C4B5FD" text-anchor="middle" font-weight="700">element = hammasi birga</text>
+</svg>

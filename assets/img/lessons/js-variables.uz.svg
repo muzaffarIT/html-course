@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" role="img"><title>O'zgaruvchilar — nomli qutilar</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="330" fill="#13132B"/>
+<text x="360" y="40" font-size="18" fill="#E2E8F0" text-anchor="middle" font-weight="700">o'zgaruvchi = nomli quti</text>
+<text x="108" y="92" class="m" font-size="17" fill="#C4B5FD" text-anchor="middle" font-weight="700">let</text>
+<path d="M33,140 L21,116 L96,116 L108,140 Z" fill="#F59E0B" fill-opacity="0.3" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108,140 L120,116 L195,116 L183,140 Z" fill="#F59E0B" fill-opacity="0.3" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="33" y="140" width="150" height="108" rx="4" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-width="2"/>
+<text x="108" y="170" class="m" font-size="15" fill="#64748B" text-anchor="middle">"Alisher"</text>
+<line x1="70" y1="165" x2="146" y2="165" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round"/>
+<text x="108" y="197" class="m" font-size="19" fill="#6EE7B7" text-anchor="middle" font-weight="700">"Malika"</text>
+<rect x="73" y="212" width="70" height="26" rx="13" fill="#13132B" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="108" y="230" class="m" font-size="15" fill="#E2E8F0" text-anchor="middle">name</text>
+<text x="276" y="92" class="m" font-size="17" fill="#C4B5FD" text-anchor="middle" font-weight="700">let</text>
+<path d="M201,140 L189,116 L264,116 L276,140 Z" fill="#F59E0B" fill-opacity="0.3" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M276,140 L288,116 L363,116 L351,140 Z" fill="#F59E0B" fill-opacity="0.3" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="201" y="140" width="150" height="108" rx="4" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-width="2"/>
+<text x="276" y="190" class="m" font-size="20" fill="#FB923C" text-anchor="middle" font-weight="700">14</text>
+<rect x="241" y="212" width="70" height="26" rx="13" fill="#13132B" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="276" y="230" class="m" font-size="15" fill="#E2E8F0" text-anchor="middle">age</text>
+<text x="444" y="92" class="m" font-size="17" fill="#C4B5FD" text-anchor="middle" font-weight="700">let</text>
+<path d="M369,140 L357,116 L432,116 L444,140 Z" fill="#F59E0B" fill-opacity="0.3" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M444,140 L456,116 L531,116 L519,140 Z" fill="#F59E0B" fill-opacity="0.3" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="369" y="140" width="150" height="108" rx="4" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-width="2"/>
+<text x="444" y="190" class="m" font-size="20" fill="#C4B5FD" text-anchor="middle" font-weight="700">true</text>
+<rect x="390.8" y="212" width="106.3" height="26" rx="13" fill="#13132B" stroke="#F59E0B" stroke-width="1.5"/>
+<text x="444" y="230" class="m" font-size="15" fill="#E2E8F0" text-anchor="middle">isStudent</text>
+<text x="612" y="92" class="m" font-size="17" fill="#93C5FD" text-anchor="middle" font-weight="700">const</text>
+<path d="M537,140 L525,116 L600,116 L612,140 Z" fill="#3B82F6" fill-opacity="0.3" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M612,140 L624,116 L699,116 L687,140 Z" fill="#3B82F6" fill-opacity="0.3" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="537" y="140" width="150" height="108" rx="4" fill="#3B82F6" fill-opacity="0.16" stroke="#3B82F6" stroke-width="2"/>
+<text x="612" y="190" class="m" font-size="20" fill="#93C5FD" text-anchor="middle" font-weight="700">3.14159</text>
+<rect x="577" y="212" width="70" height="26" rx="13" fill="#13132B" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="612" y="230" class="m" font-size="15" fill="#E2E8F0" text-anchor="middle">PI</text>
+<path d="M663,102 V97 A6,6 0 0 1 675,97 V102" fill="none" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="659" y="102" width="20" height="15" rx="3" fill="#93C5FD"/>
+<text x="33" y="286" class="m" font-size="15" fill="#E2E8F0">name = "Malika";</text>
+<circle cx="197.4" cy="281" r="11" fill="#10B981"/>
+<path d="M192.45000000000002,281 L196.3,285.18 L202.9,277.15" fill="none" stroke="#13132B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="537" y="286" class="m" font-size="15" fill="#E2E8F0">PI = 3;</text>
+<circle cx="620" cy="281" r="11" fill="#EF4444"/>
+<line x1="615.8" y1="276.8" x2="624.2" y2="285.2" stroke="#13132B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="615.8" y1="285.2" x2="624.2" y2="276.8" stroke="#13132B" stroke-width="2.6" stroke-linecap="round"/>
+<text x="537" y="312" class="m" font-size="14" fill="#FCA5A5">TypeError</text>
+<text x="33" y="312" font-size="14" fill="#6EE7B7">let o'zgartirsa bo'ladi</text>
+</svg>

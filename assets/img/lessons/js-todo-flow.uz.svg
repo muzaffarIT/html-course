@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="370" viewBox="0 0 720 370" role="img"><title>To-Do app</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="370" fill="#13132B"/>
+<rect x="24" y="16" width="270" height="338" rx="16" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="44" y="50" font-size="20" fill="#E2E8F0" font-weight="700">To-Do</text>
+<rect x="44" y="66" width="186" height="36" rx="8" fill="#13132B" stroke="#2E2E5A" stroke-width="2"/>
+<text x="56" y="89" font-size="15" fill="#64748B">Yangi vazifa…</text>
+<rect x="238" y="66" width="36" height="36" rx="8" fill="#7C3AED"/>
+<text x="256" y="91" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="700">+</text>
+<rect x="44" y="118" width="230" height="40" rx="8" fill="#1E1E40"/>
+<rect x="56" y="128" width="20" height="20" rx="5" fill="#10B981"/>
+<path d="M60,138 L64,143 L72,133" fill="none" stroke="#13132B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="86" y="144" font-size="15" fill="#64748B">Uy vazifasi</text>
+<line x1="86" y1="139" x2="159.4" y2="139" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+<text x="262" y="144" font-size="18" fill="#FCA5A5" text-anchor="middle" font-weight="700">×</text>
+<rect x="44" y="168" width="230" height="40" rx="8" fill="#1E1E40"/>
+<rect x="56" y="178" width="20" height="20" rx="5" fill="none" stroke="#94A3B8" stroke-width="2"/>
+<text x="86" y="194" font-size="15" fill="#E2E8F0">CSS o'rganish</text>
+<text x="262" y="194" font-size="18" fill="#FCA5A5" text-anchor="middle" font-weight="700">×</text>
+<rect x="44" y="218" width="230" height="40" rx="8" fill="#1E1E40"/>
+<rect x="56" y="228" width="20" height="20" rx="5" fill="none" stroke="#94A3B8" stroke-width="2"/>
+<text x="86" y="244" font-size="15" fill="#E2E8F0">Kitob o'qish</text>
+<text x="262" y="244" font-size="18" fill="#FCA5A5" text-anchor="middle" font-weight="700">×</text>
+<rect x="44" y="282" width="79.9" height="28" rx="14" fill="#7C3AED"/>
+<text x="84" y="301" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">Hammasi</text>
+<rect x="129.9" y="282" width="45.8" height="28" rx="14" fill="#1E1E40"/>
+<text x="152.8" y="301" font-size="14" fill="#94A3B8" text-anchor="middle" font-weight="700">Faol</text>
+<rect x="181.7" y="282" width="92.5" height="28" rx="14" fill="#1E1E40"/>
+<text x="227.9" y="301" font-size="14" fill="#94A3B8" text-anchor="middle" font-weight="700">Bajarilgan</text>
+<rect x="330" y="16" width="366" height="50" rx="12" fill="#1E1E40" stroke="#A78BFA" stroke-width="1.5"/>
+<text x="513" y="38" font-size="15" fill="#E2E8F0" text-anchor="middle" font-weight="700">qo'shish · belgilash · o'chirish</text>
+<text x="513" y="58" class="m" font-size="13.5" fill="#94A3B8" text-anchor="middle">addTask() · toggleTask() · deleteTask()</text>
+<line x1="513" y1="70" x2="513" y2="92" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M513,98 L508.7,89 L517.3,89 Z" fill="#94A3B8"/>
+<rect x="408" y="100" width="210" height="50" rx="12" fill="#F59E0B" fill-opacity="0.18" stroke="#F59E0B" stroke-width="2"/>
+<text x="513" y="132" class="m" font-size="18" fill="#E2E8F0" text-anchor="middle"><tspan fill="#FCD34D">tasks</tspan><tspan fill="#E2E8F0"> = [ … ]</tspan></text>
+<path d="M470,152 C450,175 430,180 420,196" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M418,200 L417.9,190 L425.7,193.7 Z" fill="#94A3B8"/>
+<path d="M556,152 C576,175 596,180 606,196" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M608,200 L600.3,193.7 L608.1,190 Z" fill="#94A3B8"/>
+<rect x="336" y="202" width="160" height="54" rx="12" fill="#3B82F6" fill-opacity="0.18" stroke="#3B82F6" stroke-width="2"/>
+<text x="416" y="226" class="m" font-size="17" fill="#93C5FD" text-anchor="middle" font-weight="700">render()</text>
+<text x="416" y="246" font-size="14" fill="#94A3B8" text-anchor="middle">ro'yxatni chizadi</text>
+<rect x="530" y="202" width="160" height="54" rx="12" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-width="2"/>
+<text x="610" y="226" class="m" font-size="17" fill="#6EE7B7" text-anchor="middle" font-weight="700">save()</text>
+<text x="610" y="246" font-size="14" fill="#94A3B8" text-anchor="middle">saqlaydi</text>
+<path d="M336,229 C318,229 312,214 300,214" fill="none" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M298,214 L307,209.7 L307,218.3 Z" fill="#93C5FD"/>
+<line x1="610" y1="258" x2="610" y2="278" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M610,284 L605.7,275 L614.3,275 Z" fill="#94A3B8"/>
+<path d="M540,296 V334 A70,12 0 0 0 680,334 V296" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="610" cy="296" rx="70" ry="12" fill="#F59E0B" fill-opacity=".3" stroke="#F59E0B" stroke-width="2"/>
+<text x="610" y="330" class="m" font-size="15" fill="#FCD34D" text-anchor="middle" font-weight="700">localStorage</text>
+<path d="M680,318 H692 Q704,318 704,306 V137 Q704,125 692,125 H628" fill="none" stroke="#FCD34D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M622,125 L630.1,121.1 L630.1,128.9 Z" fill="#FCD34D"/>
+<text x="698" y="148" font-size="14" fill="#FCD34D" text-anchor="end">ishga tushganda</text>
+</svg>

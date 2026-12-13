@@ -26,6 +26,7 @@
   <div class="theory-block">
     <h2>📐 Что такое CSS Grid?</h2>
     <p><strong>CSS Grid</strong> — это двумерная система раскладки с рядами и колонками. В отличие от Flexbox (одно измерение), Grid работает в двух измерениях.</p>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/css-grid-lines.svg" alt="Сетка из трёх колонок по 1fr с отступами gap; большая карточка занимает 2 колонки и 2 ряда" width="720" height="430" loading="lazy"><figcaption>Цифры — номера линий сетки. <code>span 2</code> растягивает элемент на две ячейки, а <code>gap</code> задаёт промежутки.</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">📐 Базовый Grid</span><button class="copy-btn">📋 Копировать</button></div>
       <pre><code>.container {
@@ -52,6 +53,7 @@
 
   <div class="theory-block">
     <h2>🗺️ Grid Areas — именованные зоны</h2>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/css-grid-areas.svg" alt="Слева код grid-template-areas, справа получившийся макет: header сверху, sidebar и main посередине, footer снизу" width="720" height="310" loading="lazy"><figcaption>Каждая строка в кавычках — ряд сетки. Одно имя, написанное дважды, растягивает зону на две колонки.</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">🗺️ Grid template areas</span><button class="copy-btn">📋 Копировать</button></div>
       <pre><code>.page {
@@ -184,6 +186,7 @@ footer  { grid-area: footer;  }</code></pre>
   </div>
 </div>
 
+<script src="../../assets/js/api-client.js"></script>
 <script src="../../assets/js/main.js"></script>
 <script src="../../assets/js/lesson.js"></script>
 <script src="../../assets/js/i18n.js"></script>
@@ -192,5 +195,6 @@ footer  { grid-area: footer;  }</code></pre>
   initQuiz({ q1:'b', q2:'b', q3:'c', q4:'b', q5:'b', q6:'b', q7:'c', q8:'b', q9:'b', q10:'b' });
   initCompleteButton('css-8', '9-css-project.html');
 </script>
+<script src="../../assets/js/ai-mentor.js"></script>
 </body>
 </html>

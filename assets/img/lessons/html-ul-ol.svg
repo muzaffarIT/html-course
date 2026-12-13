@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" role="img"><title>ul vs ol: bullets and numbers</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="330" fill="#13132B"/>
+<rect x="24" y="20" width="324" height="290" rx="16" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<rect x="40" y="36" width="292" height="128" rx="10" fill="#0D1117" stroke="#2E2E5A" stroke-width="2"/>
+<text x="56" y="62" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#C4B5FD">&lt;ul&gt;</tspan></text>
+<text x="56" y="84" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#7DD3FC">  &lt;li&gt;</tspan><tspan fill="#E2E8F0">HTML</tspan><tspan fill="#7DD3FC">&lt;/li&gt;</tspan></text>
+<text x="56" y="106" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#7DD3FC">  &lt;li&gt;</tspan><tspan fill="#E2E8F0">CSS</tspan><tspan fill="#7DD3FC">&lt;/li&gt;</tspan></text>
+<text x="56" y="128" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#7DD3FC">  &lt;li&gt;</tspan><tspan fill="#E2E8F0">JavaScript</tspan><tspan fill="#7DD3FC">&lt;/li&gt;</tspan></text>
+<text x="56" y="150" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#C4B5FD">&lt;/ul&gt;</tspan></text>
+<line x1="186" y1="172" x2="186" y2="194" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M186,200 L181.7,191 L190.3,191 Z" fill="#64748B"/>
+<rect x="40" y="208" width="292" height="90" rx="10" fill="#F8FAFC"/>
+<circle cx="68" cy="231" r="4.5" fill="#1E1E40"/>
+<text x="84" y="236" font-size="17" fill="#1E1E40">HTML</text>
+<circle cx="68" cy="257" r="4.5" fill="#1E1E40"/>
+<text x="84" y="262" font-size="17" fill="#1E1E40">CSS</text>
+<circle cx="68" cy="283" r="4.5" fill="#1E1E40"/>
+<text x="84" y="288" font-size="17" fill="#1E1E40">JavaScript</text>
+<rect x="372" y="20" width="324" height="290" rx="16" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<rect x="388" y="36" width="292" height="128" rx="10" fill="#0D1117" stroke="#2E2E5A" stroke-width="2"/>
+<text x="404" y="62" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#FCD34D">&lt;ol&gt;</tspan></text>
+<text x="404" y="84" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#7DD3FC">  &lt;li&gt;</tspan><tspan fill="#E2E8F0">HTML</tspan><tspan fill="#7DD3FC">&lt;/li&gt;</tspan></text>
+<text x="404" y="106" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#7DD3FC">  &lt;li&gt;</tspan><tspan fill="#E2E8F0">CSS</tspan><tspan fill="#7DD3FC">&lt;/li&gt;</tspan></text>
+<text x="404" y="128" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#7DD3FC">  &lt;li&gt;</tspan><tspan fill="#E2E8F0">JavaScript</tspan><tspan fill="#7DD3FC">&lt;/li&gt;</tspan></text>
+<text x="404" y="150" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#FCD34D">&lt;/ol&gt;</tspan></text>
+<line x1="534" y1="172" x2="534" y2="194" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M534,200 L529.7,191 L538.3,191 Z" fill="#64748B"/>
+<rect x="388" y="208" width="292" height="90" rx="10" fill="#F8FAFC"/>
+<text x="422" y="236" font-size="17" fill="#1E1E40" text-anchor="end" font-weight="700">1.</text>
+<text x="432" y="236" font-size="17" fill="#1E1E40">HTML</text>
+<text x="422" y="262" font-size="17" fill="#1E1E40" text-anchor="end" font-weight="700">2.</text>
+<text x="432" y="262" font-size="17" fill="#1E1E40">CSS</text>
+<text x="422" y="288" font-size="17" fill="#1E1E40" text-anchor="end" font-weight="700">3.</text>
+<text x="432" y="288" font-size="17" fill="#1E1E40">JavaScript</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="336" viewBox="0 0 720 336" role="img"><title>Типы данных</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="336" fill="#13132B"/>
+<rect x="24" y="16" width="216" height="148" rx="14" fill="#1A1A38" stroke="#6EE7B7" stroke-width="1.5" stroke-opacity="0.5"/>
+<text x="40" y="46" class="m" font-size="17" fill="#6EE7B7" font-weight="700">string</text>
+<text x="224" y="46" font-size="14" fill="#94A3B8" text-anchor="end">строка</text>
+<text x="132" y="102" class="m" font-size="24" fill="#E2E8F0" text-anchor="middle" font-weight="700">"Привет"</text>
+<text x="132" y="144" class="m" font-size="14" fill="#E2E8F0" text-anchor="middle"><tspan fill="#64748B">typeof → </tspan><tspan fill="#6EE7B7">"string"</tspan></text>
+<rect x="252" y="16" width="216" height="148" rx="14" fill="#1A1A38" stroke="#FB923C" stroke-width="1.5" stroke-opacity="0.5"/>
+<text x="268" y="46" class="m" font-size="17" fill="#FB923C" font-weight="700">number</text>
+<text x="452" y="46" font-size="14" fill="#94A3B8" text-anchor="end">число</text>
+<text x="360" y="102" class="m" font-size="28" fill="#E2E8F0" text-anchor="middle" font-weight="700">14</text>
+<text x="360" y="144" class="m" font-size="14" fill="#E2E8F0" text-anchor="middle"><tspan fill="#64748B">typeof → </tspan><tspan fill="#FB923C">"number"</tspan></text>
+<rect x="480" y="16" width="216" height="148" rx="14" fill="#1A1A38" stroke="#C4B5FD" stroke-width="1.5" stroke-opacity="0.5"/>
+<text x="496" y="46" class="m" font-size="17" fill="#C4B5FD" font-weight="700">boolean</text>
+<text x="680" y="46" font-size="14" fill="#94A3B8" text-anchor="end">да / нет</text>
+<text x="588" y="102" class="m" font-size="26" fill="#E2E8F0" text-anchor="middle" font-weight="700">true</text>
+<text x="588" y="144" class="m" font-size="14" fill="#E2E8F0" text-anchor="middle"><tspan fill="#64748B">typeof → </tspan><tspan fill="#C4B5FD">"boolean"</tspan></text>
+<rect x="24" y="172" width="330" height="148" rx="14" fill="#1A1A38" stroke="#FCD34D" stroke-width="1.5" stroke-opacity="0.5"/>
+<text x="40" y="202" class="m" font-size="17" fill="#FCD34D" font-weight="700">array</text>
+<text x="338" y="202" font-size="14" fill="#94A3B8" text-anchor="end">массив</text>
+<text x="189" y="258" class="m" font-size="19" fill="#E2E8F0" text-anchor="middle" font-weight="700">["яблоко", "банан"]</text>
+<text x="189" y="300" class="m" font-size="14" fill="#E2E8F0" text-anchor="middle"><tspan fill="#64748B">typeof → </tspan><tspan fill="#FCD34D">"object"</tspan></text>
+<rect x="366" y="172" width="330" height="148" rx="14" fill="#1A1A38" stroke="#7DD3FC" stroke-width="1.5" stroke-opacity="0.5"/>
+<text x="382" y="202" class="m" font-size="17" fill="#7DD3FC" font-weight="700">object</text>
+<text x="680" y="202" font-size="14" fill="#94A3B8" text-anchor="end">объект</text>
+<text x="531" y="258" class="m" font-size="17" fill="#E2E8F0" text-anchor="middle" font-weight="700">{ name: "Алишер", age: 14 }</text>
+<text x="531" y="300" class="m" font-size="14" fill="#E2E8F0" text-anchor="middle"><tspan fill="#64748B">typeof → </tspan><tspan fill="#7DD3FC">"object"</tspan></text>
+</svg>

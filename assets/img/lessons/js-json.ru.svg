@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img"><title>JSON round trip</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="300" fill="#13132B"/>
+<rect x="24" y="70" width="210" height="140" rx="14" fill="#1A1A38" stroke="#A78BFA" stroke-width="2"/>
+<text x="129" y="98" font-size="15" fill="#E2E8F0" text-anchor="middle" font-weight="700">массив</text>
+<rect x="300" y="70" width="196" height="140" rx="14" fill="#1A1A38" stroke="#F59E0B" stroke-width="2"/>
+<text x="398" y="98" font-size="15" fill="#E2E8F0" text-anchor="middle" font-weight="700">строка</text>
+<rect x="566" y="70" width="130" height="140" rx="14" fill="#1A1A38" stroke="#10B981" stroke-width="2"/>
+<text x="631" y="98" class="m" font-size="15" fill="#10B981" text-anchor="middle" font-weight="700">localStorage</text>
+<text x="40" y="140" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#94A3B8">[{ </tspan><tspan fill="#7DD3FC">text</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#6EE7B7">"Уроки"</tspan><tspan fill="#94A3B8">,</tspan></text>
+<text x="40" y="166" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#94A3B8">   </tspan><tspan fill="#7DD3FC">done</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#C4B5FD">true</tspan><tspan fill="#94A3B8"> }]</tspan></text>
+<text x="314" y="140" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#FCD34D">'[{"text":"Уроки",</tspan></text>
+<text x="314" y="166" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#FCD34D">  "done":true}]'</tspan></text>
+<rect x="586" y="122" width="90" height="64" rx="8" fill="#10B981" fill-opacity="0.15" stroke="#10B981" stroke-width="1.5"/>
+<text x="631" y="148" class="m" font-size="14" fill="#7DD3FC" text-anchor="middle">"tasks"</text>
+<text x="631" y="172" class="m" font-size="14" fill="#FCD34D" text-anchor="middle">'[{…}]'</text>
+<path d="M129,68 C150,24 380,24 398,64" fill="none" stroke="#FCD34D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M398,68 L391.5,60.4 L399.9,58.2 Z" fill="#FCD34D"/>
+<text x="264" y="30" class="m" font-size="15" fill="#FCD34D" text-anchor="middle" font-weight="700">JSON.stringify()</text>
+<path d="M440,68 C470,34 600,34 626,64" fill="none" stroke="#6EE7B7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M628,68 L620.8,61 L629,58.1 Z" fill="#6EE7B7"/>
+<text x="560" y="34" class="m" font-size="15" fill="#6EE7B7" text-anchor="middle" font-weight="700">setItem</text>
+<path d="M626,212 C600,250 470,250 440,214" fill="none" stroke="#6EE7B7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M438,210 L445.2,217 L437,219.9 Z" fill="#6EE7B7"/>
+<text x="560" y="266" class="m" font-size="15" fill="#6EE7B7" text-anchor="middle" font-weight="700">getItem</text>
+<path d="M398,212 C380,262 150,262 129,214" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128,210 L134.5,217.6 L126.1,219.8 Z" fill="#A78BFA"/>
+<text x="264" y="284" class="m" font-size="15" fill="#C4B5FD" text-anchor="middle" font-weight="700">JSON.parse()</text>
+</svg>

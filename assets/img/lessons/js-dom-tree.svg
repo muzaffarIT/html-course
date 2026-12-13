@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="410" viewBox="0 0 720 410" role="img"><title>DOM tree and how JavaScript finds elements in it</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="410" fill="#13132B"/>
+<path d="M360,54 V69.0 H360 V84" fill="none" stroke="#2E2E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360,124 V139.0 H170 V154" fill="none" stroke="#2E2E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360,124 V139.0 H510 V154" fill="none" stroke="#2E2E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170,194 V209.0 H170 V224" fill="none" stroke="#2E2E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M510,194 V209.0 H380 V224" fill="none" stroke="#2E2E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M510,194 V209.0 H510 V224" fill="none" stroke="#2E2E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M510,194 V209.0 H640 V224" fill="none" stroke="#2E2E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M510,264 V279.0 H510 V294" fill="none" stroke="#2E2E5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="285" y="14" width="150" height="40" rx="10" fill="#64748B" fill-opacity="0.22" stroke="#64748B" stroke-width="1.5"/>
+<text x="360" y="40" class="m" font-size="15" fill="#E2E8F0" text-anchor="middle" font-weight="700">document</text>
+<rect x="300" y="84" width="120" height="40" rx="10" fill="#7C3AED" fill-opacity="0.22" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="360" y="110" class="m" font-size="15" fill="#C4B5FD" text-anchor="middle" font-weight="700">html</text>
+<rect x="110" y="154" width="120" height="40" rx="10" fill="#3B82F6" fill-opacity="0.22" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="170" y="180" class="m" font-size="15" fill="#93C5FD" text-anchor="middle" font-weight="700">head</text>
+<rect x="450" y="154" width="120" height="40" rx="10" fill="#10B981" fill-opacity="0.22" stroke="#10B981" stroke-width="1.5"/>
+<text x="510" y="180" class="m" font-size="15" fill="#6EE7B7" text-anchor="middle" font-weight="700">body</text>
+<rect x="110" y="224" width="120" height="40" rx="10" fill="#3B82F6" fill-opacity="0.22" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="170" y="250" class="m" font-size="15" fill="#93C5FD" text-anchor="middle" font-weight="700">title</text>
+<rect x="322" y="224" width="116" height="40" rx="10" fill="#10B981" fill-opacity="0.22" stroke="#F59E0B" stroke-width="3"/>
+<text x="380" y="250" class="m" font-size="15" fill="#6EE7B7" text-anchor="middle" font-weight="700">h1#title</text>
+<rect x="452" y="224" width="116" height="40" rx="10" fill="#10B981" fill-opacity="0.22" stroke="#10B981" stroke-width="1.5"/>
+<text x="510" y="250" class="m" font-size="15" fill="#6EE7B7" text-anchor="middle" font-weight="700">div.card</text>
+<rect x="582" y="224" width="116" height="40" rx="10" fill="#10B981" fill-opacity="0.22" stroke="#F59E0B" stroke-width="3"/>
+<text x="640" y="250" class="m" font-size="15" fill="#6EE7B7" text-anchor="middle" font-weight="700">button.btn</text>
+<rect x="465" y="294" width="90" height="40" rx="10" fill="#10B981" fill-opacity="0.22" stroke="#10B981" stroke-width="1.5"/>
+<text x="510" y="320" class="m" font-size="15" fill="#6EE7B7" text-anchor="middle" font-weight="700">p</text>
+<text x="24" y="362" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#94A3B8">document.</tspan><tspan fill="#FCD34D">getElementById</tspan><tspan fill="#6EE7B7">("title")</tspan></text>
+<text x="24" y="392" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#94A3B8">document.</tspan><tspan fill="#FCD34D">querySelector</tspan><tspan fill="#6EE7B7">(".btn")</tspan></text>
+<path d="M336,357 H380 V266" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380,266 L383.9,274.1 L376.1,274.1 Z" fill="#F59E0B"/>
+<path d="M318,387 H640 V266" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M640,266 L643.9,274.1 L636.1,274.1 Z" fill="#F59E0B"/>
+</svg>

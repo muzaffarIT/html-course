@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img"><title>HTML entities: &amp;lt; &amp;gt; &amp;amp; &amp;quot; &amp;copy; &amp;mdash;</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="300" fill="#13132B"/>
+<rect x="24" y="24" width="360" height="64" rx="12" fill="#0D1117" stroke="#2E2E5A" stroke-width="2"/>
+<text x="64" y="64" class="m" font-size="22" fill="#7DD3FC" textLength="39.6" lengthAdjust="spacing">&lt;p&gt;</text>
+<text x="103.6" y="64" class="m" font-size="22" fill="#E2E8F0">2</text>
+<text x="130" y="64" class="m" font-size="22" fill="#FCD34D" textLength="52.8" lengthAdjust="spacing">&amp;lt;</text>
+<text x="196" y="64" class="m" font-size="22" fill="#E2E8F0">5</text>
+<text x="209.2" y="64" class="m" font-size="22" fill="#7DD3FC" textLength="52.8" lengthAdjust="spacing">&lt;/p&gt;</text>
+<line x1="396" y1="56" x2="436.8" y2="56" stroke="#A78BFA" stroke-width="3" stroke-linecap="round"/>
+<path d="M444,56 L433.2,61.2 L433.2,50.8 Z" fill="#A78BFA"/>
+<rect x="456" y="24" width="240" height="64" rx="12" fill="#F8FAFC"/>
+<text x="576" y="66" font-size="28" fill="#1E1E40" text-anchor="middle" font-weight="700">2 &lt; 5</text>
+<rect x="17" y="116" width="106" height="164" rx="14" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="70" y="150" class="m" font-size="17" fill="#FCD34D" text-anchor="middle">&amp;lt;</text>
+<line x1="70" y1="164" x2="70" y2="190.6" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+<path d="M70,196 L66.1,187.9 L73.9,187.9 Z" fill="#64748B"/>
+<text x="70" y="254" font-size="40" fill="#E2E8F0" text-anchor="middle" font-weight="700">&lt;</text>
+<rect x="133" y="116" width="106" height="164" rx="14" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="186" y="150" class="m" font-size="17" fill="#FCD34D" text-anchor="middle">&amp;gt;</text>
+<line x1="186" y1="164" x2="186" y2="190.6" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+<path d="M186,196 L182.1,187.9 L189.9,187.9 Z" fill="#64748B"/>
+<text x="186" y="254" font-size="40" fill="#E2E8F0" text-anchor="middle" font-weight="700">&gt;</text>
+<rect x="249" y="116" width="106" height="164" rx="14" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="302" y="150" class="m" font-size="17" fill="#FCD34D" text-anchor="middle">&amp;amp;</text>
+<line x1="302" y1="164" x2="302" y2="190.6" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+<path d="M302,196 L298.1,187.9 L305.9,187.9 Z" fill="#64748B"/>
+<text x="302" y="254" font-size="40" fill="#E2E8F0" text-anchor="middle" font-weight="700">&amp;</text>
+<rect x="365" y="116" width="106" height="164" rx="14" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="418" y="150" class="m" font-size="17" fill="#FCD34D" text-anchor="middle">&amp;quot;</text>
+<line x1="418" y1="164" x2="418" y2="190.6" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+<path d="M418,196 L414.1,187.9 L421.9,187.9 Z" fill="#64748B"/>
+<text x="418" y="254" font-size="40" fill="#E2E8F0" text-anchor="middle" font-weight="700">"</text>
+<rect x="481" y="116" width="106" height="164" rx="14" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="534" y="150" class="m" font-size="17" fill="#FCD34D" text-anchor="middle">&amp;copy;</text>
+<line x1="534" y1="164" x2="534" y2="190.6" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+<path d="M534,196 L530.1,187.9 L537.9,187.9 Z" fill="#64748B"/>
+<text x="534" y="254" font-size="40" fill="#E2E8F0" text-anchor="middle" font-weight="700">©</text>
+<rect x="597" y="116" width="106" height="164" rx="14" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="650" y="150" class="m" font-size="17" fill="#FCD34D" text-anchor="middle">&amp;mdash;</text>
+<line x1="650" y1="164" x2="650" y2="190.6" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+<path d="M650,196 L646.1,187.9 L653.9,187.9 Z" fill="#64748B"/>
+<text x="650" y="254" font-size="40" fill="#E2E8F0" text-anchor="middle" font-weight="700">—</text>
+</svg>

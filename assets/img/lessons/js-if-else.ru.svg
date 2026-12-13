@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460" role="img"><title>Как работает if / else</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="460" fill="#13132B"/>
+<rect x="100" y="16" width="200" height="40" rx="20" fill="#1E1E40" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="200" y="42" class="m" font-size="17" fill="#E2E8F0" text-anchor="middle"><tspan fill="#C4B5FD">let </tspan><tspan fill="#E2E8F0">score</tspan><tspan fill="#94A3B8"> = </tspan><tspan fill="#FB923C">85</tspan></text>
+<line x1="200" y1="56" x2="200" y2="69" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+<path d="M200,75 L195.7,66 L204.3,66 Z" fill="#F59E0B"/>
+<path d="M88,116 L200,76 L312,116 L200,156 Z" fill="#F59E0B" fill-opacity="0.14" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="200" y="122" class="m" font-size="17" fill="#E2E8F0" text-anchor="middle" font-weight="700">score &gt;= 90</text>
+<line x1="312" y1="116" x2="408" y2="116" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+<path d="M414,116 L405,120.3 L405,111.7 Z" fill="#64748B"/>
+<text x="363" y="106" class="m" font-size="14" fill="#64748B" text-anchor="middle" font-weight="700">true</text>
+<rect x="420" y="92" width="276" height="48" rx="12" fill="#1E1E40" fill-opacity="1" stroke="#2E2E5A" stroke-width="1.5"/>
+<text x="558" y="122" font-size="18" fill="#94A3B8" text-anchor="middle" font-weight="700">Отлично!</text>
+<line x1="200" y1="156" x2="200" y2="179" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+<path d="M200,185 L195.7,176 L204.3,176 Z" fill="#F59E0B"/>
+<text x="210" y="175.5" class="m" font-size="14" fill="#FCD34D" font-weight="700">false</text>
+<path d="M88,226 L200,186 L312,226 L200,266 Z" fill="#F59E0B" fill-opacity="0.14" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="200" y="232" class="m" font-size="17" fill="#E2E8F0" text-anchor="middle" font-weight="700">score &gt;= 75</text>
+<line x1="312" y1="226" x2="408" y2="226" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+<path d="M414,226 L405,230.3 L405,221.7 Z" fill="#F59E0B"/>
+<text x="363" y="216" class="m" font-size="14" fill="#FCD34D" text-anchor="middle" font-weight="700">true</text>
+<rect x="420" y="202" width="276" height="48" rx="12" fill="#F59E0B" fill-opacity="0.9"/>
+<text x="558" y="232" font-size="18" fill="#13132B" text-anchor="middle" font-weight="700">Хорошо!</text>
+<line x1="200" y1="266" x2="200" y2="289" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+<path d="M200,295 L195.7,286 L204.3,286 Z" fill="#64748B"/>
+<text x="210" y="285.5" class="m" font-size="14" fill="#64748B" font-weight="700">false</text>
+<path d="M88,336 L200,296 L312,336 L200,376 Z" fill="#64748B" fill-opacity="0.08" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="200" y="342" class="m" font-size="17" fill="#94A3B8" text-anchor="middle" font-weight="700">score &gt;= 60</text>
+<line x1="312" y1="336" x2="408" y2="336" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+<path d="M414,336 L405,340.3 L405,331.7 Z" fill="#64748B"/>
+<text x="363" y="326" class="m" font-size="14" fill="#64748B" text-anchor="middle" font-weight="700">true</text>
+<rect x="420" y="312" width="276" height="48" rx="12" fill="#1E1E40" fill-opacity="1" stroke="#2E2E5A" stroke-width="1.5"/>
+<text x="558" y="342" font-size="18" fill="#94A3B8" text-anchor="middle" font-weight="700">Удовлетворительно</text>
+<line x1="200" y1="376" x2="200" y2="392" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+<path d="M200,398 L195.7,389 L204.3,389 Z" fill="#64748B"/>
+<text x="210" y="392" class="m" font-size="14" fill="#64748B" font-weight="700">false</text>
+<rect x="56" y="400" width="288" height="44" rx="12" fill="#1E1E40" stroke="#2E2E5A" stroke-width="1.5"/>
+<text x="200" y="428" font-size="17" fill="#94A3B8" text-anchor="middle" font-weight="700">Нужно больше практики!</text>
+<text x="558" y="280" class="m" font-size="15" fill="#FCD34D" text-anchor="middle">85 &gt;= 75 → true</text>
+</svg>

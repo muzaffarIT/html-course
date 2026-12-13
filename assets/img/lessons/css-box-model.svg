@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380" role="img"><title>CSS box model: margin, border, padding, content</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="380" fill="#13132B"/>
+<rect x="40" y="24" width="640" height="332" rx="6" fill="#F59E0B" fill-opacity="0.1" stroke="#F59E0B" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="58" y="54" class="m" font-size="18" fill="#FCD34D" font-weight="700">margin</text>
+<text x="662" y="54" class="m" font-size="15" fill="#FCD34D" text-anchor="end">20px</text>
+<rect x="96" y="74" width="528" height="232" rx="4" fill="#7C3AED" fill-opacity="0.75"/>
+<text x="112" y="96" class="m" font-size="16" fill="#FFFFFF" font-weight="700">border</text>
+<rect x="124" y="104" width="472" height="172" rx="2" fill="#16403A"/>
+<rect x="124" y="104" width="472" height="172" rx="2" fill="#10B981" fill-opacity="0.25"/>
+<text x="140" y="130" class="m" font-size="17" fill="#6EE7B7" font-weight="700">padding</text>
+<text x="580" y="130" class="m" font-size="15" fill="#6EE7B7" text-anchor="end">20px</text>
+<rect x="184" y="148" width="352" height="92" rx="4" fill="#3B82F6" fill-opacity="0.45" stroke="#93C5FD" stroke-width="1.5"/>
+<text x="360" y="188" class="m" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="700">content</text>
+<text x="360" y="214" class="m" font-size="16" fill="#93C5FD" text-anchor="middle">200 × 100</text>
+<line x1="360" y1="28.2" x2="360" y2="67.8" stroke="#FCD34D" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M360,72 L357,65.7 L363,65.7 Z" fill="#FCD34D"/>
+<path d="M360,24 L363,30.3 L357,30.3 Z" fill="#FCD34D"/>
+<line x1="360" y1="112.2" x2="360" y2="141.8" stroke="#6EE7B7" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M360,146 L357,139.7 L363,139.7 Z" fill="#6EE7B7"/>
+<path d="M360,108 L363,114.3 L357,114.3 Z" fill="#6EE7B7"/>
+<line x1="44.2" y1="190" x2="89.8" y2="190" stroke="#FCD34D" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M94,190 L87.7,193 L87.7,187 Z" fill="#FCD34D"/>
+<path d="M40,190 L46.3,187 L46.3,193 Z" fill="#FCD34D"/>
+<line x1="130.2" y1="190" x2="177.8" y2="190" stroke="#6EE7B7" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M182,190 L175.7,193 L175.7,187 Z" fill="#6EE7B7"/>
+<path d="M126,190 L132.3,187 L132.3,193 Z" fill="#6EE7B7"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" role="img"><title>CSS gradients: linear to right, linear 135deg, radial</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="330" fill="#13132B"/>
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#EF4444"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#EC4899"/></linearGradient><radialGradient id="g3" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#7C3AED"/><stop offset=".7" stop-color="#0D0D1A"/></radialGradient></defs>
+<rect x="24" y="16" width="240" height="92" rx="12" fill="url(#g1)" stroke="#2E2E5A" stroke-width="2"/>
+<rect x="276" y="16" width="420" height="92" rx="12" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="292" y="56" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#7DD3FC">background: </tspan><tspan fill="#E2E8F0">linear-gradient(</tspan></text>
+<text x="292" y="78" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#E2E8F0">  to right, </tspan><tspan fill="#FCD34D">#f59e0b</tspan><tspan fill="#E2E8F0">, </tspan><tspan fill="#FCD34D">#ef4444</tspan><tspan fill="#E2E8F0">);</tspan></text>
+<line x1="64" y1="62" x2="216.8" y2="62" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+<path d="M224,62 L213.2,67.2 L213.2,56.8 Z" fill="#FFFFFF"/>
+<rect x="24" y="120" width="240" height="92" rx="12" fill="url(#g2)" stroke="#2E2E5A" stroke-width="2"/>
+<rect x="276" y="120" width="420" height="92" rx="12" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="292" y="160" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#7DD3FC">background: </tspan><tspan fill="#E2E8F0">linear-gradient(</tspan></text>
+<text x="292" y="182" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#E2E8F0">  </tspan><tspan fill="#6EE7B7">135deg</tspan><tspan fill="#E2E8F0">, </tspan><tspan fill="#FCD34D">#7C3AED</tspan><tspan fill="#E2E8F0">, </tspan><tspan fill="#FCD34D">#EC4899</tspan><tspan fill="#E2E8F0">);</tspan></text>
+<line x1="110" y1="134" x2="172.8" y2="193.1" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+<path d="M178,198 L166.6,194.4 L173.7,186.8 Z" fill="#FFFFFF"/>
+<rect x="24" y="224" width="240" height="92" rx="12" fill="url(#g3)" stroke="#2E2E5A" stroke-width="2"/>
+<rect x="276" y="224" width="420" height="92" rx="12" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="292" y="253" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#7DD3FC">background: </tspan><tspan fill="#E2E8F0">radial-gradient(</tspan></text>
+<text x="292" y="275" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#E2E8F0">  circle at center,</tspan></text>
+<text x="292" y="297" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#E2E8F0">  </tspan><tspan fill="#FCD34D">#7C3AED</tspan><tspan fill="#E2E8F0"> </tspan><tspan fill="#6EE7B7">0%</tspan><tspan fill="#E2E8F0">, </tspan><tspan fill="#FCD34D">#0D0D1A</tspan><tspan fill="#E2E8F0"> </tspan><tspan fill="#6EE7B7">70%</tspan><tspan fill="#E2E8F0">);</tspan></text>
+<circle cx="144" cy="270" r="14" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="144" cy="270" r="30" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="144" cy="270" r="46" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="144" cy="270" r="4" fill="#FFFFFF"/>
+</svg>

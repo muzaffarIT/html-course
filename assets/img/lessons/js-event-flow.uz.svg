@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img"><title>Bosish hodisasi</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="340" fill="#13132B"/>
+<rect x="30" y="16" width="144" height="180" rx="14" fill="#1A1A38" stroke="#7C3AED" stroke-width="1.5" stroke-opacity="0.6"/>
+<circle cx="50" cy="38" r="11" fill="#7C3AED"/>
+<text x="50" y="43" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+<text x="68" y="44" font-size="15" fill="#E2E8F0" font-weight="700">bosish</text>
+<line x1="178" y1="112" x2="192.6" y2="112" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M198,112 L189.9,115.9 L189.9,108.1 Z" fill="#94A3B8"/>
+<rect x="202" y="16" width="144" height="180" rx="14" fill="#1A1A38" stroke="#F59E0B" stroke-width="1.5" stroke-opacity="0.6"/>
+<circle cx="222" cy="38" r="11" fill="#F59E0B"/>
+<text x="222" y="43" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">2</text>
+<text x="240" y="44" font-size="15" fill="#E2E8F0" font-weight="700">hodisa</text>
+<line x1="350" y1="112" x2="364.6" y2="112" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M370,112 L361.9,115.9 L361.9,108.1 Z" fill="#94A3B8"/>
+<rect x="374" y="16" width="144" height="180" rx="14" fill="#1A1A38" stroke="#3B82F6" stroke-width="1.5" stroke-opacity="0.6"/>
+<circle cx="394" cy="38" r="11" fill="#3B82F6"/>
+<text x="394" y="43" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
+<text x="412" y="44" font-size="15" fill="#E2E8F0" font-weight="700">ishlovchi</text>
+<line x1="522" y1="112" x2="536.6" y2="112" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M542,112 L533.9,115.9 L533.9,108.1 Z" fill="#94A3B8"/>
+<rect x="546" y="16" width="144" height="180" rx="14" fill="#1A1A38" stroke="#10B981" stroke-width="1.5" stroke-opacity="0.6"/>
+<circle cx="566" cy="38" r="11" fill="#10B981"/>
+<text x="566" y="43" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">4</text>
+<text x="584" y="44" font-size="15" fill="#E2E8F0" font-weight="700">sahifa</text>
+<rect x="52" y="88" width="100" height="44" rx="22" fill="#7C3AED"/>
+<text x="102" y="117" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="700">+1</text>
+<path d="M122,112 L122,134 L128,129 L132,138 L136,136 L132,127 L139,127 Z" fill="#FFFFFF" stroke="#13132B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="120" y1="94" x2="119.4" y2="83.8" stroke="#FCD34D" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="132" y1="92" x2="138.6" y2="80.6" stroke="#FCD34D" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="142" y1="100" x2="154.6" y2="93.4" stroke="#FCD34D" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M280,70 L262,104 L278,104 L266,134 L294,94 L278,94 L290,70 Z" fill="#F59E0B" fill-opacity="0.9"/>
+<text x="274" y="166" class="m" font-size="17" fill="#FCD34D" text-anchor="middle" font-weight="700">"click"</text>
+<rect x="388" y="74" width="116" height="96" rx="8" fill="#0D1117" stroke="#2E2E5A" stroke-width="2"/>
+<text x="398" y="100" class="m" font-size="15" fill="#C4B5FD">() =&gt; {</text>
+<text x="408" y="126" class="m" font-size="15" fill="#E2E8F0">count++</text>
+<text x="398" y="152" class="m" font-size="15" fill="#C4B5FD">}</text>
+<text x="586" y="132" class="m" font-size="34" fill="#64748B" text-anchor="middle" font-weight="700">0</text>
+<line x1="608" y1="120" x2="625.2" y2="120" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+<path d="M630,120 L622.8,123.5 L622.8,116.5 Z" fill="#94A3B8"/>
+<text x="654" y="136" class="m" font-size="44" fill="#6EE7B7" text-anchor="middle" font-weight="700">1</text>
+<rect x="30" y="212" width="660" height="112" rx="12" fill="#0D1117" stroke="#2E2E5A" stroke-width="2"/>
+<text x="52" y="240" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#E2E8F0">btn</tspan><tspan fill="#FCD34D">.addEventListener</tspan><tspan fill="#94A3B8">(</tspan><tspan fill="#6EE7B7">"click"</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#C4B5FD">() =&gt; {</tspan></text>
+<text x="52" y="264" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#E2E8F0">  count++;</tspan></text>
+<text x="52" y="288" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#E2E8F0">  counter</tspan><tspan fill="#FCD34D">.textContent</tspan><tspan fill="#94A3B8"> = </tspan><tspan fill="#E2E8F0">count</tspan><tspan fill="#94A3B8">;</tspan></text>
+<text x="52" y="312" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#C4B5FD">});</tspan></text>
+</svg>

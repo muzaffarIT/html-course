@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" role="img"><title>grid-template-areas: header, sidebar, main, footer</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="310" fill="#13132B"/>
+<rect x="24" y="16" width="336" height="278" rx="14" fill="#0D1117" stroke="#2E2E5A" stroke-width="2"/>
+<text x="42" y="54" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#7DD3FC">grid-template-areas:</tspan></text>
+<text x="42" y="92" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#94A3B8">  "</tspan><tspan fill="#FCA5A5">header header</tspan><tspan fill="#94A3B8">"</tspan></text>
+<text x="42" y="130" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#94A3B8">  "</tspan><tspan fill="#F9A8D4">sidebar</tspan><tspan fill="#C4B5FD"> main</tspan><tspan fill="#94A3B8">"</tspan></text>
+<text x="42" y="168" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#94A3B8">  "</tspan><tspan fill="#93C5FD">footer footer</tspan><tspan fill="#94A3B8">";</tspan></text>
+<text x="42" y="206" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#7DD3FC">grid-template-columns:</tspan></text>
+<text x="42" y="244" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#94A3B8">  </tspan><tspan fill="#FCD34D">200px</tspan><tspan fill="#94A3B8"> </tspan><tspan fill="#6EE7B7">1fr</tspan><tspan fill="#94A3B8">;</tspan></text>
+<rect x="384" y="16" width="312" height="52" rx="8" fill="#EF4444" fill-opacity="0.3" stroke="#EF4444" stroke-width="2"/>
+<text x="540" y="48" class="m" font-size="17" fill="#FCA5A5" text-anchor="middle" font-weight="700">header</text>
+<rect x="384" y="76" width="112" height="132" rx="8" fill="#EC4899" fill-opacity="0.3" stroke="#EC4899" stroke-width="2"/>
+<text x="440" y="147.6" class="m" font-size="16" fill="#F9A8D4" text-anchor="middle" font-weight="700">sidebar</text>
+<rect x="504" y="76" width="192" height="132" rx="8" fill="#7C3AED" fill-opacity="0.3" stroke="#7C3AED" stroke-width="2"/>
+<text x="600" y="147.9" class="m" font-size="17" fill="#C4B5FD" text-anchor="middle" font-weight="700">main</text>
+<rect x="384" y="216" width="312" height="52" rx="8" fill="#3B82F6" fill-opacity="0.3" stroke="#3B82F6" stroke-width="2"/>
+<text x="540" y="247.9" class="m" font-size="17" fill="#93C5FD" text-anchor="middle" font-weight="700">footer</text>
+<text x="440" y="290" class="m" font-size="15" fill="#FCD34D" text-anchor="middle" font-weight="700">200px</text>
+<text x="600" y="290" class="m" font-size="15" fill="#6EE7B7" text-anchor="middle" font-weight="700">1fr</text>
+</svg>

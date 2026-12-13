@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img"><title>Анатомия HTML-тега</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="300" fill="#13132B"/>
+<rect x="98.4" y="110" width="523.2" height="62" rx="12" fill="#0D1117" stroke="#2E2E5A" stroke-width="2"/>
+<text x="122.4" y="150" class="m" font-size="24" fill="#7DD3FC" textLength="28.8" lengthAdjust="spacing">&lt;p</text>
+<text x="165.6" y="150" class="m" font-size="24" fill="#A5F3FC" textLength="72" lengthAdjust="spacing">class</text>
+<text x="237.6" y="150" class="m" font-size="24" fill="#94A3B8">=</text>
+<text x="252" y="150" class="m" font-size="24" fill="#6EE7B7" textLength="100.8" lengthAdjust="spacing">"intro"</text>
+<text x="352.8" y="150" class="m" font-size="24" fill="#7DD3FC">&gt;</text>
+<text x="367.2" y="150" class="m" font-size="24" fill="#E2E8F0" textLength="172.8" lengthAdjust="spacing">Привет, мир!</text>
+<text x="540" y="150" class="m" font-size="24" fill="#7DD3FC" textLength="57.6" lengthAdjust="spacing">&lt;/p&gt;</text>
+<line x1="201.6" y1="106" x2="201.6" y2="94" stroke="#A5F3FC" stroke-width="2" stroke-linecap="round"/>
+<text x="201.6" y="88" font-size="16" fill="#A5F3FC" text-anchor="middle" font-weight="700">имя</text>
+<line x1="302.4" y1="106" x2="302.4" y2="94" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round"/>
+<text x="302.4" y="88" font-size="16" fill="#6EE7B7" text-anchor="middle" font-weight="700">значение</text>
+<path d="M165.6,68 V58 H352.8 V68" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="259.2" y="46" font-size="17" fill="#FCD34D" text-anchor="middle" font-weight="700">атрибут</text>
+<path d="M124.4,178 V188 H365.2 V178" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="244.8" y="210" font-size="16" fill="#A78BFA" text-anchor="middle" font-weight="700">открывающий</text>
+<text x="244.8" y="230" font-size="16" fill="#A78BFA" text-anchor="middle" font-weight="700">тег</text>
+<path d="M369.2,178 V188 H538 V178" fill="none" stroke="#6EE7B7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="453.6" y="210" font-size="16" fill="#6EE7B7" text-anchor="middle" font-weight="700">содержимое</text>
+<path d="M542,178 V188 H595.6 V178" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="592.8" y="210" font-size="16" fill="#A78BFA" text-anchor="middle" font-weight="700">закрывающий</text>
+<text x="592.8" y="230" font-size="16" fill="#A78BFA" text-anchor="middle" font-weight="700">тег</text>
+<path d="M122.4,244 V254 H597.6 V244" fill="none" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="360" y="282" font-size="18" fill="#C4B5FD" text-anchor="middle" font-weight="700">элемент = всё вместе</text>
+</svg>

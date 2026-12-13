@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img"><title>CSS units: rem, em, vw</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="340" fill="#13132B"/>
+<rect x="24" y="16" width="436" height="156" rx="16" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="40" y="44" class="m" font-size="15" fill="#E2E8F0"><tspan fill="#C4B5FD">html </tspan><tspan fill="#94A3B8">{ font-size: </tspan><tspan fill="#6EE7B7">16px</tspan><tspan fill="#94A3B8"> }</tspan></text>
+<text x="84" y="116" font-size="19.2" fill="#E2E8F0" text-anchor="middle" font-weight="700">Aa</text>
+<text x="84" y="150" class="m" font-size="14" fill="#93C5FD" text-anchor="middle">1rem = 16px</text>
+<text x="224" y="116" font-size="28.8" fill="#E2E8F0" text-anchor="middle" font-weight="700">Aa</text>
+<text x="224" y="150" class="m" font-size="14" fill="#93C5FD" text-anchor="middle">1.5rem = 24px</text>
+<text x="374" y="116" font-size="48" fill="#E2E8F0" text-anchor="middle" font-weight="700">Aa</text>
+<text x="374" y="150" class="m" font-size="14" fill="#93C5FD" text-anchor="middle">2.5rem = 40px</text>
+<rect x="476" y="16" width="220" height="156" rx="16" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<rect x="492" y="54" width="188" height="104" rx="10" fill="none" stroke="#EC4899" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="500" y="44" class="m" font-size="14" fill="#F9A8D4">.parent { 20px }</text>
+<text x="586" y="118" font-size="36" fill="#E2E8F0" text-anchor="middle" font-weight="700">Aa</text>
+<text x="586" y="146" class="m" font-size="14" fill="#F9A8D4" text-anchor="middle">1.5em = 30px</text>
+<rect x="24" y="188" width="672" height="136" rx="16" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<rect x="48" y="218" width="624" height="92" rx="8" fill="#1E1E40" stroke="#94A3B8" stroke-width="1.5"/>
+<circle cx="64" cy="230" r="4" fill="#EF4444" fill-opacity="0.8"/>
+<circle cx="78" cy="230" r="4" fill="#F59E0B" fill-opacity="0.8"/>
+<circle cx="92" cy="230" r="4" fill="#10B981" fill-opacity="0.8"/>
+<line x1="52.8" y1="206" x2="667.2" y2="206" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M672,206 L664.8,209.5 L664.8,202.5 Z" fill="#94A3B8"/>
+<path d="M48,206 L55.2,202.5 L55.2,209.5 Z" fill="#94A3B8"/>
+<rect x="318" y="196" width="84" height="20" rx="4" fill="#1A1A38"/>
+<text x="360" y="211" class="m" font-size="14" fill="#E2E8F0" text-anchor="middle" font-weight="700">100vw</text>
+<rect x="60" y="246" width="300" height="24" rx="6" fill="#F59E0B" fill-opacity="0.75"/>
+<text x="372" y="264" class="m" font-size="15" fill="#FCD34D" font-weight="700">width: 50vw</text>
+<rect x="60" y="280" width="31" height="22" rx="4" fill="#10B981" fill-opacity="0.85"/>
+<text x="102" y="297" class="m" font-size="15" fill="#6EE7B7" font-weight="700">5vw</text>
+</svg>

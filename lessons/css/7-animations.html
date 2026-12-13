@@ -23,6 +23,7 @@
   <div class="theory-block">
     <h2>🎬 Анимации через @keyframes</h2>
     <p>CSS-анимации создаются с помощью правила <code>@keyframes</code> — оно описывает, как элемент должен изменяться в определённые моменты времени.</p>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/css-keyframes.svg" alt="Шкала времени анимации: в fadeIn задано начало и конец, браузер рисует кадры между ними; в rainbow пять ключевых кадров" width="720" height="350" loading="lazy"><figcaption><code>@keyframes</code> задаёт ключевые кадры (<code>from/to</code> или проценты), а промежуточные кадры браузер вычисляет сам.</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">🎬 @keyframes и animation</span><button class="copy-btn">📋 Копировать</button></div>
       <pre><code>/* 1. Создать анимацию */
@@ -69,6 +70,7 @@
 
   <div class="theory-block">
     <h2>⚡ Transform — трансформации</h2>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/css-transforms.svg" alt="Четыре трансформации квадрата: сдвиг translateX, увеличение scale, поворот rotate и наклон skewX" width="720" height="240" loading="lazy"><figcaption>Пунктир — исходный блок, цветной — после <code>transform</code>. Соседние элементы при этом не сдвигаются.</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">⚡ Transform функции</span><button class="copy-btn">📋 Копировать</button></div>
       <pre><code>/* Перемещение */
@@ -325,6 +327,7 @@ transform: translateY(-5px) scale(1.05) rotate(3deg);</code></pre>
     <a href="8-css-grid.html" class="lesson-next-btn">Следующий урок →</a>
   </div>
 </div>
+<script src="../../assets/js/api-client.js"></script>
 <script src="../../assets/js/main.js"></script>
 <script src="../../assets/js/lesson.js"></script>
 <script>
@@ -332,5 +335,6 @@ transform: translateY(-5px) scale(1.05) rotate(3deg);</code></pre>
   initQuiz({ q1:'b', q2:'b', q3:'b', q4:'b', q5:'b', q6:'b', q7:'b', q8:'c', q9:'b', q10:'b' });
   initCompleteButton('css-7', '8-css-grid.html');
 </script>
+<script src="../../assets/js/ai-mentor.js"></script>
 </body>
 </html>

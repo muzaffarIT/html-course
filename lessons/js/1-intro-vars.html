@@ -36,6 +36,7 @@
   <div class="theory-block">
     <h2>📦 Переменные: let, const, var</h2>
     <p>Переменные — это «ящики» для хранения данных. В современном JS используют <code>let</code> и <code>const</code>:</p>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/js-variables.ru.svg" alt="Переменные как подписанные коробки: let можно перезаписать, const закрыта на замок" width="720" height="330" loading="lazy"><figcaption>Переменная — коробка с именем. В коробку <code>let</code> можно положить новое значение, а <code>const</code> закрыта: <code>PI = 3</code> вызовет ошибку.</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">📦 Объявление переменных</span><button class="copy-btn">📋 Копировать</button></div>
       <pre><code>// let — переменная, значение можно изменить
@@ -66,6 +67,7 @@ console.log(`Привет, ${name}! Тебе ${age} лет.`);
 
   <div class="theory-block">
     <h2>🔢 Типы данных</h2>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/js-data-types.ru.svg" alt="Пять типов данных JavaScript: string, number, boolean, массив и объект, и что про них говорит typeof" width="720" height="336" loading="lazy"><figcaption>Строки — в кавычках, числа — без кавычек, <code>boolean</code> — только <code>true</code> или <code>false</code>. <code>typeof</code> подскажет тип, а массив для него тоже <code>"object"</code>.</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">🔢 Типы данных JS</span><button class="copy-btn">📋 Копировать</button></div>
       <pre><code>// String (строка) — текст в кавычках
@@ -279,6 +281,7 @@ runDemo();
     <a href="2-conditions.html" class="lesson-next-btn">Следующий урок →</a>
   </div>
 </div>
+<script src="../../assets/js/api-client.js"></script>
 <script src="../../assets/js/main.js"></script>
 <script src="../../assets/js/lesson.js"></script>
 <script>
@@ -286,5 +289,6 @@ runDemo();
   initQuiz({ q1:'b', q2:'c', q3:'c', q4:'c', q5:'c', q6:'b', q7:'b', q8:'b', q9:'c', q10:'b' });
   initCompleteButton('js-1', '2-conditions.html');
 </script>
+<script src="../../assets/js/ai-mentor.js"></script>
 </body>
 </html>

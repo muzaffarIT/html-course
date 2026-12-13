@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="470" viewBox="0 0 720 470" role="img"><title>position: static, relative, absolute, fixed</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="470" fill="#13132B"/>
+<rect x="24" y="16" width="330" height="216" rx="16" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="40" y="46" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#7DD3FC">position: </tspan><tspan fill="#6EE7B7">static</tspan></text>
+<rect x="40" y="62" width="298" height="156" rx="10" fill="#1E1E40" stroke="#64748B" stroke-width="1.5"/>
+<rect x="56" y="76" width="130" height="36" rx="8" fill="#64748B" fill-opacity="0.35" stroke="#64748B" stroke-width="2"/>
+<text x="121" y="100" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">A</text>
+<rect x="56" y="122" width="130" height="36" rx="8" fill="#F59E0B" fill-opacity="0.7" stroke="#F59E0B" stroke-width="2"/>
+<text x="121" y="145.9" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">B</text>
+<rect x="56" y="168" width="130" height="36" rx="8" fill="#64748B" fill-opacity="0.35" stroke="#64748B" stroke-width="2"/>
+<text x="121" y="191.9" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">C</text>
+<rect x="366" y="16" width="330" height="216" rx="16" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="382" y="46" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#7DD3FC">position: </tspan><tspan fill="#6EE7B7">relative</tspan></text>
+<rect x="382" y="62" width="298" height="156" rx="10" fill="#1E1E40" stroke="#64748B" stroke-width="1.5"/>
+<rect x="398" y="76" width="130" height="36" rx="8" fill="#64748B" fill-opacity="0.35" stroke="#64748B" stroke-width="2"/>
+<text x="463" y="100" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">A</text>
+<rect x="398" y="122" width="130" height="36" rx="8" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="398" y="168" width="130" height="36" rx="8" fill="#64748B" fill-opacity="0.35" stroke="#64748B" stroke-width="2"/>
+<text x="463" y="191.9" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">C</text>
+<rect x="438" y="144" width="130" height="36" rx="8" fill="#F59E0B" fill-opacity="0.8" stroke="#F59E0B" stroke-width="2"/>
+<text x="503" y="167.9" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">B</text>
+<line x1="406" y1="128" x2="431.7" y2="140" stroke="#FCD34D" stroke-width="2" stroke-linecap="round"/>
+<path d="M436,142 L428,142.1 L430.9,135.8 Z" fill="#FCD34D"/>
+<text x="582" y="98" class="m" font-size="14" fill="#FCD34D">top: 22px</text>
+<text x="582" y="118" class="m" font-size="14" fill="#FCD34D">left: 40px</text>
+<rect x="24" y="244" width="330" height="216" rx="16" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="40" y="274" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#7DD3FC">position: </tspan><tspan fill="#6EE7B7">absolute</tspan></text>
+<rect x="40" y="290" width="298" height="156" rx="10" fill="#1E1E40" stroke="#64748B" stroke-width="1.5"/>
+<text x="324" y="438" class="m" font-size="14" fill="#64748B" text-anchor="end">.parent: relative</text>
+<rect x="56" y="304" width="130" height="36" rx="8" fill="#64748B" fill-opacity="0.35" stroke="#64748B" stroke-width="2"/>
+<text x="121" y="327.9" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">A</text>
+<rect x="56" y="350" width="130" height="36" rx="8" fill="#64748B" fill-opacity="0.35" stroke="#64748B" stroke-width="2"/>
+<text x="121" y="373.9" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">C</text>
+<rect x="208" y="290" width="130" height="36" rx="8" fill="#F59E0B" fill-opacity="0.8" stroke="#F59E0B" stroke-width="2"/>
+<text x="273" y="313.9" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">B</text>
+<text x="273" y="348" class="m" font-size="14" fill="#FCD34D" text-anchor="middle">top: 0</text>
+<text x="273" y="366" class="m" font-size="14" fill="#FCD34D" text-anchor="middle">right: 0</text>
+<rect x="366" y="244" width="330" height="216" rx="16" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="382" y="274" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#7DD3FC">position: </tspan><tspan fill="#6EE7B7">fixed</tspan></text>
+<rect x="382" y="290" width="298" height="156" rx="10" fill="#1E1E40" stroke="#94A3B8" stroke-width="1.5"/>
+<clipPath id="vp"><rect x="382" y="290" width="298" height="156" rx="10"/></clipPath><g clip-path="url(#vp)">
+<rect x="398" y="322" width="230" height="9" rx="4" fill="#94A3B8" fill-opacity="0.3"/>
+<rect x="398" y="344" width="190" height="9" rx="4" fill="#94A3B8" fill-opacity="0.3"/>
+<rect x="398" y="366" width="150" height="9" rx="4" fill="#94A3B8" fill-opacity="0.3"/>
+<rect x="398" y="388" width="230" height="9" rx="4" fill="#94A3B8" fill-opacity="0.3"/>
+<rect x="398" y="410" width="190" height="9" rx="4" fill="#94A3B8" fill-opacity="0.3"/>
+<rect x="398" y="432" width="150" height="9" rx="4" fill="#94A3B8" fill-opacity="0.3"/>
+<rect x="398" y="454" width="230" height="9" rx="4" fill="#94A3B8" fill-opacity="0.3"/>
+</g>
+<rect x="382" y="290" width="298" height="34" rx="10" fill="#F59E0B" fill-opacity="0.85"/>
+<rect x="382" y="310" width="298" height="14" fill="#F59E0B" fill-opacity="0.85"/>
+<text x="398" y="313" font-size="17" fill="#FFFFFF" font-weight="700">B</text>
+<text x="532" y="312" class="m" font-size="14" fill="#13132B" text-anchor="middle" font-weight="700">top: 0</text>
+<rect x="664" y="334" width="8" height="104" rx="4" fill="#13132B"/>
+<rect x="664" y="382" width="8" height="40" rx="4" fill="#94A3B8"/>
+<line x1="648" y1="360" x2="648" y2="415.2" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+<path d="M648,420 L644.5,412.8 L651.5,412.8 Z" fill="#94A3B8"/>
+</svg>

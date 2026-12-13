@@ -23,6 +23,7 @@
   <div class="theory-block">
     <h2>🔗 Гиперссылки — тег &lt;a&gt;</h2>
     <p>Ссылки — это то, что делает интернет <strong>интернетом</strong>! Без ссылок мы не смогли бы переходить между страницами. Тег для ссылок — <code>&lt;a&gt;</code> (от англ. <em>anchor</em> — якорь).</p>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/html-link-anatomy.ru.svg" alt="Ссылка &lt;a&gt;: href задаёт адрес, target=&quot;_blank&quot; открывает новую вкладку, между тегами — текст ссылки" width="720" height="330" loading="lazy"><figcaption><code>href</code> — куда ведёт ссылка, <code>target="_blank"</code> — открыть в новой вкладке, а текст между тегами — то, на что нажимают.</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">🔗 Типы ссылок</span><button class="copy-btn">📋 Копировать</button></div>
       <pre><code>&lt;!-- Внешняя ссылка --&gt;
@@ -51,6 +52,7 @@
       <li><strong><code>src</code></strong> — путь к изображению (URL или имя файла)</li>
       <li><strong><code>alt</code></strong> — текст, который показывается если изображение не загрузилось (также важен для SEO)</li>
     </ul>
+    <figure class="lesson-figure"><img src="../../assets/img/lessons/html-img-alt.ru.svg" alt="Тег img: если файл из src найден, видна картинка; если нет — вместо неё показывается текст из alt" width="720" height="340" loading="lazy"><figcaption><code>src</code> говорит, где лежит картинка. Если файла нет, браузер покажет текст из <code>alt</code> — поэтому <code>alt</code> нужен всегда.</figcaption></figure>
     <div class="code-block">
       <div class="code-block-header"><span class="code-block-title">🖼️ Изображения</span><button class="copy-btn">📋 Копировать</button></div>
       <pre><code>&lt;!-- Изображение из интернета --&gt;
@@ -218,6 +220,7 @@
     <a href="5-lists-tables.html" class="lesson-next-btn">Следующий урок →</a>
   </div>
 </div>
+<script src="../../assets/js/api-client.js"></script>
 <script src="../../assets/js/main.js"></script>
 <script src="../../assets/js/lesson.js"></script>
 <script>
@@ -225,5 +228,6 @@
   initQuiz({ q1:'b', q2:'c', q3:'b', q4:'c', q5:'c', q6:'b', q7:'b', q8:'b', q9:'c', q10:'b' });
   initCompleteButton('html-4', '5-lists-tables.html');
 </script>
+<script src="../../assets/js/ai-mentor.js"></script>
 </body>
 </html>

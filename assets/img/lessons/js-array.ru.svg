@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img"><title>Массив и индексы</title><style>text{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}.m{font-family:ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}</style><rect width="720" height="300" fill="#13132B"/>
+<text x="360" y="36" class="m" font-size="17" fill="#E2E8F0" text-anchor="middle"><tspan fill="#C4B5FD">let </tspan><tspan fill="#E2E8F0">fruits</tspan><tspan fill="#94A3B8"> = [</tspan><tspan fill="#6EE7B7">'яблоко'</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#6EE7B7">'банан'</tspan><tspan fill="#94A3B8">, </tspan><tspan fill="#6EE7B7">'апельсин'</tspan><tspan fill="#94A3B8">];</tspan></text>
+<rect x="140" y="74" width="150" height="74" rx="10" fill="#7C3AED" fill-opacity="0.18" stroke="#A78BFA" stroke-width="2"/>
+<text x="215" y="118" class="m" font-size="18" fill="#6EE7B7" text-anchor="middle" font-weight="700">'яблоко'</text>
+<circle cx="215" cy="176" r="15" fill="#F59E0B"/>
+<text x="215" y="182" class="m" font-size="17" fill="#13132B" text-anchor="middle" font-weight="700">0</text>
+<text x="215" y="214" class="m" font-size="15" fill="#FCD34D" text-anchor="middle">fruits[0]</text>
+<rect x="300" y="74" width="150" height="74" rx="10" fill="#7C3AED" fill-opacity="0.18" stroke="#A78BFA" stroke-width="2"/>
+<text x="375" y="118" class="m" font-size="18" fill="#6EE7B7" text-anchor="middle" font-weight="700">'банан'</text>
+<circle cx="375" cy="176" r="15" fill="#F59E0B"/>
+<text x="375" y="182" class="m" font-size="17" fill="#13132B" text-anchor="middle" font-weight="700">1</text>
+<text x="375" y="214" class="m" font-size="15" fill="#FCD34D" text-anchor="middle">fruits[1]</text>
+<rect x="460" y="74" width="150" height="74" rx="10" fill="#7C3AED" fill-opacity="0.18" stroke="#A78BFA" stroke-width="2"/>
+<text x="535" y="118" class="m" font-size="18" fill="#6EE7B7" text-anchor="middle" font-weight="700">'апельсин'</text>
+<circle cx="535" cy="176" r="15" fill="#F59E0B"/>
+<text x="535" y="182" class="m" font-size="17" fill="#13132B" text-anchor="middle" font-weight="700">2</text>
+<text x="535" y="214" class="m" font-size="15" fill="#FCD34D" text-anchor="middle">fruits[2]</text>
+<line x1="30" y1="96" x2="128" y2="96" stroke="#6EE7B7" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M134,96 L125,100.3 L125,91.7 Z" fill="#6EE7B7"/>
+<text x="30" y="86" class="m" font-size="14" fill="#6EE7B7" font-weight="700">unshift()</text>
+<line x1="134" y1="128" x2="36" y2="128" stroke="#FCA5A5" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M30,128 L39,123.7 L39,132.3 Z" fill="#FCA5A5"/>
+<text x="30" y="150" class="m" font-size="14" fill="#FCA5A5" font-weight="700">shift()</text>
+<line x1="690" y1="96" x2="622" y2="96" stroke="#6EE7B7" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M616,96 L625,91.7 L625,100.3 Z" fill="#6EE7B7"/>
+<text x="690" y="86" class="m" font-size="14" fill="#6EE7B7" text-anchor="end" font-weight="700">push()</text>
+<line x1="616" y1="128" x2="684" y2="128" stroke="#FCA5A5" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M690,128 L681,132.3 L681,123.7 Z" fill="#FCA5A5"/>
+<text x="690" y="150" class="m" font-size="14" fill="#FCA5A5" text-anchor="end" font-weight="700">pop()</text>
+<rect x="24" y="236" width="672" height="48" rx="12" fill="#1A1A38" stroke="#2E2E5A" stroke-width="2"/>
+<text x="44" y="266" class="m" font-size="16" fill="#E2E8F0"><tspan fill="#E2E8F0">fruits.length</tspan><tspan fill="#64748B"> → </tspan><tspan fill="#FB923C">3</tspan></text>
+<text x="676" y="266" font-size="16" fill="#FCD34D" text-anchor="end" font-weight="700">индексы начинаются с 0!</text>
+</svg>
